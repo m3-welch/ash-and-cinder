@@ -105,3 +105,37 @@ func canonical() -> PackedInt64Array:
 	for i: int in range(entity_count):
 		entities[i].append_canonical(out)
 	return out
+
+
+## Rebuilds a state from [method canonical] output (replays and bug reports). Returns null if
+## the values do not fit [param entity_capacity] or are cut short.
+static func from_canonical(values: PackedInt64Array, entity_capacity: int) -> WorldState:
+	var header: int = 10 + 4 * 3
+	if values.size() < header:
+		return null
+	var w := WorldState.new(entity_capacity)
+	var i: int = 0
+	w.tick = values[i]
+	w.rng.state = values[i + 1]
+	w.rng.inc = values[i + 2]
+	w.next_id = values[i + 3]
+	w.min_x = values[i + 4]
+	w.max_x = values[i + 5]
+	w.min_z = values[i + 6]
+	w.max_z = values[i + 7]
+	w.friendly_fire = values[i + 8] != 0
+	i += 9
+	for a: PlayerAssists in w.assists:
+		a.simplified_combos = values[i] != 0
+		a.damage_taken_pct = values[i + 1]
+		a.defence_window = values[i + 2]
+		i += 3
+	var count: int = values[i]
+	i += 1
+	if count < 0 or count > entity_capacity or values.size() != i + count * SimEntity.CANONICAL_SIZE:
+		return null
+	w.entity_count = count
+	for n: int in range(count):
+		w.entities[n].read_canonical(values, i)
+		i += SimEntity.CANONICAL_SIZE
+	return w

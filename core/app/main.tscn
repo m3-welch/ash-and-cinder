@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://core/app/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://core/view/screen_scaler.gd" id="2_scaler"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://core/view/test_floor.gd" id="4_floor"]
 [ext_resource type="Script" path="res://core/view/player_tags.gd" id="5_tags"]
 [ext_resource type="PackedScene" path="res://core/ui/shell_ui.tscn" id="6_shell"]
+[ext_resource type="PackedScene" path="res://core/debug/debug_overlay.tscn" id="7_overlay"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -76,3 +77,5 @@ script = ExtResource("5_tags")
 
 [node name="ShellUi" parent="ScreenRoot" instance=ExtResource("6_shell")]
 layout_mode = 1
+
+[node name="DebugOverlay" parent="ScreenRoot" instance=ExtResource("7_overlay")]

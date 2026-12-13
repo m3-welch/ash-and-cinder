@@ -5,6 +5,8 @@ extends RefCounted
 
 const KIND_PLAYER_BOX: int = 0
 const KIND_DRIFTER: int = 1
+## Number of values [method append_canonical] writes.
+const CANONICAL_SIZE: int = 7
 
 var active: bool = false
 var id: int = 0
@@ -48,3 +50,16 @@ func append_canonical(out: PackedInt64Array) -> void:
 	out.append(z)
 	out.append(vx)
 	out.append(vz)
+
+
+## Reads the values [method append_canonical] wrote, starting at [param at].
+func read_canonical(values: PackedInt64Array, at: int) -> void:
+	reset()
+	active = true
+	id = values[at]
+	kind = values[at + 1]
+	slot = values[at + 2]
+	x = values[at + 3]
+	z = values[at + 4]
+	vx = values[at + 5]
+	vz = values[at + 6]
