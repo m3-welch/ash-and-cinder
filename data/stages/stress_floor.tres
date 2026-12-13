@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="StageData" format=3]
+
+[ext_resource type="Script" path="res://data/defs/stage_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"stress_floor"
+floor_min_x = 16
+floor_max_x = 368
+floor_min_z = 128
+floor_max_z = 200
+width = 384
+dummy_count = 40
+dummy_mode = 0

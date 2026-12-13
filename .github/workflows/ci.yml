@@ -1,0 +1,79 @@
+# Ash and Cinder CI (tech-stack-decisions §5). The same commands run locally through
+# tools/ci_local.sh.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      export:
+        description: "Also export the Linux playtest build"
+        type: boolean
+        default: false
+
+env:
+  GODOT_VERSION: "4.8-stable"
+  GODOT_BIN: ${{ github.workspace }}/.ci/godot/Godot_v4.8-stable_linux.x86_64
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install gdtoolkit
+        run: pip install -r tools/requirements-ci.txt
+      - name: Check scripts
+        run: tools/ci_local.sh checks
+
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Godot
+        uses: actions/cache@v4
+        with:
+          path: .ci/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux
+      - name: Download Godot
+        run: tools/ci_local.sh fetch-godot
+      - name: Run tests (gdUnit4, property tests with a fresh logged seed, golden replay)
+        run: tools/ci_local.sh test
+      - name: Headless stress run (5 minutes on u2_stress, no engine errors)
+        run: tools/ci_local.sh stress
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: reports/
+          if-no-files-found: ignore
+
+  export:
+    needs: [checks, test]
+    if: startsWith(github.ref, 'refs/tags/u') || (github.event_name == 'workflow_dispatch' && inputs.export)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Godot
+        uses: actions/cache@v4
+        with:
+          path: .ci/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux
+      - name: Cache export templates
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/godot/export_templates
+          key: godot-templates-${{ env.GODOT_VERSION }}
+      - name: Download Godot and templates
+        run: tools/ci_local.sh fetch-godot fetch-templates
+      - name: Export the Linux playtest build and check its size
+        run: tools/ci_local.sh export
+      - name: Upload playtest build
+        uses: actions/upload-artifact@v4
+        with:
+          name: ash-and-cinder-linux-playtest
+          path: export/linux-playtest/

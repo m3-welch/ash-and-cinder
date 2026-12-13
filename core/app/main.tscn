@@ -1,0 +1,116 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://core/app/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://core/view/screen_scaler.gd" id="2_scaler"]
+[ext_resource type="Script" path="res://core/view/frame.gd" id="3_frame"]
+[ext_resource type="Script" path="res://core/view/camera_view.gd" id="4_camera"]
+[ext_resource type="Script" path="res://core/view/floor_layer.gd" id="8_floor"]
+[ext_resource type="Script" path="res://core/view/shadow_layer.gd" id="9_shadow"]
+[ext_resource type="Script" path="res://core/view/fighter_layer.gd" id="10_fighters"]
+[ext_resource type="Script" path="res://core/view/fx_view.gd" id="11_fx"]
+[ext_resource type="Script" path="res://core/debug/hitbox_overlay.gd" id="12_hitboxes"]
+[ext_resource type="Script" path="res://core/view/flash_layer.gd" id="13_flash"]
+[ext_resource type="Script" path="res://core/ui/player_gauges.gd" id="14_gauges"]
+[ext_resource type="Script" path="res://core/audio/audio_view.gd" id="15_audio"]
+[ext_resource type="Script" path="res://core/view/player_tags.gd" id="5_tags"]
+[ext_resource type="PackedScene" path="res://core/ui/shell_ui.tscn" id="6_shell"]
+[ext_resource type="PackedScene" path="res://core/debug/debug_overlay.tscn" id="7_overlay"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="ScreenRoot" type="Control" parent="." node_paths=PackedStringArray("game_area", "frame", "text_layer")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_scaler")
+game_area = NodePath("GameArea")
+frame = NodePath("Frame")
+text_layer = NodePath("TextLayer")
+
+[node name="Frame" type="Control" parent="ScreenRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_frame")
+
+[node name="GameArea" type="SubViewportContainer" parent="ScreenRoot"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 384.0
+offset_bottom = 216.0
+mouse_filter = 2
+stretch = true
+
+[node name="GameViewport" type="SubViewport" parent="ScreenRoot/GameArea"]
+disable_3d = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+snap_2d_vertices_to_pixel = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(384, 216)
+render_target_update_mode = 4
+
+[node name="WorldRoot" type="Node2D" parent="ScreenRoot/GameArea/GameViewport"]
+
+[node name="CameraView" type="Node2D" parent="ScreenRoot/GameArea/GameViewport/WorldRoot"]
+script = ExtResource("4_camera")
+
+[node name="FloorLayer" type="Node2D" parent="ScreenRoot/GameArea/GameViewport/WorldRoot/CameraView"]
+script = ExtResource("8_floor")
+
+[node name="ShadowLayer" type="Node2D" parent="ScreenRoot/GameArea/GameViewport/WorldRoot/CameraView"]
+script = ExtResource("9_shadow")
+
+[node name="FighterLayer" type="Node2D" parent="ScreenRoot/GameArea/GameViewport/WorldRoot/CameraView"]
+script = ExtResource("10_fighters")
+
+[node name="FxLayer" type="Node2D" parent="ScreenRoot/GameArea/GameViewport/WorldRoot/CameraView"]
+script = ExtResource("11_fx")
+
+[node name="HitboxOverlay" type="Node2D" parent="ScreenRoot/GameArea/GameViewport/WorldRoot/CameraView"]
+script = ExtResource("12_hitboxes")
+
+[node name="HudNative" type="CanvasLayer" parent="ScreenRoot/GameArea/GameViewport"]
+
+[node name="PlayerGauges" type="Node2D" parent="ScreenRoot/GameArea/GameViewport/HudNative"]
+script = ExtResource("14_gauges")
+
+[node name="FlashCanvas" type="CanvasLayer" parent="ScreenRoot/GameArea/GameViewport"]
+layer = 2
+
+[node name="FlashLayer" type="Node2D" parent="ScreenRoot/GameArea/GameViewport/FlashCanvas"]
+script = ExtResource("13_flash")
+
+[node name="TextLayer" type="Control" parent="ScreenRoot"]
+clip_contents = true
+layout_mode = 0
+offset_right = 384.0
+offset_bottom = 216.0
+mouse_filter = 2
+
+[node name="PlayerTags" type="Control" parent="ScreenRoot/TextLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_tags")
+
+[node name="ShellUi" parent="ScreenRoot" instance=ExtResource("6_shell")]
+layout_mode = 1
+
+[node name="DebugOverlay" parent="ScreenRoot" instance=ExtResource("7_overlay")]
+
+[node name="AudioView" type="Node" parent="."]
+script = ExtResource("15_audio")

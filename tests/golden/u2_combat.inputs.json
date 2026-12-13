@@ -1,0 +1,1143 @@
+{
+ "about": "U2 combat golden: authored by tools/author_combat_script.gd",
+ "stage": "res://data/stages/test_floor.tres",
+ "seed": 20261214,
+ "players": 2,
+ "ticks": 1920,
+ "notes": [
+  {
+   "at": 0,
+   "text": "P1: light string on dummy 1"
+  },
+  {
+   "at": 152,
+   "text": "P1: heavy"
+  },
+  {
+   "at": 213,
+   "text": "P1: jump-in air light and air heavy"
+  },
+  {
+   "at": 343,
+   "text": "P1: grab and three grab strikes"
+  },
+  {
+   "at": 494,
+   "text": "P1: forward, back, up and down throws"
+  },
+  {
+   "at": 985,
+   "text": "P2 parries an attacking dummy"
+  },
+  {
+   "at": 1183,
+   "text": "P1 launches, then both players juggle with lights until the cap"
+  },
+  {
+   "at": 1408,
+   "text": "P1 builds a segment of meter, then supers"
+  },
+  {
+   "at": 1588,
+   "text": "Both players build two segments, then a team attack"
+  }
+ ],
+ "debug": [
+  {
+   "at": 986,
+   "command": "CYCLE_DEFENCE",
+   "argument": 1
+  },
+  {
+   "at": 987,
+   "command": "CYCLE_DUMMY_MODE",
+   "argument": 0
+  },
+  {
+   "at": 990,
+   "command": "CYCLE_DUMMY_MODE",
+   "argument": 0
+  },
+  {
+   "at": 1171,
+   "command": "CYCLE_DUMMY_MODE",
+   "argument": 0
+  },
+  {
+   "at": 1174,
+   "command": "CYCLE_DEFENCE",
+   "argument": 1
+  },
+  {
+   "at": 1177,
+   "command": "CYCLE_DEFENCE",
+   "argument": 1
+  }
+ ],
+ "steps": [
+  {
+   "at": 2,
+   "slot": 0,
+   "for": 86,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 89,
+   "slot": 0,
+   "for": 4,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 94,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 103,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 113,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 153,
+   "slot": 0,
+   "for": 7,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 161,
+   "slot": 0,
+   "for": 4,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 166,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "HEAVY"
+   ]
+  },
+  {
+   "at": 215,
+   "slot": 0,
+   "for": 2,
+   "dir": [
+    -1,
+    0
+   ]
+  },
+  {
+   "at": 218,
+   "slot": 0,
+   "for": 3,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 222,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    1,
+    0
+   ],
+   "hold": [
+    "JUMP"
+   ]
+  },
+  {
+   "at": 228,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 261,
+   "slot": 0,
+   "for": 34,
+   "dir": [
+    -1,
+    0
+   ]
+  },
+  {
+   "at": 296,
+   "slot": 0,
+   "for": 4,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 301,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    1,
+    0
+   ],
+   "hold": [
+    "JUMP"
+   ]
+  },
+  {
+   "at": 307,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "HEAVY"
+   ]
+  },
+  {
+   "at": 404,
+   "slot": 0,
+   "for": 16,
+   "dir": [
+    -1,
+    0
+   ]
+  },
+  {
+   "at": 421,
+   "slot": 0,
+   "for": 3,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 425,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT",
+    "HEAVY"
+   ]
+  },
+  {
+   "at": 429,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 449,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 469,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 501,
+   "slot": 0,
+   "for": 3,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 505,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT",
+    "HEAVY"
+   ]
+  },
+  {
+   "at": 509,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    1,
+    0
+   ],
+   "hold": [
+    "HEAVY"
+   ]
+  },
+  {
+   "at": 611,
+   "slot": 0,
+   "for": 37,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 649,
+   "slot": 0,
+   "for": 4,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 654,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT",
+    "HEAVY"
+   ]
+  },
+  {
+   "at": 658,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    -1,
+    0
+   ],
+   "hold": [
+    "HEAVY"
+   ]
+  },
+  {
+   "at": 760,
+   "slot": 0,
+   "for": 50,
+   "dir": [
+    -1,
+    0
+   ]
+  },
+  {
+   "at": 811,
+   "slot": 0,
+   "for": 3,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 815,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT",
+    "HEAVY"
+   ]
+  },
+  {
+   "at": 819,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    -1
+   ],
+   "hold": [
+    "HEAVY"
+   ]
+  },
+  {
+   "at": 921,
+   "slot": 0,
+   "for": 6,
+   "dir": [
+    -1,
+    -1
+   ]
+  },
+  {
+   "at": 927,
+   "slot": 0,
+   "for": 16,
+   "dir": [
+    0,
+    -1
+   ]
+  },
+  {
+   "at": 944,
+   "slot": 0,
+   "for": 3,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 948,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT",
+    "HEAVY"
+   ]
+  },
+  {
+   "at": 952,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    1
+   ],
+   "hold": [
+    "HEAVY"
+   ]
+  },
+  {
+   "at": 991,
+   "slot": 1,
+   "for": 113,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 1105,
+   "slot": 1,
+   "for": 4,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 1166,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "DEFEND"
+   ]
+  },
+  {
+   "at": 1206,
+   "slot": 1,
+   "for": 6,
+   "dir": [
+    1,
+    -1
+   ]
+  },
+  {
+   "at": 1212,
+   "slot": 1,
+   "for": 32,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 1245,
+   "slot": 1,
+   "for": 3,
+   "dir": [
+    -1,
+    0
+   ]
+  },
+  {
+   "at": 1249,
+   "slot": 0,
+   "for": 6,
+   "dir": [
+    -1,
+    1
+   ]
+  },
+  {
+   "at": 1255,
+   "slot": 0,
+   "for": 38,
+   "dir": [
+    0,
+    1
+   ]
+  },
+  {
+   "at": 1294,
+   "slot": 0,
+   "for": 3,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 1298,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1307,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "HEAVY"
+   ]
+  },
+  {
+   "at": 1320,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1322,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1324,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1329,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1331,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1331,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1333,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1333,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1335,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1335,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1337,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1337,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1339,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1341,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1343,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1344,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1345,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1346,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1347,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1349,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1351,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1353,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1355,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1372,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1372,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1374,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1374,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1376,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1376,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1377,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    -1,
+    0
+   ]
+  },
+  {
+   "at": 1378,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1378,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1397,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 1469,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 1471,
+   "slot": 0,
+   "for": 4,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 1476,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "SUPER"
+   ]
+  },
+  {
+   "at": 1591,
+   "slot": 1,
+   "for": 6,
+   "dir": [
+    -1,
+    1
+   ]
+  },
+  {
+   "at": 1597,
+   "slot": 1,
+   "for": 13,
+   "dir": [
+    -1,
+    0
+   ]
+  },
+  {
+   "at": 1611,
+   "slot": 1,
+   "for": 3,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 1615,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1624,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1634,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1675,
+   "slot": 1,
+   "for": 6,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 1682,
+   "slot": 1,
+   "for": 4,
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "at": 1687,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1696,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1706,
+   "slot": 1,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "LIGHT"
+   ]
+  },
+  {
+   "at": 1749,
+   "slot": 0,
+   "for": 1,
+   "dir": [
+    0,
+    0
+   ],
+   "hold": [
+    "TEAM"
+   ]
+  }
+ ]
+}

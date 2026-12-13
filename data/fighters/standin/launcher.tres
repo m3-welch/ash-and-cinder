@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="MoveDef" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://data/defs/move_def.gd" id="1"]
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="2"]
+
+[sub_resource type="Resource" id="hit_0"]
+script = ExtResource("2")
+from_tick = 9
+to_tick = 12
+offset_x = 16
+offset_y = 10
+width = 22
+height = 34
+
+[resource]
+script = ExtResource("1")
+id = &"standin_launcher"
+kind = 2
+startup = 9
+active = 4
+recovery = 18
+hitboxes = Array[ExtResource("2")]([SubResource("hit_0")])
+damage = 60
+hitstun = 22
+blockstun = 14
+hitstop = 9
+knockback_x = 128
+knockback_y = 0
+step_x = 0
+cancel_from = -1
+cancel_to = -1
+invuln_from = -1
+invuln_to = -1
+body_damage = 0
+launches = true
+knocks_down = false

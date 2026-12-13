@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="FighterKit" load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://data/defs/fighter_kit.gd" id="1"]
+[ext_resource type="Script" path="res://data/defs/move_def.gd" id="ms"]
+[ext_resource type="Resource" path="res://data/fighters/standin/air_heavy.tres" id="m0"]
+[ext_resource type="Resource" path="res://data/fighters/standin/air_light.tres" id="m1"]
+[ext_resource type="Resource" path="res://data/fighters/standin/grab_strike.tres" id="m2"]
+[ext_resource type="Resource" path="res://data/fighters/standin/heavy.tres" id="m3"]
+[ext_resource type="Resource" path="res://data/fighters/standin/launcher.tres" id="m4"]
+[ext_resource type="Resource" path="res://data/fighters/standin/light_1.tres" id="m5"]
+[ext_resource type="Resource" path="res://data/fighters/standin/light_2.tres" id="m6"]
+[ext_resource type="Resource" path="res://data/fighters/standin/super.tres" id="m7"]
+[ext_resource type="Resource" path="res://data/fighters/standin/team.tres" id="m8"]
+[ext_resource type="Resource" path="res://data/fighters/standin/throw_back.tres" id="m9"]
+[ext_resource type="Resource" path="res://data/fighters/standin/throw_down.tres" id="m10"]
+[ext_resource type="Resource" path="res://data/fighters/standin/throw_forward.tres" id="m11"]
+[ext_resource type="Resource" path="res://data/fighters/standin/throw_up.tres" id="m12"]
+
+[resource]
+script = ExtResource("1")
+id = &"standin"
+is_player_kit = true
+health = 1000
+hurt_width = 20
+hurt_height = 44
+defence = 1
+light = ExtResource("m5")
+heavy = ExtResource("m3")
+launcher = ExtResource("m4")
+air_light = ExtResource("m1")
+air_heavy = ExtResource("m0")
+grab_strike = ExtResource("m2")
+throw_forward = ExtResource("m11")
+throw_back = ExtResource("m9")
+throw_up = ExtResource("m12")
+throw_down = ExtResource("m10")
+super_move = ExtResource("m7")
+team_move = ExtResource("m8")
+auto_combo = Array[ExtResource("ms")]([ExtResource("m5"), ExtResource("m6"), ExtResource("m4")])
