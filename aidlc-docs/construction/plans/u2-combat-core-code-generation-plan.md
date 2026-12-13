@@ -129,14 +129,14 @@ tests/golden/           u2_combat.inputs.json, u2_combat.replay.json
 - [x] Tests: tick-order examples; `test_prop_combat_sim.gd` (**P18**: snapshot round-trip and same-input hashes with combat), `test_prop_no_stuck.gd` (**P20**); generator `fighter_state_gen.gd` (states built by playing inputs, PAT-TST-03).
 
 ### Step 13: Replays and debug commands
-- [ ] Replay format version 2 in `core/debug/replay_recorder.gd` and `tools/replay_cli.gd`: rule changes and debug commands as timed entries (PAT-DET-08); version 1 files still read; the U1 reader's rejection of version 2 is clean.
-- [ ] Debug commands in the simulation (cycle defence mode for a slot, cycle dummy modes, add or remove a dummy), accepted only when the session allows debug (playtest builds and tests).
-- [ ] Tests: round-trip of version 2; version 1 still replays; debug commands change only what they should.
+- [x] Replay format version 2 in `core/debug/replay_recorder.gd` and `tools/replay_cli.gd`: rule changes and debug commands as timed entries (PAT-DET-08); version 1 files still read; the U1 reader's rejection of version 2 is clean.
+- [x] Debug commands in the simulation (cycle defence mode for a slot, cycle dummy modes, add or remove a dummy), accepted only when the session allows debug (playtest builds and tests).
+- [x] Tests: round-trip of version 2; version 1 still replays; debug commands change only what they should.
 
 ### Step 14: View layers
-- [ ] `core/view/camera_view.gd`, `floor_layer.gd`, `shadow_layer.gd`, `fighter_layer.gd`, `fx_view.gd` (records in fixed arrays: 32 sparks, 128 drops, 16 floor marks; oldest, lowest-priority reuse; seeded view `SimRng` per event), `flash_layer.gd`; `core/debug/hitbox_overlay.gd`. Replace `core/view/test_floor.gd` and update `core/app/main.tscn`.
-- [ ] Blood (FULL, REDUCED, OFF), shake, flash and hit-stop shiver following the settings at the moment of each effect (BR-FX-01 to 06).
-- [ ] Tests: depth sort order; blood counts per setting; shake and flash scaled and whole pixels; same replay gives the same effect spawns (U2-NFR-DET-03); hash identical with effects at 0 and 100 (DET-04); node count unchanged over 600 stress ticks (PRF-04).
+- [x] `core/view/camera_view.gd`, `floor_layer.gd`, `shadow_layer.gd`, `fighter_layer.gd`, `fx_view.gd` (records in fixed arrays: 32 sparks, 128 drops, 16 floor marks; oldest, lowest-priority reuse; seeded view `SimRng` per event), `flash_layer.gd`; `core/debug/hitbox_overlay.gd`. Replace `core/view/test_floor.gd` and update `core/app/main.tscn`.
+- [x] Blood (FULL, REDUCED, OFF), shake, flash and hit-stop shiver following the settings at the moment of each effect (BR-FX-01 to 06).
+- [x] Tests: depth sort order; blood counts per setting; shake and flash scaled and whole pixels; same replay gives the same effect spawns (U2-NFR-DET-03); hash identical with effects at 0 and 100 (DET-04); node count unchanged over 600 stress ticks (PRF-04).
 
 ### Step 15: Placeholder sounds and audio
 - [ ] Download Kenney Impact Sounds and Interface Sounds (CC0) into a scratch folder, confirm the licence file and format, copy only the files used into `assets/audio/placeholder/`, and add each to `assets/manifest.csv` (`CC0-1.0`, pack URL). If the download can't be automated, stop and ask you to download the two zips.

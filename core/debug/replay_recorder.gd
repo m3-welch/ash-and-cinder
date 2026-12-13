@@ -7,10 +7,18 @@ extends RefCounted
 ## replay can start from the oldest snapshot still covered by the buffer. Rule settings are
 ## recorded when they change, and the state hash every 60 ticks for checking a replay.
 ##
+## Format 2 (U2, PAT-DET-08): the rule values also hold the hit-stop setting, and debug
+## commands (defence and dummy modes, dummy count) are timed entries applied at the start of
+## their tick. Format 1 files are still read (their rules have no hit-stop value, which means
+## 100). Later formats are refused with a message, not a crash.
+##
 ## Replay data is JSON-safe: 64-bit values (state, hashes) are written as decimal strings,
 ## because JSON numbers are doubles.
 
-const FORMAT: int = 1
+const FORMAT: int = 2
+const READABLE_FORMATS: Array[int] = [1, 2]
+## Rule values in format 1: friendly fire, then 3 per slot. Format 2 adds the hit-stop setting.
+const V1_RULE_COUNT: int = 1 + 4 * 3
 const CAPACITY_TICKS: int = 36000
 const SNAPSHOT_EVERY: int = 3600
 const HASH_EVERY: int = 60
@@ -34,6 +42,8 @@ var _rules: Dictionary = {}
 var _last_rules := PackedInt64Array()
 ## tick -> hash.
 var _hashes: Dictionary = {}
+## tick -> PackedInt64Array of (command, argument) pairs applied at the start of that tick.
+var _debug: Dictionary = {}
 
 
 func _init(p_capacity_ticks: int = CAPACITY_TICKS, p_snapshot_every: int = SNAPSHOT_EVERY) -> void:
@@ -55,6 +65,7 @@ func start(sim: GameSimulation, stage_path: String, seed_value: int) -> void:
 	_snapshots.clear()
 	_rules.clear()
 	_hashes.clear()
+	_debug.clear()
 	var state: WorldState = sim.get_state()
 	_first_tick = state.tick + 1
 	_newest_tick = state.tick
@@ -83,6 +94,8 @@ func on_tick(tick: int, frames: Dictionary, _tick_usec: int = 0) -> void:
 	if rules != _last_rules:
 		_rules[tick] = rules
 		_last_rules = rules
+	if not _sim.last_debug.is_empty():
+		_debug[tick] = _sim.last_debug.duplicate()
 	if tick % HASH_EVERY == 0:
 		_hashes[tick] = _sim.state_hash()
 	if tick % snapshot_every == 0:
@@ -130,6 +143,11 @@ func to_replay() -> Dictionary:
 	for t: int in _hashes:
 		if t > start_tick:
 			hashes[str(t)] = str(_hashes[t])
+	var debug: Dictionary = {}
+	for t: int in _debug:
+		if t > start_tick:
+			var commands: PackedInt64Array = _debug[t]
+			debug[str(t)] = _strings(commands)
 	return {
 		"format": FORMAT,
 		"stage": _stage_path,
@@ -140,10 +158,12 @@ func to_replay() -> Dictionary:
 		"ticks": ticks,
 		"rules": rules,
 		"hashes": hashes,
+		"debug": debug,
 	}
 
 
-## The rule values held in the state (friendly fire and each slot's assists).
+## The rule values held in the state: friendly fire, each slot's assists, then (format 2)
+## the hit-stop setting.
 static func rule_values(state: WorldState) -> PackedInt64Array:
 	var out := PackedInt64Array()
 	out.append(1 if state.friendly_fire else 0)
@@ -151,6 +171,7 @@ static func rule_values(state: WorldState) -> PackedInt64Array:
 		out.append(1 if a.simplified_combos else 0)
 		out.append(a.damage_taken_pct)
 		out.append(a.defence_window)
+	out.append(state.hitstop_pct)
 	return out
 
 
@@ -158,8 +179,8 @@ static func rule_values(state: WorldState) -> PackedInt64Array:
 ## Returns "" when every recorded hash matches, else the first difference.
 static func play(replay: Dictionary, on_hash: Callable = Callable()) -> String:
 	var fmt: int = to_int(replay.get("format", 0))
-	if fmt != FORMAT:
-		return "unknown replay format %d" % fmt
+	if not READABLE_FORMATS.has(fmt):
+		return "unknown replay format %d (this build reads formats 1 and 2)" % fmt
 	var stage_path: String = replay.get("stage", "")
 	if not ResourceLoader.exists(stage_path):
 		return "unknown stage %s" % stage_path
@@ -172,16 +193,23 @@ static func play(replay: Dictionary, on_hash: Callable = Callable()) -> String:
 		return "the start state could not be read"
 	var sim := GameSimulation.new(config, stage, GameDefs.new(), 0)
 	sim.restore(Snapshot.new(start_state))
+	sim.debug_enabled = true
 	var start_tick: int = to_int(replay.get("start_tick", 0))
 	var ticks: Array = replay.get("ticks", [])
 	var rules: Dictionary = replay.get("rules", {})
 	var hashes: Dictionary = replay.get("hashes", {})
+	var debug: Dictionary = replay.get("debug", {})
 	for n: int in range(ticks.size()):
 		var tick: int = start_tick + n + 1
 		var key: String = str(tick)
 		if rules.has(key):
 			var values: Array = rules[key]
 			_apply_rules(sim, _ints(values))
+		if debug.has(key):
+			var entry: Array = debug[key]
+			var commands: PackedInt64Array = _ints(entry)
+			for c: int in range(0, commands.size() - 1, 2):
+				sim.queue_debug(commands[c], commands[c + 1])
 		var frames: Dictionary = {}
 		var row: Array = ticks[n]
 		for slot: int in range(mini(row.size(), SLOTS)):
@@ -201,7 +229,8 @@ static func play(replay: Dictionary, on_hash: Callable = Callable()) -> String:
 
 
 static func _apply_rules(sim: GameSimulation, values: PackedInt64Array) -> void:
-	sim.set_rules(values[0] != 0)
+	var hitstop: int = values[V1_RULE_COUNT] if values.size() > V1_RULE_COUNT else 100
+	sim.set_rules(values[0] != 0, hitstop)
 	for slot: int in range(SLOTS):
 		var a := PlayerAssists.new()
 		a.simplified_combos = values[1 + slot * 3] != 0
