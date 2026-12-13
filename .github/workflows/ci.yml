@@ -42,6 +42,8 @@ jobs:
         run: tools/ci_local.sh fetch-godot
       - name: Run tests (gdUnit4, property tests with a fresh logged seed, golden replay)
         run: tools/ci_local.sh test
+      - name: Headless stress run (5 minutes on u2_stress, no engine errors)
+        run: tools/ci_local.sh stress
       - name: Upload test report
         if: always()
         uses: actions/upload-artifact@v4

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs the CI steps locally (and in CI). Usage:
-#   tools/ci_local.sh [checks] [test] [export] [fetch-godot] [fetch-templates]
+#   tools/ci_local.sh [checks] [test] [stress] [export] [fetch-godot] [fetch-templates]
 # With no arguments: checks and test. test and export need GODOT_BIN (fetch-godot sets it up in
 # .ci/godot, ignored by git). Honours PBT_SEED and PBT_RUNS.
 set -euo pipefail
@@ -30,6 +30,12 @@ run_tests() {
   "$GODOT_BIN" --headless --path . res://tools/check_scripts.tscn
   echo "== tests"
   tools/run_tests.sh
+}
+
+run_stress() {
+  : "${GODOT_BIN:?Set GODOT_BIN to the Godot ${version} binary (or run fetch-godot)}"
+  echo "== headless stress run (5 minutes, u2_stress)"
+  tools/stress_run.sh
 }
 
 run_export() {
@@ -76,6 +82,7 @@ for step in "${steps[@]}"; do
   case "$step" in
     checks) run_checks ;;
     test) run_tests ;;
+    stress) run_stress ;;
     export) run_export ;;
     fetch-godot) fetch_godot ;;
     fetch-templates) fetch_templates ;;

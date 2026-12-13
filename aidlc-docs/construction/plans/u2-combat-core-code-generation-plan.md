@@ -150,8 +150,8 @@ tests/golden/           u2_combat.inputs.json, u2_combat.replay.json
 - [x] Tests: gauges read state only; debug keys absent in release; player-text check passes.
 
 ### Step 17: Stress stage and benchmark
-- [ ] `data/stages/u2_stress.tres` (4 stand-ins on scripted inputs, 40 attacking dummies, effects at maximum) replacing U1's stress scene in the tick benchmark and the headless smoke run.
-- [ ] Tests: benchmark median under 2 ms on CI (U2-NFR-PRF-02); 5-minute headless run with no errors (REL-03).
+- [x] `data/stages/u2_stress.tres` (4 stand-ins on scripted inputs, 40 attacking dummies, effects at maximum) replacing U1's stress scene in the tick benchmark and the headless smoke run.
+- [x] Tests: benchmark median under 2 ms on CI (U2-NFR-PRF-02); 5-minute headless run with no errors (REL-03).
 
 ### Step 18: Golden replays
 - [ ] Re-record `tests/golden/u1_boxes.replay.json` once with `tools/update_golden.sh` (same inputs; reason in the commit message).
