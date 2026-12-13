@@ -321,3 +321,31 @@ U1 Q8: Playtest builds only (Recommended)"
 **Context**: CONSTRUCTION - U1 Foundation - Functional Design, Step 7. Awaiting explicit approval.
 
 ---
+## U1 Foundation - Functional Design Approval
+**Timestamp**: 2026-12-13T09:03:01Z
+**User Input**: "Continue to next stage"
+**AI Response**: "U1 functional design approved. Starting U1 NFR Requirements. Checked current versions: Godot latest stable 4.8-stable (Linux editor and export templates downloadable from GitHub releases from this environment), gdUnit4 v6.2.3, GUT v9.7.1. Created u1-foundation-nfr-requirements-plan.md with questions."
+**Context**: CONSTRUCTION - U1 Foundation - Functional Design approved; NFR Requirements started.
+
+---
+## U1 Foundation - NFR Requirements Answers (asked one by one in chat)
+**Timestamp**: 2026-12-13T09:24:40Z
+**User Input**: "U1 NFR Q1: Godot 4.8 (Recommended)
+U1 NFR Q2: gdUnit4 + PbtLib (Recommended)
+U1 NFR Q3: Fixed-point integers (Recommended)
+U1 NFR Q4: GitHub Actions (Recommended)
+U1 NFR Q5: Practical (Recommended)
+U1 NFR Q6: Accept as proposed (Recommended)
+U1 NFR Q7: No, checksum only (Recommended)
+U1 NFR Q8: Strict (Recommended)"
+**AI Response**: "Recorded answers in u1-foundation-nfr-requirements-plan.md. No ambiguity found, so no follow-up questions. Generated nfr-requirements.md (performance, determinism, reliability, maintainability, testing, usability and security requirements with targets and checks; scalability, availability and compliance N/A with rationale) and tech-stack-decisions.md (Godot 4.8-stable, Compatibility renderer, typed GDScript, gdUnit4 v6.2.3, in-house PbtLib meeting PBT-09, fixed-point 1/256 px, GitHub Actions, gdtoolkit). One choice not asked as a question: the Compatibility renderer, chosen for faster launch and lower power use on Deck; flagged to the user."
+**Context**: CONSTRUCTION - U1 Foundation - NFR Requirements, Steps 5-6.
+
+---
+## U1 Foundation - NFR Requirements Approval Prompt
+**Timestamp**: 2026-12-13T09:25:30Z
+**User Input**: "(pending)"
+**AI Response**: "Presented the standard 2-option completion message: Request Changes, or Continue to Next Stage (NFR Design). Extension compliance: PBT-09 compliant (PbtLib documented); PBT-07 and PBT-08 requirements set, verified in code generation; PBT-02 and PBT-03 N/A at this stage; Security and Resiliency disabled."
+**Context**: CONSTRUCTION - U1 Foundation - NFR Requirements, Step 7. Awaiting explicit approval.
+
+---

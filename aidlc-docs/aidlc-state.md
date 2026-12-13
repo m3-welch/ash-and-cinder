@@ -4,7 +4,7 @@
 - **Project Name**: Ash and Cinder (working title, taken from repository name)
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-13T02:01:57Z
-- **Current Stage**: CONSTRUCTION - Unit 1 Foundation, Functional Design
+- **Current Stage**: CONSTRUCTION - Unit 1 Foundation, NFR Requirements
 - **AI-DLC Version**: 1.0.1
 
 ## Workspace State
@@ -45,8 +45,8 @@
 ### 🟢 CONSTRUCTION PHASE
 Units (strict order): U1 Foundation, U2 Combat core, U3 Champions, U4 Enemies, U5 Co-op and stage, U6 Boss, U7 Front end
 - **Current unit**: U1 Foundation
-- [ ] Functional Design - EXECUTE (per unit) - U1 artifacts generated, awaiting approval
-- [ ] NFR Requirements - EXECUTE (per unit)
+- [ ] Functional Design - EXECUTE (per unit) - U1 approved
+- [ ] NFR Requirements - EXECUTE (per unit) - U1 in progress
 - [ ] NFR Design - EXECUTE (per unit)
 - [ ] Infrastructure Design - SKIP
 - [ ] Code Generation - EXECUTE
@@ -57,6 +57,6 @@ Units (strict order): U1 Foundation, U2 Combat core, U3 Champions, U4 Enemies, U
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: U1 Foundation - Functional Design (awaiting approval)
-- **Next Stage**: U1 Foundation - NFR Requirements
+- **Current Stage**: U1 Foundation - NFR Requirements (awaiting approval)
+- **Next Stage**: U1 Foundation - NFR Design
 - **Status**: In progress
