@@ -154,8 +154,8 @@ tests/golden/           u2_combat.inputs.json, u2_combat.replay.json
 - [x] Tests: benchmark median under 2 ms on CI (U2-NFR-PRF-02); 5-minute headless run with no errors (REL-03).
 
 ### Step 18: Golden replays
-- [ ] Re-record `tests/golden/u1_boxes.replay.json` once with `tools/update_golden.sh` (same inputs; reason in the commit message).
-- [ ] `tests/golden/u2_combat.inputs.json` (scripted: every move, grab and throws, a juggle to the cap, a parry, a super, a team attack; 2 players, 2 dummies, 1200+ ticks) and the recorded `u2_combat.replay.json`; the golden test runs both.
+- [x] Re-record `tests/golden/u1_boxes.replay.json` once with `tools/update_golden.sh` (same inputs; reason in the commit message).
+- [x] `tests/golden/u2_combat.inputs.json` (scripted: every move, grab and throws, a juggle to the cap, a parry, a super, a team attack; 2 players, 2 dummies, 1200+ ticks) and the recorded `u2_combat.replay.json`; the golden test runs both.
 
 ### Step 19: Test run counts, CI and checks
 - [ ] `Pbt.check`: `PBT_RUNS` overrides every default; fight properties default to 30 runs (PAT-TST-04).
