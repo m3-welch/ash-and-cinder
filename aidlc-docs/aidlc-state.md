@@ -4,7 +4,7 @@
 - **Project Name**: Ash and Cinder (working title, taken from repository name)
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-13T02:01:57Z
-- **Current Stage**: INCEPTION - User Stories, Part 2 Generation complete (awaiting approval of stories)
+- **Current Stage**: INCEPTION - Workflow Planning
 - **AI-DLC Version**: 1.0.1
 
 ## Workspace State
@@ -27,18 +27,34 @@
 | Resiliency Baseline | No | Requirements Analysis |
 | Property-Based Testing | Yes - Partial (PBT-02, PBT-03, PBT-07, PBT-08, PBT-09 blocking; others advisory) | Requirements Analysis |
 
+## Execution Plan Summary
+- **Total Stages**: 13 (11 execute, 2 skip/placeholder)
+- **Stages to Execute**: Application Design, Units Generation, then per unit: Functional Design, NFR Requirements, NFR Design, Code Generation; then Build and Test
+- **Stages to Skip**: Reverse Engineering (greenfield); Infrastructure Design (no cloud infrastructure; CI and export set up in Code Generation)
+
 ## Stage Progress
 ### 🔵 INCEPTION PHASE
 - [x] Workspace Detection
 - [-] Reverse Engineering (skipped: greenfield)
 - [x] Requirements Analysis (approved)
-- [x] User Stories (plan approved; personas.md and stories.md generated; awaiting user approval)
-- [ ] Workflow Planning
-- [ ] Application Design
-- [ ] Units Generation
+- [x] User Stories (approved)
+- [x] Workflow Planning (execution-plan.md generated; awaiting user approval)
+- [ ] Application Design - EXECUTE
+- [ ] Units Generation - EXECUTE
 
 ### 🟢 CONSTRUCTION PHASE
-- [ ] Not started
+- [ ] Functional Design - EXECUTE (per unit)
+- [ ] NFR Requirements - EXECUTE (per unit)
+- [ ] NFR Design - EXECUTE (per unit)
+- [ ] Infrastructure Design - SKIP
+- [ ] Code Generation - EXECUTE
+- [ ] Build and Test - EXECUTE
 
 ### 🟡 OPERATIONS PHASE
-- [ ] Placeholder
+- [ ] Operations - PLACEHOLDER
+
+## Current Status
+- **Lifecycle Phase**: INCEPTION
+- **Current Stage**: Workflow Planning complete (awaiting approval)
+- **Next Stage**: Application Design
+- **Status**: Awaiting user approval
