@@ -349,3 +349,28 @@ U1 NFR Q8: Strict (Recommended)"
 **Context**: CONSTRUCTION - U1 Foundation - NFR Requirements, Step 7. Awaiting explicit approval.
 
 ---
+## U1 Foundation - NFR Requirements Approval
+**Timestamp**: 2026-12-13T09:41:05Z
+**User Input**: "Continue to next stage"
+**AI Response**: "U1 NFR requirements approved. Starting U1 NFR Design: created u1-foundation-nfr-design-plan.md with questions, to be asked one by one in chat."
+**Context**: CONSTRUCTION - U1 Foundation - NFR Requirements approved; NFR Design started.
+
+---
+## U1 Foundation - NFR Design Answers (asked one by one in chat)
+**Timestamp**: 2026-12-13T09:58:20Z
+**User Input**: "U1 NFR Design Q1: Draw latest state (Recommended)
+U1 NFR Design Q2: Only when asked (Recommended)
+U1 NFR Design Q3: Fixed-size pools (Recommended)
+U1 NFR Design Q4: Main thread (Recommended)
+U1 NFR Design Q5: Yes, replay bug reports (Recommended)"
+**AI Response**: "Recorded answers in u1-foundation-nfr-design-plan.md. No ambiguity found. Generated nfr-design-patterns.md (performance, determinism, resilience, maintainability and test patterns mapped to NFR IDs) and logical-components.md (components, folders, Mermaid diagram with text alternative, build-type switches, budgets). New subfolders core/view/ and core/debug/ recorded."
+**Context**: CONSTRUCTION - U1 Foundation - NFR Design, Steps 5-6.
+
+---
+## U1 Foundation - NFR Design Approval Prompt
+**Timestamp**: 2026-12-13T09:59:10Z
+**User Input**: "(pending)"
+**AI Response**: "Presented the standard 2-option completion message: Request Changes, or Continue to Next Stage (Code Generation). Extension compliance: PBT-07, PBT-08 compliant at design level; PBT-09 compliant; PBT-02 and PBT-03 N/A at this stage; Security and Resiliency disabled."
+**Context**: CONSTRUCTION - U1 Foundation - NFR Design, Step 7. Awaiting explicit approval.
+
+---
