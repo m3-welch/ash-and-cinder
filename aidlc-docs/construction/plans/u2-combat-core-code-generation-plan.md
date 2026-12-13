@@ -163,8 +163,8 @@ tests/golden/           u2_combat.inputs.json, u2_combat.replay.json
 - [x] Confirm `tools/check_sim_purity.py` covers `core/sim/combat/`; the export presets leave dummies, the stress stage and debug keys out of `Linux Release`.
 
 ### Step 20: Full verification
-- [ ] Install gdtoolkit from `tools/requirements-ci.txt` on this machine (not yet installed) and run `tools/ci_local.sh` (format, lint, checks, the whole suite under 2 minutes, both golden replays).
-- [ ] Build the Linux playtest export and start it on this Deck.
+- [x] Install gdtoolkit from `tools/requirements-ci.txt` on this machine (not yet installed) and run `tools/ci_local.sh` (format, lint, checks, the whole suite under 2 minutes, both golden replays).
+- [x] Build the Linux playtest export and start it on this Deck.
 
 ### Step 21: Documentation and the playtest gate
 - [ ] Update `README.md` (U2 controls, debug keys, combat replay, nightly job).
