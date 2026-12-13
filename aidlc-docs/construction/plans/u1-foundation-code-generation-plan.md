@@ -127,13 +127,13 @@ tools/                          check scripts, ci_local.sh, replay.sh, update_go
 - [x] Tests: flow transitions, no ticks outside PLAYING, resume only when no slot is disconnected, catch-up cap set in project settings.
 
 ### Step 12: Front end (VIEW-03 scaling, US-39, US-30)
-- [ ] `core/view/screen_scale.gd` (pure: scale and layout from window size, BR-VID-01) and `core/view/screen_scaler.gd` (on ScreenRoot).
-- [ ] `core/view/frame.gd`: placeholder decorative frame drawn in code at the same scale (BR-VID-02).
-- [ ] `core/view/test_floor.gd`: floor band and one box per active slot, each labelled P1 to P4 as well as coloured; positions from `Fx.to_px_floor` (PAT-PRF-02).
-- [ ] `core/view/node_pool.gd` (pool with priority take-back; used from U2, tested now).
-- [ ] `core/ui/shell_ui.tscn` + scripts: Title (with save notice), Join (P1 to P4 panels, keyboard refused message), Pause (player and disconnect variants).
-- [ ] `core/app/main.tscn` and `main.gd`: the scene tree from frontend-components.md.
-- [ ] Tests: **P10** scaling property, table examples (Deck 3x with 64/76 margins, 1080p 5x, 1440p 6x, 4K 10x), NodePool take-back, scene smoke test (boot to title, join a simulated keyboard and pad, move, pause).
+- [x] `core/view/screen_scale.gd` (pure: scale and layout from window size, BR-VID-01) and `core/view/screen_scaler.gd` (on ScreenRoot).
+- [x] `core/view/frame.gd` (class `ViewFrame`): placeholder decorative frame drawn in code at the same scale (BR-VID-02).
+- [x] `core/view/test_floor.gd` (class `TestFloorView`): floor band and one box per active slot, each labelled P1 to P4 as well as coloured (tags drawn at screen resolution by `core/view/player_tags.gd` on TextLayer, BR-VID-03); positions from `Fx.to_px_floor` (PAT-PRF-02).
+- [x] `core/view/node_pool.gd` (pool with priority take-back; used from U2, tested now).
+- [x] `core/ui/shell_ui.tscn` + scripts: Title (with save notice), Join (P1 to P4 panels, keyboard refused message), Pause (player and disconnect variants).
+- [x] `core/app/main.tscn` and `main.gd`: the scene tree from frontend-components.md.
+- [x] Tests: **P10** scaling property, table examples (Deck 3x with 64/76 margins, 1080p 5x, 1440p 6x, 4K 10x), NodePool take-back, scene smoke test (boot to title, join a simulated keyboard and pad, move, pause).
 
 ### Step 13: Debug and playtest tools
 - [ ] `core/debug/frame_stats.gd` (5-minute ring buffer, CSV export with memory monitors).

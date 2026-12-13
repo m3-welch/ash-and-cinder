@@ -1,0 +1,78 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://core/app/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://core/view/screen_scaler.gd" id="2_scaler"]
+[ext_resource type="Script" path="res://core/view/frame.gd" id="3_frame"]
+[ext_resource type="Script" path="res://core/view/test_floor.gd" id="4_floor"]
+[ext_resource type="Script" path="res://core/view/player_tags.gd" id="5_tags"]
+[ext_resource type="PackedScene" path="res://core/ui/shell_ui.tscn" id="6_shell"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_main")
+
+[node name="ScreenRoot" type="Control" parent="." node_paths=PackedStringArray("game_area", "frame", "text_layer")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_scaler")
+game_area = NodePath("GameArea")
+frame = NodePath("Frame")
+text_layer = NodePath("TextLayer")
+
+[node name="Frame" type="Control" parent="ScreenRoot"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_frame")
+
+[node name="GameArea" type="SubViewportContainer" parent="ScreenRoot"]
+texture_filter = 1
+layout_mode = 0
+offset_right = 384.0
+offset_bottom = 216.0
+mouse_filter = 2
+stretch = true
+
+[node name="GameViewport" type="SubViewport" parent="ScreenRoot/GameArea"]
+disable_3d = true
+handle_input_locally = false
+snap_2d_transforms_to_pixel = true
+snap_2d_vertices_to_pixel = true
+canvas_item_default_texture_filter = 0
+size = Vector2i(384, 216)
+render_target_update_mode = 4
+
+[node name="WorldRoot" type="Node2D" parent="ScreenRoot/GameArea/GameViewport"]
+
+[node name="TestFloor" type="Node2D" parent="ScreenRoot/GameArea/GameViewport/WorldRoot"]
+script = ExtResource("4_floor")
+
+[node name="HudNative" type="CanvasLayer" parent="ScreenRoot/GameArea/GameViewport"]
+
+[node name="TextLayer" type="Control" parent="ScreenRoot"]
+clip_contents = true
+layout_mode = 0
+offset_right = 384.0
+offset_bottom = 216.0
+mouse_filter = 2
+
+[node name="PlayerTags" type="Control" parent="ScreenRoot/TextLayer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_tags")
+
+[node name="ShellUi" parent="ScreenRoot" instance=ExtResource("6_shell")]
+layout_mode = 1
