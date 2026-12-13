@@ -49,7 +49,7 @@ Units (strict order): U1 Foundation, U2 Combat core, U3 Champions, U4 Enemies, U
 - [ ] NFR Requirements - EXECUTE (per unit) - U1 approved; U2 approved
 - [ ] NFR Design - EXECUTE (per unit) - U1 approved; U2 approved
 - [ ] Infrastructure Design - SKIP
-- [ ] Code Generation - EXECUTE - U1 approved; U2 plan approved, generating
+- [ ] Code Generation - EXECUTE - U1 approved; U2 generated (all 21 plan steps done), awaiting approval; U2 playtest gate open
 - [ ] Build and Test - EXECUTE
 
 ### 🟡 OPERATIONS PHASE
@@ -57,6 +57,6 @@ Units (strict order): U1 Foundation, U2 Combat core, U3 Champions, U4 Enemies, U
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: U2 Movement and Combat Core - Code Generation (Part 2, generation)
+- **Current Stage**: U2 Movement and Combat Core - Code Generation (Part 2 complete, awaiting approval)
 - **Next Stage**: U3 The Four Champions (Functional Design)
-- **Status**: In progress
+- **Status**: Awaiting approval; playtest gate checklist in `aidlc-docs/construction/u2-combat-core/code/playtest-gate.md`

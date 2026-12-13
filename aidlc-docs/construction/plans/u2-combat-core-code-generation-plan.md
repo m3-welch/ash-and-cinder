@@ -167,8 +167,8 @@ tests/golden/           u2_combat.inputs.json, u2_combat.replay.json
 - [x] Build the Linux playtest export and start it on this Deck.
 
 ### Step 21: Documentation and the playtest gate
-- [ ] Update `README.md` (U2 controls, debug keys, combat replay, nightly job).
-- [ ] `aidlc-docs/construction/u2-combat-core/code/code-summary.md` (files, how each rule is met, test results, measured budgets) and `playtest-gate.md` (the checklist from U2-NFR §8, ready for you to work through on the Deck).
+- [x] Update `README.md` (U2 controls, debug keys, combat replay, nightly job).
+- [x] `aidlc-docs/construction/u2-combat-core/code/code-summary.md` (files, how each rule is met, test results, measured budgets) and `playtest-gate.md` (the checklist from U2-NFR §8, ready for you to work through on the Deck).
 
 ---
 

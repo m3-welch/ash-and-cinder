@@ -8,6 +8,8 @@ extends CanvasLayer
 ## worst of the last 120; input per slot; state hash once a second).
 ## F8, or Back+LB held for 1 s: write a bug report. F9: write the frame-time CSV.
 ## Launch option (U1 has no settings menu): `-- --set=<key>=<value>`, applied at the title.
+## `-- --stage=<id>` plays `data/stages/<id>.tres` instead of the test floor (for example
+## u2_stress for the U2 gate's frame capture).
 ## The time from launch to the first title screen is logged (U1-NFR-PRF-05).
 
 const WINDOW: int = 120
@@ -198,6 +200,9 @@ func _on_flow_changed(from: StringName, to: StringName) -> void:
 		_reached_title = true
 		print("playtest: launch to title %d ms" % Time.get_ticks_msec())
 		apply_launch_settings(OS.get_cmdline_user_args())
+		var stage: StageData = launch_stage(OS.get_cmdline_user_args())
+		if stage != null:
+			GameSession.stage = stage
 	if from == &"JOIN" and to == &"PLAYING" and GameSession.sim != null:
 		recorder.start(GameSession.sim, GameSession.stage.resource_path, GameSession.session_seed)
 	elif to == &"TITLE":
@@ -216,6 +221,22 @@ static func apply_launch_settings(args: PackedStringArray) -> int:
 		else:
 			printerr("playtest: setting not accepted: %s" % arg)
 	return accepted
+
+
+## The stage a `--stage=<id>` argument names, or null (none given, or no such stage).
+static func launch_stage(args: PackedStringArray) -> StageData:
+	for arg: String in args:
+		if not arg.begins_with("--stage="):
+			continue
+		var id: String = arg.substr(8)
+		var path: String = "res://data/stages/%s.tres" % id
+		var valid: bool = not id.is_empty() and id.is_valid_ascii_identifier()
+		if valid and ResourceLoader.exists(path):
+			var stage: StageData = load(path) as StageData
+			if stage != null:
+				return stage
+		printerr("playtest: no such stage: %s" % arg)
+	return null
 
 
 ## "true"/"false" to bool, whole numbers to int, anything else stays text.

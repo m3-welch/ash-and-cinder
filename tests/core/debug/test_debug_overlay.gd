@@ -107,3 +107,12 @@ func test_launch_settings_are_parsed_and_validated() -> void:
 	assert_int(DebugOverlay.apply_launch_settings(args)).is_equal(1)
 	assert_bool(SettingsService.get_value("rules.friendly_fire")).is_true()
 	SettingsService.use_model(SettingsModel.new())
+
+
+func test_launch_stage_loads_only_named_stages() -> void:
+	var stress: StageData = DebugOverlay.launch_stage(PackedStringArray(["--stage=u2_stress"]))
+	assert_object(stress).is_not_null()
+	assert_int(stress.dummy_count).is_equal(40)
+	assert_object(DebugOverlay.launch_stage(PackedStringArray(["--other"]))).is_null()
+	for bad: String in ["--stage=", "--stage=no_such_stage", "--stage=../config/sim_config"]:
+		assert_object(DebugOverlay.launch_stage(PackedStringArray([bad]))).is_null()

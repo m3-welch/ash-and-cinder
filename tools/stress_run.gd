@@ -53,9 +53,17 @@ func _process(_delta: float) -> bool:
 		_camera.fx_view.floor_layer = _camera.floor_layer
 		_camera.fx_view.flash_layer = _flash
 		_camera.hitbox_overlay.visible = true
-	if _t >= _ticks:
+	if _t == _ticks:
 		_report()
+		# Stop the sounds, then quit some frames later so the audio server lets go of them.
+		_audio.stop_all()
+		_t += 1
+		return false
+	if _t > _ticks + 30:
 		return true
+	if _t > _ticks:
+		_t += 1
+		return false
 	var start: int = Time.get_ticks_usec()
 	var result: TickResult = _sim.tick(StressInputs.inputs(_t))
 	var mid: int = Time.get_ticks_usec()

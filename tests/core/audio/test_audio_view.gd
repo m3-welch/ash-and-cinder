@@ -98,3 +98,12 @@ func test_every_sound_has_a_listed_file() -> void:
 		assert_object(stream).is_not_null()
 		var row: String = path.trim_prefix("res://") + ","
 		assert_str(manifest).override_failure_message("not in the manifest: " + path).contains(row)
+
+
+func test_stop_all_frees_every_player() -> void:
+	var view: AudioView = auto_free(AudioView.new())
+	add_child(view)
+	view.play(&"hit_light")
+	view.play(&"super")
+	view.stop_all()
+	assert_int(view.playing_count()).is_equal(0)

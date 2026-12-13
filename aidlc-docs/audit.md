@@ -545,3 +545,11 @@ U2 NFR Design Q4: Re-record once (Recommended)"
 **Context**: CONSTRUCTION - U2 Code Generation Part 2, Step 15
 
 ---
+
+## Code Generation - U2 Movement and Combat Core (Part 2 complete, approval prompt)
+**Timestamp**: 2026-12-13T12:45:00Z
+**User Input**: "(none yet; approval prompt about to be shown)"
+**AI Response**: "All 21 plan steps done and committed (not pushed). Checks pass; 296 gdUnit4 tests and 20 Python tests pass; both golden replays reproduce; the 5-minute headless stress run has no engine errors; the playtest export (72.7 MB) and a release export start on the Deck. Wrote code-summary.md and playtest-gate.md. Presenting the standard 2-option completion message: Request Changes or Continue to Next Stage (U3 The Four Champions)."
+**Context**: CONSTRUCTION - U2 Code Generation Part 2 complete, awaiting approval
+
+---

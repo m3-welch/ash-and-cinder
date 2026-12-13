@@ -135,6 +135,18 @@ func release(slot: int) -> void:
 	_players[slot].stop()
 
 
+## Stops every sound and drops the streams, so no playback outlives the view (a playback
+## still sounding at quit is reported by the engine as leaked).
+func stop_all() -> void:
+	for i: int in range(_players.size()):
+		release(i)
+		_players[i].stream = null
+
+
+func _exit_tree() -> void:
+	stop_all()
+
+
 func begin_frame() -> void:
 	_this_frame.clear()
 	for i: int in range(_players.size()):
