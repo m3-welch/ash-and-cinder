@@ -11,27 +11,32 @@ const OP_WAIT: int = 3
 
 ## One tick's buttons for a fighter: mostly attacks, sometimes a chord, jump, dodge or defend.
 static func buttons() -> Gen:
-	return Gen.one_of_gens(
-		[
-			Gen.constant(0),
-			Gen.constant(0),
-			Gen.constant(InputFrame.BTN_LIGHT),
-			Gen.constant(InputFrame.BTN_LIGHT),
-			Gen.constant(InputFrame.BTN_HEAVY),
-			Gen.constant(InputFrame.BTN_LIGHT | InputFrame.BTN_HEAVY),
-			Gen.constant(InputFrame.BTN_JUMP),
-			Gen.constant(InputFrame.BTN_DODGE),
-			Gen.constant(InputFrame.BTN_DEFEND),
-			Gen.constant(InputFrame.BTN_SUPER),
-			Gen.constant(InputFrame.BTN_TEAM),
-			Gen.int_range(0, InputFrame.ALL_BUTTONS & ~InputFrame.BTN_PAUSE),
-		]
+	return (
+		Gen
+		. one_of_gens(
+			[
+				Gen.constant(0),
+				Gen.constant(0),
+				Gen.constant(InputFrame.BTN_LIGHT),
+				Gen.constant(InputFrame.BTN_LIGHT),
+				Gen.constant(InputFrame.BTN_HEAVY),
+				Gen.constant(InputFrame.BTN_LIGHT | InputFrame.BTN_HEAVY),
+				Gen.constant(InputFrame.BTN_JUMP),
+				Gen.constant(InputFrame.BTN_DODGE),
+				Gen.constant(InputFrame.BTN_DEFEND),
+				Gen.constant(InputFrame.BTN_SUPER),
+				Gen.constant(InputFrame.BTN_TEAM),
+				Gen.int_range(0, InputFrame.ALL_BUTTONS & ~InputFrame.BTN_PAUSE),
+			]
+		)
 	)
 
 
 ## Held masks over time, as runs (a button held for a few ticks, then something else).
 static func held_runs(max_runs: int) -> Gen:
-	var run: Gen = Gen.tuple([buttons(), Gen.int_range(-1, 1), Gen.int_range(-1, 1), Gen.int_range(1, 12)])
+	var run: Gen = Gen.tuple(
+		[buttons(), Gen.int_range(-1, 1), Gen.int_range(-1, 1), Gen.int_range(1, 12)]
+	)
 	return Gen.array_of(run, 1, max_runs).map(
 		func(runs: Array) -> Array:
 			var out: Array = []
@@ -73,12 +78,15 @@ static func fight(max_runs: int, slots: int) -> Gen:
 
 ## Operations on one input buffer, for the P17 model test: [op, a, b, mask].
 static func buffer_ops(max_ops: int) -> Gen:
-	var op: Gen = Gen.tuple(
-		[
-			Gen.one_of([OP_PUSH, OP_PUSH, OP_PUSH, OP_CONSUME, OP_CONSUME, OP_CHORD, OP_WAIT]),
-			Gen.int_range(0, 6),
-			Gen.int_range(0, 6),
-			buttons(),
-		]
+	var op: Gen = (
+		Gen
+		. tuple(
+			[
+				Gen.one_of([OP_PUSH, OP_PUSH, OP_PUSH, OP_CONSUME, OP_CONSUME, OP_CHORD, OP_WAIT]),
+				Gen.int_range(0, 6),
+				Gen.int_range(0, 6),
+				buttons(),
+			]
+		)
 	)
 	return Gen.array_of(op, 1, max_ops)

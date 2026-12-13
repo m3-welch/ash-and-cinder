@@ -5,12 +5,12 @@ extends Node
 ## Boot order: translations, the profile (with a notice if it was damaged or too new), the
 ## settings from the profile (saved through SaveService), then GameSession shows the title.
 
-## Tests turn this off to set up the services before booting by hand.
-@export var auto_boot: bool = true
-
 ## Combat debug keys (F4-F7): created only when debug tools are on, and left out of the
 ## Linux Release export, so nothing here names their class (logical-components §3).
 const DEBUG_KEYS_PATH: String = "res://core/debug/combat_debug_keys.gd"
+
+## Tests turn this off to set up the services before booting by hand.
+@export var auto_boot: bool = true
 
 ## The combat debug keys node, or null when debug tools are off.
 var debug_keys: Node = null

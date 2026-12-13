@@ -20,6 +20,10 @@ var out_target := PackedInt32Array()
 var out_move := PackedInt32Array()
 ## Scratch for one hitbox's targets before sorting them by id.
 var _found := PackedInt32Array()
+var _x0: int = 0
+var _x1: int = 0
+var _y0: int = 0
+var _y1: int = 0
 
 
 func find(ctx: CombatCtx) -> void:
@@ -35,7 +39,8 @@ func find(ctx: CombatCtx) -> void:
 			continue
 		if a.state == FighterState.THROWN:
 			var half: int = a.hurt_w >> 1
-			_scan(ctx, ai, 0, -1, a.x - half, a.x + half, a.y, a.y + a.hurt_h, widest, 3)
+			_set_box(a.x - half, a.x + half, a.y, a.y + a.hurt_h)
+			_scan(ctx, ai, 0, -1, widest, 3)
 			continue
 		if a.move_id < 0:
 			continue
@@ -51,7 +56,8 @@ func find(ctx: CombatCtx) -> void:
 			var hw: int = moves.row(a.move_id, r, MoveTable.R_W) >> 1
 			var y0: int = a.y + moves.row(a.move_id, r, MoveTable.R_OY)
 			var y1: int = y0 + moves.row(a.move_id, r, MoveTable.R_H)
-			_scan(ctx, ai, r, a.move_id, cx - hw, cx + hw, y0, y1, widest, mask)
+			_set_box(cx - hw, cx + hw, y0, y1)
+			_scan(ctx, ai, r, a.move_id, widest, mask)
 
 
 func count() -> int:
@@ -93,18 +99,19 @@ func _sort_targets(ctx: CombatCtx) -> int:
 	return widest
 
 
-func _scan(
-	ctx: CombatCtx,
-	ai: int,
-	row: int,
-	move_id: int,
-	x0: int,
-	x1: int,
-	y0: int,
-	y1: int,
-	widest: int,
-	mask: int
-) -> void:
+## Sets the box the next _scan tests (kept in fields so _scan stays short and allocates nothing).
+func _set_box(x0: int, x1: int, y0: int, y1: int) -> void:
+	_x0 = x0
+	_x1 = x1
+	_y0 = y0
+	_y1 = y1
+
+
+func _scan(ctx: CombatCtx, ai: int, row: int, move_id: int, widest: int, mask: int) -> void:
+	var x0: int = _x0
+	var x1: int = _x1
+	var y0: int = _y0
+	var y1: int = _y1
 	var w: WorldState = ctx.world
 	var a: Fighter = w.fighters[ai]
 	var tol: int = ctx.cfg.depth_tolerance

@@ -60,9 +60,7 @@ static func consume(f: Fighter, button: int) -> void:
 
 ## The grab chord (BR-GRB-01): both buttons pressed within [param window] ticks of now, within
 ## [param chord] ticks of each other, and at least one of the presses not yet used. Uses both.
-static func consume_chord(
-	f: Fighter, a: int, b: int, chord: int, window: int, now: int
-) -> bool:
+static func consume_chord(f: Fighter, a: int, b: int, chord: int, window: int, now: int) -> bool:
 	var ta: int = f.press_tick[a]
 	var tb: int = f.press_tick[b]
 	var age_a: int = now - ta
@@ -76,4 +74,3 @@ static func consume_chord(
 		return false
 	f.consumed |= both_used
 	return true
-

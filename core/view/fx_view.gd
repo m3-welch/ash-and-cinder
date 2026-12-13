@@ -103,7 +103,9 @@ func on_events(result: TickResult, shake_pct: int, flash_pct: int, blood: Blood)
 				if drops > 0:
 					_blood(at, drops, blood == Blood.REDUCED, _floor_px(e.payload))
 					if blood == Blood.FULL and floor_layer != null:
-						floor_layer.add_mark(Vector2i(at.x, _floor_px(e.payload)), 3 + _rng.range_i(0, 2))
+						floor_layer.add_mark(
+							Vector2i(at.x, _floor_px(e.payload)), 3 + _rng.range_i(0, 2)
+						)
 				if heavy or e.payload.get("launch", false):
 					_shake(SHAKE_HEAVY, shake_pct)
 			CombatEvents.HIT_BLOCKED:

@@ -5,7 +5,6 @@ extends RefCounted
 ## walkable floor (BR-MOV-01) and every player to the camera's view (BR-MOV-05).
 
 
-
 static func step(ctx: CombatCtx, f: Fighter) -> void:
 	var cfg: SimConfig = ctx.cfg
 	match f.state:
@@ -19,11 +18,10 @@ static func step(ctx: CombatCtx, f: Fighter) -> void:
 				)
 				if f.move_tick < moving_until:
 					f.x += f.facing * ctx.move_field(f, MoveTable.M_STEP_X)
-		FighterState.HITSTUN, FighterState.BLOCKSTUN, FighterState.STAGGER, FighterState.KNOCKDOWN, FighterState.GETUP, FighterState.GRAB_WHIFF:
-			f.x += f.vx
-			f.z += f.vz
-			f.vx = _toward_zero(f.vx, cfg.friction)
-			f.vz = _toward_zero(f.vz, cfg.friction)
+		FighterState.HITSTUN, FighterState.BLOCKSTUN, FighterState.STAGGER:
+			_slide(f, cfg)
+		FighterState.KNOCKDOWN, FighterState.GETUP, FighterState.GRAB_WHIFF:
+			_slide(f, cfg)
 		FighterState.DODGE:
 			var t: int = f.state_tick
 			if t >= cfg.dodge_startup and t < cfg.dodge_startup + cfg.dodge_invuln:
@@ -85,6 +83,14 @@ static func _land(ctx: CombatCtx, f: Fighter) -> void:
 			f.thrown_damage = 0
 			ctx.enter(f, FighterState.KNOCKDOWN)
 			ctx.emit(CombatEvents.KNOCKED_DOWN, {"fighter": f.id})
+
+
+## Knockback slide: moves by the velocity, then friction slows it.
+static func _slide(f: Fighter, cfg: SimConfig) -> void:
+	f.x += f.vx
+	f.z += f.vz
+	f.vx = _toward_zero(f.vx, cfg.friction)
+	f.vz = _toward_zero(f.vz, cfg.friction)
 
 
 static func _toward_zero(v: int, by: int) -> int:

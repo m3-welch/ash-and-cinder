@@ -96,4 +96,7 @@ func _draw_gauge(f: Fighter) -> void:
 			draw_rect(Rect2(r), METER, false, 1.0)
 			if i == seg.x and seg.y > 0:
 				var fill: int = Fx.floor_div((r.size.x - 2) * seg.y, 1000)
-				draw_rect(Rect2(r.position + Vector2i(1, 1), Vector2i(fill, r.size.y - 2)), METER.darkened(0.35))
+				draw_rect(
+					Rect2(r.position + Vector2i(1, 1), Vector2i(fill, r.size.y - 2)),
+					METER.darkened(0.35)
+				)

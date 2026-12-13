@@ -43,14 +43,26 @@ static func from_search(search: HitSearch) -> PackedStringArray:
 	var out := PackedStringArray()
 	for k: int in range(search.count()):
 		out.append(
-			"%d:%d:%d:%d"
-			% [search.out_attacker[k], search.out_row[k], search.out_target[k], search.out_move[k]]
+			(
+				"%d:%d:%d:%d"
+				% [
+					search.out_attacker[k],
+					search.out_row[k],
+					search.out_target[k],
+					search.out_move[k]
+				]
+			)
 		)
 	return out
 
 
 static func _targets(
-	ctx: CombatCtx, ai: int, row: int, move_id: int, box: Array[int], mask: int,
+	ctx: CombatCtx,
+	ai: int,
+	row: int,
+	move_id: int,
+	box: Array[int],
+	mask: int,
 	out: PackedStringArray
 ) -> void:
 	var w: WorldState = ctx.world

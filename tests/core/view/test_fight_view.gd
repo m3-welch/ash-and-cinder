@@ -179,8 +179,11 @@ func test_camera_offset_is_whole_pixels() -> void:
 func test_node_count_is_unchanged_over_600_stress_ticks() -> void:
 	var camera: CameraView = auto_free(CameraView.new())
 	for pair: Array in [
-		["FloorLayer", FloorLayer], ["ShadowLayer", ShadowLayer], ["FighterLayer", FighterLayer],
-		["FxLayer", FxView], ["HitboxOverlay", HitboxOverlay]
+		["FloorLayer", FloorLayer],
+		["ShadowLayer", ShadowLayer],
+		["FighterLayer", FighterLayer],
+		["FxLayer", FxView],
+		["HitboxOverlay", HitboxOverlay]
 	]:
 		var script: GDScript = pair[1]
 		var node: Node2D = script.new()

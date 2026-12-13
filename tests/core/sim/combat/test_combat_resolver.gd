@@ -361,10 +361,15 @@ func test_p22_one_hit_per_target_per_hit_index() -> void:
 					var src: StringName = e.payload["source"]
 					if src != &"move" and src != &"body":
 						continue
-					var key: String = "%d/%d/%d/%d" % [
-						e.payload["attacker"], e.payload["instance"], e.payload["row"],
-						e.payload["target"]
-					]
+					var key: String = (
+						"%d/%d/%d/%d"
+						% [
+							e.payload["attacker"],
+							e.payload["instance"],
+							e.payload["row"],
+							e.payload["target"]
+						]
+					)
 					if seen.has(key):
 						return "tick %d: %s hit twice" % [r.tick, key]
 					seen[key] = true

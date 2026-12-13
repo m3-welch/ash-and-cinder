@@ -19,9 +19,11 @@ func test_every_combat_event_kind_has_a_sound_or_is_listed_silent() -> void:
 		if AudioView.SILENT.has(kind):
 			assert_str(String(sound)).override_failure_message("%s is silent" % kind).is_empty()
 		else:
-			assert_bool(AudioView.PRIORITY.has(sound)).override_failure_message(
-				"%s has no sound" % kind
-			).is_true()
+			(
+				assert_bool(AudioView.PRIORITY.has(sound))
+				. override_failure_message("%s has no sound" % kind)
+				. is_true()
+			)
 
 
 func test_hit_types_sound_different() -> void:

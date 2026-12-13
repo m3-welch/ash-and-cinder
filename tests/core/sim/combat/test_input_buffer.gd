@@ -46,9 +46,12 @@ func test_chord_in_either_order_within_three_ticks() -> void:
 	var f := Fighter.new()
 	_push(f, InputFrame.BTN_HEAVY, 10)
 	_push(f, InputFrame.BTN_LIGHT, 13)
-	assert_bool(
-		InputBuffer.consume_chord(f, InputBuffer.LIGHT, InputBuffer.HEAVY, CHORD, WINDOW, 13)
-	).is_true()
+	(
+		assert_bool(
+			InputBuffer.consume_chord(f, InputBuffer.LIGHT, InputBuffer.HEAVY, CHORD, WINDOW, 13)
+		)
+		. is_true()
+	)
 	assert_bool(InputBuffer.consume_if_pressed(f, InputBuffer.LIGHT, WINDOW, 13)).is_false()
 	assert_bool(InputBuffer.consume_if_pressed(f, InputBuffer.HEAVY, WINDOW, 13)).is_false()
 
@@ -57,9 +60,12 @@ func test_chord_too_far_apart_is_not_a_chord() -> void:
 	var f := Fighter.new()
 	_push(f, InputFrame.BTN_LIGHT, 10)
 	_push(f, InputFrame.BTN_HEAVY, 14)
-	assert_bool(
-		InputBuffer.consume_chord(f, InputBuffer.LIGHT, InputBuffer.HEAVY, CHORD, WINDOW, 14)
-	).is_false()
+	(
+		assert_bool(
+			InputBuffer.consume_chord(f, InputBuffer.LIGHT, InputBuffer.HEAVY, CHORD, WINDOW, 14)
+		)
+		. is_false()
+	)
 
 
 func test_chord_uses_a_light_already_spent_on_start_up() -> void:
@@ -68,9 +74,12 @@ func test_chord_uses_a_light_already_spent_on_start_up() -> void:
 	_push(f, InputFrame.BTN_LIGHT, 10)
 	assert_bool(InputBuffer.consume_if_pressed(f, InputBuffer.LIGHT, WINDOW, 10)).is_true()
 	_push(f, InputFrame.BTN_HEAVY, 12)
-	assert_bool(
-		InputBuffer.consume_chord(f, InputBuffer.LIGHT, InputBuffer.HEAVY, CHORD, WINDOW, 12)
-	).is_true()
+	(
+		assert_bool(
+			InputBuffer.consume_chord(f, InputBuffer.LIGHT, InputBuffer.HEAVY, CHORD, WINDOW, 12)
+		)
+		. is_true()
+	)
 
 
 ## P17: against a simple model, a press is used at most once and never after its window.
@@ -103,7 +112,9 @@ func test_p17_buffer_matches_a_list_model() -> void:
 						now += 3
 						InputBuffer.push_empty(f)
 					InputStreamGen.OP_CONSUME:
-						var live: bool = not used[a] and now - press[a] >= 0 and now - press[a] < WINDOW
+						var live: bool = (
+							not used[a] and now - press[a] >= 0 and now - press[a] < WINDOW
+						)
 						var got: bool = InputBuffer.consume_if_pressed(f, a, WINDOW, now)
 						if got != live:
 							return "consume %d at %d: buffer %s, model %s" % [a, now, got, live]

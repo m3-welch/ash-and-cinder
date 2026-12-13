@@ -6,7 +6,6 @@ extends RefCounted
 ## STAND never acts. BLOCK holds DEFEND (block mode). ATTACK faces the nearest player and
 ## presses LIGHT (its kit's slow strike) every SimConfig.dummy_attack_every ticks.
 
-
 ## Reused every call (no allocation per tick).
 static var _frame: InputFrame = InputFrame.new()
 
@@ -41,7 +40,9 @@ static func refill(ctx: CombatCtx, d: Fighter) -> void:
 
 static func set_mode(d: Fighter, mode: int) -> void:
 	d.dummy_mode = mode
-	d.defence_mode = FighterKit.Defence.BLOCK if mode == StageData.DummyMode.BLOCK else FighterKit.Defence.NONE
+	d.defence_mode = (
+		FighterKit.Defence.BLOCK if mode == StageData.DummyMode.BLOCK else FighterKit.Defence.NONE
+	)
 
 
 static func _nearest_player(ctx: CombatCtx, d: Fighter) -> Fighter:

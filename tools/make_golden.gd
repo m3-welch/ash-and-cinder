@@ -54,4 +54,9 @@ static func _write(path: String, replay: Dictionary) -> void:
 	f.store_string(JSON.stringify(replay, "", false) + "\n")
 	f.close()
 	var ticks: Array = replay["ticks"]
-	print("make_golden: wrote %s (%d ticks, final hash %s)" % [path, ticks.size(), replay["final_hash"]])
+	print(
+		(
+			"make_golden: wrote %s (%d ticks, final hash %s)"
+			% [path, ticks.size(), replay["final_hash"]]
+		)
+	)

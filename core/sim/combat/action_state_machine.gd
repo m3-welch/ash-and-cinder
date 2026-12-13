@@ -8,7 +8,6 @@ extends RefCounted
 ## (PAT-RES-07). Hits taken are applied by CombatResolver, grabs by GrabSystem.
 
 
-
 static func step(ctx: CombatCtx, f: Fighter) -> void:
 	f.state_tick += 1
 	if f.move_id >= 0:
@@ -30,11 +29,17 @@ static func step(ctx: CombatCtx, f: Fighter) -> void:
 		FighterState.GRABBING:
 			GrabSystem.step_holder(ctx, f)
 		FighterState.BLOCK:
-			if f.defence_mode != FighterKit.Defence.BLOCK or not InputBuffer.is_held(f, InputBuffer.DEFEND):
+			if (
+				f.defence_mode != FighterKit.Defence.BLOCK
+				or not InputBuffer.is_held(f, InputBuffer.DEFEND)
+			):
 				to_idle(ctx, f)
 		FighterState.BLOCKSTUN:
 			if f.stun <= 0:
-				if f.defence_mode == FighterKit.Defence.BLOCK and InputBuffer.is_held(f, InputBuffer.DEFEND):
+				if (
+					f.defence_mode == FighterKit.Defence.BLOCK
+					and InputBuffer.is_held(f, InputBuffer.DEFEND)
+				):
 					ctx.enter(f, FighterState.BLOCK)
 				else:
 					to_idle(ctx, f)
@@ -103,7 +108,9 @@ static func _free(ctx: CombatCtx, f: Fighter) -> void:
 	if InputBuffer.consume_if_pressed(f, InputBuffer.SUPER, win, now):
 		if MeterSystem.try_super(ctx, f):
 			return
-	if InputBuffer.consume_chord(f, InputBuffer.LIGHT, InputBuffer.HEAVY, ctx.cfg.chord_ticks, win, now):
+	if InputBuffer.consume_chord(
+		f, InputBuffer.LIGHT, InputBuffer.HEAVY, ctx.cfg.chord_ticks, win, now
+	):
 		GrabSystem.try_grab(ctx, f)
 		return
 	if f.dodge_cooldown <= 0 and InputBuffer.consume_if_pressed(f, InputBuffer.DODGE, win, now):
@@ -114,7 +121,10 @@ static func _free(ctx: CombatCtx, f: Fighter) -> void:
 		f.vz = 0
 		ctx.enter(f, FighterState.BLOCK)
 		return
-	if f.defence_mode == FighterKit.Defence.PARRY and InputBuffer.consume_if_pressed(f, InputBuffer.DEFEND, win, now):
+	if (
+		f.defence_mode == FighterKit.Defence.PARRY
+		and InputBuffer.consume_if_pressed(f, InputBuffer.DEFEND, win, now)
+	):
 		f.vx = 0
 		f.vz = 0
 		ctx.enter(f, FighterState.PARRY)
@@ -203,9 +213,13 @@ static func _try_cancel(ctx: CombatCtx, f: Fighter) -> bool:
 	var kind: int = ctx.move_field(f, MoveTable.M_KIND)
 	var startup: int = ctx.move_field(f, MoveTable.M_STARTUP)
 	var active: int = ctx.move_field(f, MoveTable.M_ACTIVE)
-	var opener: bool = (kind == MoveTable.KIND_LIGHT and f.combo_index == 1) or kind == MoveTable.KIND_HEAVY
+	var opener: bool = (
+		(kind == MoveTable.KIND_LIGHT and f.combo_index == 1) or kind == MoveTable.KIND_HEAVY
+	)
 	if opener and f.move_tick < startup:
-		if InputBuffer.consume_chord(f, InputBuffer.LIGHT, InputBuffer.HEAVY, ctx.cfg.chord_ticks, win, now):
+		if InputBuffer.consume_chord(
+			f, InputBuffer.LIGHT, InputBuffer.HEAVY, ctx.cfg.chord_ticks, win, now
+		):
 			ctx.clear_move(f)
 			f.auto_step = 0
 			GrabSystem.try_grab(ctx, f)

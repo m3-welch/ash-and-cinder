@@ -105,7 +105,6 @@ func tick() -> TickResult:
 	return r
 
 
-
 func run(ticks: int) -> void:
 	for i: int in range(ticks):
 		tick()

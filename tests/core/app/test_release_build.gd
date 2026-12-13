@@ -8,14 +8,19 @@ const DEBUG_KEYS: String = "core/debug/combat_debug_keys.gd"
 const STRESS_STAGE: String = "data/stages/u2_stress.tres"
 const TEST_FLOOR: StageData = preload("res://data/stages/test_floor.tres")
 ## Folders that are never exported (the exclude filter of both presets).
-const NOT_SHIPPED: Array[String] = ["tests/", "tools/", "addons/gdUnit4/", "aidlc-docs/", "reports/"]
+const NOT_SHIPPED: Array[String] = [
+	"tests/", "tools/", "addons/gdUnit4/", "aidlc-docs/", "reports/"
+]
 
 
 func _preset_value(preset_name: String, key: String) -> String:
 	var cfg := ConfigFile.new()
 	assert_int(cfg.load(PRESETS)).is_equal(OK)
 	for section: String in cfg.get_sections():
-		if cfg.has_section_key(section, "name") and str(cfg.get_value(section, "name")) == preset_name:
+		if (
+			cfg.has_section_key(section, "name")
+			and str(cfg.get_value(section, "name")) == preset_name
+		):
 			return str(cfg.get_value(section, key, ""))
 	return ""
 
@@ -43,9 +48,13 @@ func test_playtest_preset_keeps_debug_tools() -> void:
 func test_nothing_shipped_names_the_excluded_files() -> void:
 	var found: PackedStringArray = []
 	_scan("res://", found)
-	assert_array(Array(found)).override_failure_message(
-		"shipped files that need a release-excluded file: %s" % ", ".join(found)
-	).is_empty()
+	(
+		assert_array(Array(found))
+		. override_failure_message(
+			"shipped files that need a release-excluded file: %s" % ", ".join(found)
+		)
+		. is_empty()
+	)
 
 
 func _scan(dir_path: String, found: PackedStringArray) -> void:

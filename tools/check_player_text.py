@@ -19,6 +19,7 @@ UI_DIRS = ("core/ui/", "core/view/", "core/app/")
 SCENE_TEXT = re.compile(r'^(text|placeholder_text|tooltip_text|title)\s*=\s*"(.*)"\s*$')
 PROSE = re.compile(r"[A-Za-z]{2,}[ ,.!?']+[A-Za-z]{2,}")
 KEY = re.compile(r"^[a-z0-9_]+(\.[a-z0-9_]+)+$")
+RESOURCE_PATH = re.compile(r"^(res|user)://\S+$")
 
 
 def check(root: str) -> list:
@@ -40,7 +41,7 @@ def check(root: str) -> list:
                 if "Loc.t(" in line or line.lstrip().startswith("#"):
                     continue
                 for text in string_literals(line):
-                    if PROSE.search(text) and not KEY.match(text):
+                    if PROSE.search(text) and not KEY.match(text) and not RESOURCE_PATH.match(text):
                         problems.append(f"{rel}:{n}: literal player text {text!r}; use Loc.t")
     return problems
 

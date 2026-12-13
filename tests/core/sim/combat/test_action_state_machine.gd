@@ -211,12 +211,15 @@ func test_simplified_combos_run_the_auto_combo_from_one_press() -> void:
 		if e.type == CombatEvents.ATTACK_STARTED:
 			var m: int = e.payload["move"]
 			started.append(m)
-	assert_array(started).is_equal(
-		[
-			_move(fx, &"standin_light_1"),
-			_move(fx, &"standin_light_2"),
-			_move(fx, &"standin_launcher"),
-		]
+	(
+		assert_array(started)
+		. is_equal(
+			[
+				_move(fx, &"standin_light_1"),
+				_move(fx, &"standin_light_2"),
+				_move(fx, &"standin_launcher"),
+			]
+		)
 	)
 
 

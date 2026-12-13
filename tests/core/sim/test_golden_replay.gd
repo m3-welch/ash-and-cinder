@@ -9,9 +9,16 @@ const U2_GOLDEN: String = "res://tests/golden/u2_combat.replay.json"
 const U2_SCRIPT: String = "res://tests/golden/u2_combat.inputs.json"
 ## The U2 golden must cover each of these (U2 plan Step 18). Moves count when they start or hit.
 const COVERAGE_MOVES: Array[StringName] = [
-	&"standin_light_1", &"standin_light_2", &"standin_light_3", &"standin_heavy",
-	&"standin_launcher", &"standin_air_light", &"standin_air_heavy", &"standin_grab_strike",
-	&"standin_super", &"standin_team",
+	&"standin_light_1",
+	&"standin_light_2",
+	&"standin_light_3",
+	&"standin_heavy",
+	&"standin_launcher",
+	&"standin_air_light",
+	&"standin_air_heavy",
+	&"standin_grab_strike",
+	&"standin_super",
+	&"standin_team",
 ]
 const COVERAGE_THROWS: Array[StringName] = [&"forward", &"back", &"up", &"down"]
 
@@ -100,13 +107,28 @@ func test_u2_golden_covers_the_checklist() -> void:
 	assert_int(dummies).is_equal(2)
 	for m: StringName in COVERAGE_MOVES:
 		var index: int = sim.get_moves().move_index(m)
-		assert_bool(seen.has("move_%d" % index)).override_failure_message("u2 golden never uses %s" % m).is_true()
+		(
+			assert_bool(seen.has("move_%d" % index))
+			. override_failure_message("u2 golden never uses %s" % m)
+			. is_true()
+		)
 	for d: StringName in COVERAGE_THROWS:
 		var key: String = "throw_" + String(d)
-		assert_bool(seen.has(key)).override_failure_message("u2 golden has no %s throw" % d).is_true()
+		(
+			assert_bool(seen.has(key))
+			. override_failure_message("u2 golden has no %s throw" % d)
+			. is_true()
+		)
 	for ev: StringName in [
-		CombatEvents.GRAB_STARTED, CombatEvents.HIT_PARRIED, CombatEvents.LAUNCHED,
-		CombatEvents.SUPER_STARTED, CombatEvents.TEAM_ATTACK_STARTED,
+		CombatEvents.GRAB_STARTED,
+		CombatEvents.HIT_PARRIED,
+		CombatEvents.LAUNCHED,
+		CombatEvents.SUPER_STARTED,
+		CombatEvents.TEAM_ATTACK_STARTED,
 	]:
 		assert_bool(seen.has(ev)).override_failure_message("u2 golden has no %s" % ev).is_true()
-	assert_bool(seen.has("juggle_cap")).override_failure_message("u2 golden never caps a juggle").is_true()
+	(
+		assert_bool(seen.has("juggle_cap"))
+		. override_failure_message("u2 golden never caps a juggle")
+		. is_true()
+	)

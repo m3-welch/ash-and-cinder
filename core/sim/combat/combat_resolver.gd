@@ -9,7 +9,6 @@ extends RefCounted
 ## has no hurtbox (CombatCtx.hurtbox_active).
 
 
-
 static func resolve(ctx: CombatCtx, search: HitSearch) -> void:
 	search.find(ctx)
 	var w: WorldState = ctx.world
@@ -46,7 +45,14 @@ static func _apply(ctx: CombatCtx, a: Fighter, move_id: int, row: int, t: Fighte
 	var moves: MoveTable = ctx.moves
 	var kind: int = moves.get_move(move_id, MoveTable.M_KIND)
 	var same_team: bool = a.team == t.team
-	if same_team and (not ctx.world.friendly_fire or kind == MoveTable.KIND_SUPER or kind == MoveTable.KIND_TEAM):
+	if (
+		same_team
+		and (
+			not ctx.world.friendly_fire
+			or kind == MoveTable.KIND_SUPER
+			or kind == MoveTable.KIND_TEAM
+		)
+	):
 		return
 	a.reg_add(t.id, row)
 	a.move_hit = true

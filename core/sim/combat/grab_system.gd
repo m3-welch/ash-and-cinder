@@ -6,7 +6,6 @@ extends RefCounted
 ## set and cleared together (P23). A hold lasts at most SimConfig.grab_hold_ticks.
 
 
-
 ## The LIGHT + HEAVY chord came out: grab the nearest valid target in reach, or whiff.
 static func try_grab(ctx: CombatCtx, f: Fighter) -> void:
 	f.vx = 0
@@ -167,7 +166,9 @@ static func _strike(ctx: CombatCtx, f: Fighter, t: Fighter, strike: int) -> void
 		if t.health <= 0:
 			CombatResolver.knock_out(ctx, t)
 		ctx.start_move(f, strike, FighterState.ATTACK)
-		f.move_tick = moves.get_move(strike, MoveTable.M_STARTUP) + moves.get_move(strike, MoveTable.M_ACTIVE)
+		f.move_tick = (
+			moves.get_move(strike, MoveTable.M_STARTUP) + moves.get_move(strike, MoveTable.M_ACTIVE)
+		)
 
 
 ## Throws the held target in the held direction (BR-GRB-06, 07).

@@ -82,22 +82,25 @@ func _program() -> Array[Callable]:
 		p.append_array([_wait_dummy(0), _approach(0, 0, 24), _press(0, L | H), _wait(2)])
 		p.append_array([_press(0, H, dir.x, dir.y), _wait_free(0)])
 	p.append(_note("P2 parries an attacking dummy"))
-	p.append_array(
-		[
-			_debug(GameSimulation.CMD_CYCLE_DEFENCE, 1),
-			_debug(GameSimulation.CMD_CYCLE_DUMMY_MODE, 0),
-			_wait(1),
-			_debug(GameSimulation.CMD_CYCLE_DUMMY_MODE, 0),
-			_approach(1, 1, 24),
-			_parry(1, 1),
-			_debug(GameSimulation.CMD_CYCLE_DUMMY_MODE, 0),
-			_wait(1),
-			_debug(GameSimulation.CMD_CYCLE_DEFENCE, 1),
-			_wait(1),
-			_debug(GameSimulation.CMD_CYCLE_DEFENCE, 1),
-			_wait_free(0),
-			_wait_free(1),
-		]
+	(
+		p
+		. append_array(
+			[
+				_debug(GameSimulation.CMD_CYCLE_DEFENCE, 1),
+				_debug(GameSimulation.CMD_CYCLE_DUMMY_MODE, 0),
+				_wait(1),
+				_debug(GameSimulation.CMD_CYCLE_DUMMY_MODE, 0),
+				_approach(1, 1, 24),
+				_parry(1, 1),
+				_debug(GameSimulation.CMD_CYCLE_DUMMY_MODE, 0),
+				_wait(1),
+				_debug(GameSimulation.CMD_CYCLE_DEFENCE, 1),
+				_wait(1),
+				_debug(GameSimulation.CMD_CYCLE_DEFENCE, 1),
+				_wait_free(0),
+				_wait_free(1),
+			]
+		)
 	)
 	p.append(_note("P1 launches, then both players juggle with lights until the cap"))
 	p.append(_loop_until(func() -> bool: return capped, _juggle_attempt))
@@ -115,15 +118,28 @@ func _program() -> Array[Callable]:
 
 func _juggle_attempt() -> Array[Callable]:
 	return [
-		_wait_dummy(0), _approach(1, 0, 24, -1), _approach(0, 0, 24, 1), _press(0, L), _wait(7),
-		_press(0, H), _juggle(), _wait_free(0), _wait_free(1),
+		_wait_dummy(0),
+		_approach(1, 0, 24, -1),
+		_approach(0, 0, 24, 1),
+		_press(0, L),
+		_wait(7),
+		_press(0, H),
+		_juggle(),
+		_wait_free(0),
+		_wait_free(1),
 	]
 
 
 func _light_string(slot: int, d: int) -> Array[Callable]:
 	return [
-		_wait_dummy(d), _approach(slot, d, 24), _press(slot, L), _wait(7), _press(slot, L),
-		_wait(8), _press(slot, L), _wait_free(slot),
+		_wait_dummy(d),
+		_approach(slot, d, 24),
+		_press(slot, L),
+		_wait(7),
+		_press(slot, L),
+		_wait(8),
+		_press(slot, L),
+		_wait_free(slot),
 	]
 
 
@@ -341,9 +357,12 @@ func _save(ticks: int) -> void:
 	var f: FileAccess = FileAccess.open(OUT, FileAccess.WRITE)
 	f.store_string(JSON.stringify(script, " ", false) + "\n")
 	f.close()
-	print("author_combat_script: %d ticks, %d steps, capped %s, parried %s" % [
-		ticks, steps.size(), capped, parried
-	])
+	print(
+		(
+			"author_combat_script: %d ticks, %d steps, capped %s, parried %s"
+			% [ticks, steps.size(), capped, parried]
+		)
+	)
 
 
 static func _same(a: PackedInt32Array, b: PackedInt32Array, s: int) -> bool:

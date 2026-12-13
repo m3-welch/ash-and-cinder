@@ -6,7 +6,6 @@ extends RefCounted
 ## clamps to 0..meter_max (BR-MTR-01). This class pays for supers and team attacks.
 
 
-
 ## SUPER pressed: spend a segment and start the super, or report "not ready" (BR-MTR-03).
 static func try_super(ctx: CombatCtx, f: Fighter) -> bool:
 	var super_move: int = ctx.kit(f, MoveTable.KIT_SUPER)
@@ -54,9 +53,7 @@ static func can_join(ctx: CombatCtx, p: Fighter) -> bool:
 ## TEAM pressed (BR-TEAM-01 to 05). Needs 2 players in the game and 2 participants.
 static func try_team(ctx: CombatCtx, f: Fighter) -> bool:
 	var joined: Array[Fighter] = participants(ctx, f)
-	var ok: bool = (
-		ctx.world.player_count() >= 2 and joined.size() >= 2 and joined.has(f)
-	)
+	var ok: bool = ctx.world.player_count() >= 2 and joined.size() >= 2 and joined.has(f)
 	if not ok:
 		ctx.emit(CombatEvents.TEAM_ATTACK_UNAVAILABLE, {"fighter": f.id})
 		return false

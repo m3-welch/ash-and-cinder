@@ -91,6 +91,11 @@ class PlayerTextTests(TempRepo):
         self.write("core/view/b.gd", 'var s := "Game over. Try again"\n')
         self.assertEqual(len(check_player_text.check(self.root)), 1)
 
+    def test_resource_paths_pass(self):
+        self.write("core/app/a.gd", 'const P := "res://core/debug/combat_debug_keys.gd"\n')
+        self.write("core/app/b.gd", 'const U := "user://save/profile.json"\n')
+        self.assertEqual(check_player_text.check(self.root), [])
+
     def test_scene_text_fails(self):
         self.write("core/ui/a.tscn", '[gd_scene format=3]\n[node name="L" type="Label"]\ntext = "Hello"\n')
         self.assertEqual(len(check_player_text.check(self.root)), 1)

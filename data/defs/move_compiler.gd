@@ -14,7 +14,9 @@ const MAX_STRING: int = 16
 static func compile(kits: Array[FighterKit], findings: PackedStringArray) -> MoveTable:
 	var by_id: Dictionary = {}
 	var sorted_kits: Array[FighterKit] = kits.duplicate()
-	sorted_kits.sort_custom(func(a: FighterKit, b: FighterKit) -> bool: return str(a.id) < str(b.id))
+	sorted_kits.sort_custom(
+		func(a: FighterKit, b: FighterKit) -> bool: return str(a.id) < str(b.id)
+	)
 	for kit: FighterKit in sorted_kits:
 		_check_kit(kit, findings)
 		for m: MoveDef in _kit_moves(kit):
