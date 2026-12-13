@@ -402,3 +402,138 @@ U1 NFR Design Q5: Yes, replay bug reports (Recommended)"
 **Context**: CONSTRUCTION - U1 Foundation - Code Generation complete, awaiting explicit approval. Timestamps here come from the system clock. Earlier entries for this unit (from 10:12:40Z) were written ahead of it; the git commit times show the real order.
 
 ---
+## Session Resumed - U1 Foundation Code Generation Approval Gate
+**Timestamp**: 2026-12-13T10:43:08Z
+**User Input**: "Resume the AI-DLC workflow. While you do - open the aidlc-dashboard and agent-monitor plugins"
+**AI Response**: "Resumed from aidlc-state.md: CONSTRUCTION, U1 Foundation, Code Generation complete and awaiting approval. New environment: Steam Deck (SteamOS), Godot 4.8-stable fetched into .ci/godot/. Re-verified here: 131 gdUnit4 tests pass (0 errors, 0 failures), 17 check-script tests pass, all 5 repository checks pass. gdformat and gdlint are not installed on this machine, so the format and lint checks were not run. The game was launched once and reached the title screen in 1297 ms with no errors. Presented the standard 2-option completion message again (Request Changes / Continue to Next Stage: U2 Movement and Combat Core)."
+**Context**: CONSTRUCTION - U1 Foundation - Code Generation, Step 14. Awaiting explicit approval.
+
+---
+## U1 Foundation - Code Generation Approval
+**Timestamp**: 2026-12-13T10:48:53Z
+**User Input**: "Approve and continue"
+**AI Response**: "U1 code generation approved. U1 Foundation complete. Starting CONSTRUCTION - U2 Movement and Combat Core, Functional Design."
+**Context**: CONSTRUCTION - U1 Foundation complete; U2 Functional Design started.
+
+---
+## U2 Combat Core - Functional Design Plan Created
+**Timestamp**: 2026-12-13T10:50:19Z
+**User Input**: "(none: continues from U1 Code Generation approval)"
+**AI Response**: "Loaded U2 context: unit-of-work.md (U2), story map (US-04, 05, 07 to 15, 33, 35, 36, 37), unit-of-work-dependency.md (U2 contract), components.md (SIM-03 to 07, VIEW-01 to 04), requirements (FR-MOV, FR-CMB, NFR-INP-04, PRF-02, 03, ACC-02, 04, 05, RATE-01, 02) and U1 decisions already in code (GameAction, SettingsSchema, PlayerAssists, test_floor). Created aidlc-docs/construction/plans/u2-combat-core-functional-design-plan.md with 14 questions, to be asked one by one in chat."
+**Context**: CONSTRUCTION - U2 Combat Core - Functional Design, Steps 1-4.
+
+---
+## U2 Combat Core - Functional Design Answers (asked one by one in chat)
+**Timestamp**: 2026-12-13T11:03:39Z
+**User Input**: "U2 Q1: Within 8 px (Recommended)
+U2 Q2: 8 ticks, ~133 ms (Recommended)
+U2 Q3: Genre standard (Recommended)
+U2 Q4: Heavy (Recommended)
+U2 Q5: Button: LIGHT + HEAVY
+U2 Q6: Decay + hard cap (Recommended)
+U2 Q7: Backstep (Recommended)
+U2 Q8: Three segments (Recommended)
+U2 Q9: Auto-join (Recommended)
+U2 Q10: No floor hits (Recommended)
+U2 Q11: Half damage (Recommended)
+U2 Q12: Yes, build all four (Recommended)
+U2 Q13: Switchable modes (Recommended)
+U2 Q14: Few seconds, then fade (Recommended)
+U2 Q5 follow-up (input): 3-tick window, cancel (Recommended)
+U2 Q5 follow-up (whiff): Short whiff (Recommended)"
+**AI Response**: "Recorded all answers in u2-combat-core-functional-design-plan.md. Q5 (button grab) needed two follow-ups (Q5a, Q5b), both answered; no further ambiguity. Generating the U2 functional design artifacts."
+**Context**: CONSTRUCTION - U2 Combat Core - Functional Design, Step 5.
+
+---
+## U2 Combat Core - Functional Design Approval Prompt
+**Timestamp**: 2026-12-13T11:08:07Z
+**User Input**: "(pending)"
+**AI Response**: "Generated domain-entities.md (Fighter, FighterState, MoveDef and FighterKit with the stand-in's frame data, hitboxes and hit registry, grab link, InputBuffer, meter constants, TrainingDummy, settings used, 18 new SimEvents), business-logic-model.md (tick order, state machine with Mermaid diagram and text alternative, strings and cancels, movement and camera, hit resolution, juggle and knockdown, the four defences, meter, super and team attack, buffer and assists, grab and throw), business-rules.md (75 numbered rules with check methods) and frontend-components.md (WorldView, shadows, FxView with pools, hit-stop view, shake, flash, CameraView, AudioView, gauges, hitbox overlay, debug keys F4 to F7). PBT-01 (advisory): 12 testable properties (P12 to P23), feeding PBT-02 (P18 round-trip) and PBT-03 (P12, P13, P15, P16 invariants). Presented the standard 2-option completion message: Request Changes, or Continue to Next Stage (U2 NFR Requirements)."
+**Context**: CONSTRUCTION - U2 Combat Core - Functional Design, Step 7. Awaiting explicit approval.
+
+---
+## U2 Combat Core - Functional Design Approval
+**Timestamp**: 2026-12-13T11:08:57Z
+**User Input**: "Approve and continue"
+**AI Response**: "U2 functional design approved. Starting U2 NFR Requirements."
+**Context**: CONSTRUCTION - U2 Combat Core - Functional Design approved; NFR Requirements started.
+
+---
+## U2 Combat Core - NFR Requirements Plan Created
+**Timestamp**: 2026-12-13T11:09:38Z
+**User Input**: "(none: continues from U2 Functional Design approval)"
+**AI Response**: "Read the U2 functional design and U1 NFR requirements and tech stack decisions (inherited in full). Created aidlc-docs/construction/plans/u2-combat-core-nfr-requirements-plan.md with 6 questions (view budget, stress scene, placeholder sounds, replay-identical effects, test time, playtest gate), to be asked one by one in chat."
+**Context**: CONSTRUCTION - U2 Combat Core - NFR Requirements, Steps 1-4.
+
+---
+## U2 Combat Core - NFR Requirements Answers (asked one by one in chat)
+**Timestamp**: 2026-12-13T11:10:58Z
+**User Input**: "U2 NFR Q1: 3 ms (Recommended)
+U2 NFR Q2: Real fighters (Recommended)
+U2 NFR Q3: CC0 sound pack (Recommended)
+U2 NFR Q4: Yes, seeded (Recommended)
+U2 NFR Q5: 2 min + nightly deep run (Recommended)
+U2 NFR Q6: Checklist + your sign-off (Recommended)"
+**AI Response**: "Recorded answers in u2-combat-core-nfr-requirements-plan.md. No ambiguity found."
+**Context**: CONSTRUCTION - U2 Combat Core - NFR Requirements, Step 5.
+
+---
+## U2 Combat Core - NFR Requirements Approval Prompt
+**Timestamp**: 2026-12-13T11:12:21Z
+**User Input**: "(pending)"
+**AI Response**: "Checked the sound packs: Kenney Impact Sounds (released 2019-12-19, 130 assets) and Interface Sounds (released 2020-02-11, 100 assets), both CC0 1.0 per their pages; file format not stated, to be confirmed on download. Generated nfr-requirements.md (view budget 3 ms, sim tick under 4 ms with the new stress scene of 4 stand-ins and 40 attacking dummies, fixed pools and no allocation during play, combat golden replay, seeded effect randomness, effects never change the hash, move data validation, 2-minute suite with 30 cases for fight properties, nightly 1000-run job, playtest gate checklist) and tech-stack-decisions.md (no new libraries; Kenney CC0 sounds; shapes via _draw on pooled Node2Ds; view-only PCG32; nightly workflow). Presented the standard 2-option completion message: Request Changes, or Continue to Next Stage (U2 NFR Design). Extension compliance: PBT-09 compliant; PBT-07, PBT-08 requirements set; PBT-02, PBT-03 N/A at this stage; Security and Resiliency disabled."
+**Context**: CONSTRUCTION - U2 Combat Core - NFR Requirements, Step 7. Awaiting explicit approval.
+
+---
+## U2 Combat Core - NFR Requirements Approval
+**Timestamp**: 2026-12-13T11:14:25Z
+**User Input**: "Approve and continue"
+**AI Response**: "U2 NFR requirements approved. Starting U2 NFR Design."
+**Context**: CONSTRUCTION - U2 Combat Core - NFR Requirements approved; NFR Design started.
+
+---
+## U2 Combat Core - NFR Design Plan Created
+**Timestamp**: 2026-12-13T11:15:07Z
+**User Input**: "(none: continues from U2 NFR Requirements approval)"
+**AI Response**: "Read U2 NFR requirements, U1 NFR design and U1 code (SimEntity storage, sim purity check). Created aidlc-docs/construction/plans/u2-combat-core-nfr-design-plan.md with 4 questions (hit search, move data at run time, drawing, the U1 golden replay), to be asked one by one in chat."
+**Context**: CONSTRUCTION - U2 Combat Core - NFR Design, Steps 1-4.
+
+---
+## U2 Combat Core - NFR Design Answers (asked one by one in chat)
+**Timestamp**: 2026-12-13T11:16:14Z
+**User Input**: "U2 NFR Design Q1: Sort and sweep (Recommended)
+U2 NFR Design Q2: Compile to int tables (Recommended)
+U2 NFR Design Q3: One node per layer (Recommended)
+U2 NFR Design Q4: Re-record once (Recommended)"
+**AI Response**: "Recorded answers in u2-combat-core-nfr-design-plan.md. No ambiguity. Q3 replaces the functional design's one-pooled-node-per-object wording: aligned frontend-components.md and tech-stack-decisions.md to one drawing node per layer with effect records in fixed arrays."
+**Context**: CONSTRUCTION - U2 Combat Core - NFR Design, Step 5.
+
+---
+## U2 Combat Core - NFR Design Approval Prompt
+**Timestamp**: 2026-12-13T11:17:46Z
+**User Input**: "(pending)"
+**AI Response**: "Generated nfr-design-patterns.md (PAT-PRF-07 sort-and-sweep hit search, PAT-PRF-08 moves compiled to integer tables, PAT-PRF-09 one drawing node per layer, PAT-PRF-10 sound pool with priority, PAT-PRF-11 view-time measurement; PAT-DET-06 to 10: integer-only combat snapshot, U1 golden re-recorded once plus a new combat golden replay, rule changes as replay entries with replay format version +1, seeded view randomness, read-only view; PAT-RES-06 move data validation, PAT-RES-07 state time limits; PAT-MNT-03 small pure combat systems; PAT-TST-03 combat generators built by playing inputs, PAT-TST-04 run counts and nightly job) and logical-components.md (new core/sim/combat/ systems, data/defs move resources and MoveCompiler, view layers, core/audio/AudioView, gauges, debug keys, tests and tools, Mermaid diagram with text alternative, build-type switches, budgets). Presented the standard 2-option completion message: Request Changes, or Continue to Next Stage (U2 Code Generation). Extension compliance: PBT-07, PBT-08 compliant at design level; PBT-09 compliant; PBT-02, PBT-03 N/A at this stage; Security and Resiliency disabled."
+**Context**: CONSTRUCTION - U2 Combat Core - NFR Design, Step 7. Awaiting explicit approval.
+
+---
+## U2 Combat Core - NFR Design Approval
+**Timestamp**: 2026-12-13T11:18:34Z
+**User Input**: "Continue"
+**AI Response**: "U2 NFR design approved. Starting U2 Code Generation Part 1 (planning)."
+**Context**: CONSTRUCTION - U2 Combat Core - NFR Design approved; Code Generation Part 1 started.
+
+---
+## U2 Combat Core - Code Generation Plan Approval Prompt
+**Timestamp**: 2026-12-13T11:20:00Z
+**User Input**: "(pending)"
+**AI Response**: "Created aidlc-docs/construction/plans/u2-combat-core-code-generation-plan.md: 21 steps covering move data types and compiler with validation, stand-in and dummy data, Fighter in WorldState (replacing SimEntity), input buffer, action state machine, movement and camera, sort-and-sweep hit search, combat resolver, grab and throw, meter and team attack, dummies and the full tick, replay format v2 and debug commands, view layers, Kenney CC0 placeholder sounds and AudioView, gauges and debug keys, stress stage and benchmark, golden replays (U1 re-recorded, new combat replay), PBT run counts and nightly CI, full verification, README, code summary and playtest gate checklist. All 15 U2 stories traced; P12 to P23 assigned to steps. Workspace root corrected to /home/deck/ash-and-cinder in aidlc-state.md. Asked for approval before generating code."
+**Context**: CONSTRUCTION - U2 Combat Core - Code Generation, Part 1 Step 6. Awaiting explicit approval.
+
+---
+## U2 Combat Core - Code Generation Plan Approval
+**Timestamp**: 2026-12-13T11:21:16Z
+**User Input**: "Approve and continue"
+**AI Response**: "U2 code generation plan approved. Starting Part 2 (generation), following the plan's 21 steps in order."
+**Context**: CONSTRUCTION - U2 Combat Core - Code Generation, Part 1 approved; Part 2 started.
+
+---

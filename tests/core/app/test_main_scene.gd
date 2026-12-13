@@ -46,7 +46,7 @@ func test_boot_join_move_pause() -> void:
 	assert_str(_shell().visible_panel()).is_equal(ShellUi.PANEL_NONE)
 	# Move player 1 right by pressing the bound key, then run ticks.
 	GameSession.step_tick()
-	var box: SimEntity = GameSession.sim.get_state().player_box(0)
+	var box: Fighter = GameSession.sim.get_state().player(0)
 	var start_x: int = box.x
 	var ev := InputEventKey.new()
 	ev.physical_keycode = KEY_D
@@ -64,10 +64,10 @@ func test_boot_join_move_pause() -> void:
 	Input.flush_buffered_events()
 	assert_int(box.x).is_greater(start_x)
 	await get_tree().process_frame
-	var floor_view: TestFloorView = _main.get_node(
-		"ScreenRoot/GameArea/GameViewport/WorldRoot/TestFloor"
+	var fighters: FighterLayer = _main.get_node(
+		"ScreenRoot/GameArea/GameViewport/WorldRoot/CameraView/FighterLayer"
 	)
-	assert_object(floor_view.state).is_same(GameSession.sim.get_state())
+	assert_object(fighters.state).is_same(GameSession.sim.get_state())
 	GameSession.handle_menu_event(_pad, InputService.MENU_PAUSE)
 	assert_str(_shell().visible_panel()).is_equal(ShellUi.PANEL_PAUSE)
 	GameSession.handle_menu_event(_pad, InputService.MENU_ACCEPT)

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="MoveDef" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://data/defs/move_def.gd" id="1"]
+[ext_resource type="Script" path="res://data/defs/hitbox_def.gd" id="2"]
+
+[sub_resource type="Resource" id="hit_0"]
+script = ExtResource("2")
+from_tick = 4
+to_tick = 9
+offset_x = 12
+offset_y = 4
+width = 20
+height = 16
+
+[resource]
+script = ExtResource("1")
+id = &"standin_air_light"
+kind = 3
+startup = 4
+active = 6
+recovery = 8
+hitboxes = Array[ExtResource("2")]([SubResource("hit_0")])
+damage = 35
+hitstun = 14
+blockstun = 10
+hitstop = 5
+knockback_x = 256
+knockback_y = 0
+step_x = 0
+cancel_from = -1
+cancel_to = -1
+invuln_from = -1
+invuln_to = -1
+body_damage = 0
+launches = false
+knocks_down = false

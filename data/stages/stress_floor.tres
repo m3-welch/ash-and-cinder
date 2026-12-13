@@ -9,4 +9,6 @@ floor_min_x = 16
 floor_max_x = 368
 floor_min_z = 128
 floor_max_z = 200
-stress_entities = 40
+width = 384
+dummy_count = 40
+dummy_mode = 0

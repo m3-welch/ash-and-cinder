@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="MoveDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://data/defs/move_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"standin_team"
+kind = 7
+startup = 30
+active = 1
+recovery = 20
+damage = 150
+hitstun = 0
+blockstun = 10
+hitstop = 14
+knockback_x = 512
+knockback_y = 0
+step_x = 0
+cancel_from = -1
+cancel_to = -1
+invuln_from = 0
+invuln_to = 29
+body_damage = 0
+launches = false
+knocks_down = false

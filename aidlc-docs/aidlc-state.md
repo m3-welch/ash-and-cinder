@@ -4,7 +4,7 @@
 - **Project Name**: Ash and Cinder (working title, taken from repository name)
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-13T02:01:57Z
-- **Current Stage**: CONSTRUCTION - Unit 1 Foundation, Code Generation
+- **Current Stage**: CONSTRUCTION - Unit 2 Movement and Combat Core, Code Generation
 - **AI-DLC Version**: 1.0.1
 
 ## Workspace State
@@ -13,7 +13,7 @@
 - **Build System**: None yet
 - **Project Structure**: Empty
 - **Reverse Engineering Needed**: No
-- **Workspace Root**: /home/user/ash-and-cinder
+- **Workspace Root**: /home/deck/ash-and-cinder (was /home/user/ash-and-cinder on the machine used for U1)
 
 ## Code Location Rules
 - **Application Code**: Workspace root (NEVER in aidlc-docs/)
@@ -44,12 +44,12 @@
 
 ### 🟢 CONSTRUCTION PHASE
 Units (strict order): U1 Foundation, U2 Combat core, U3 Champions, U4 Enemies, U5 Co-op and stage, U6 Boss, U7 Front end
-- **Current unit**: U1 Foundation
-- [ ] Functional Design - EXECUTE (per unit) - U1 approved
-- [ ] NFR Requirements - EXECUTE (per unit) - U1 approved
-- [ ] NFR Design - EXECUTE (per unit) - U1 approved
+- **Current unit**: U2 Combat core (U1 Foundation complete)
+- [ ] Functional Design - EXECUTE (per unit) - U1 approved; U2 approved
+- [ ] NFR Requirements - EXECUTE (per unit) - U1 approved; U2 approved
+- [ ] NFR Design - EXECUTE (per unit) - U1 approved; U2 approved
 - [ ] Infrastructure Design - SKIP
-- [ ] Code Generation - EXECUTE - U1 generated (all 18 plan steps done), awaiting approval
+- [ ] Code Generation - EXECUTE - U1 approved; U2 plan approved, generating
 - [ ] Build and Test - EXECUTE
 
 ### 🟡 OPERATIONS PHASE
@@ -57,6 +57,6 @@ Units (strict order): U1 Foundation, U2 Combat core, U3 Champions, U4 Enemies, U
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: U1 Foundation - Code Generation complete, awaiting approval
-- **Next Stage**: U2 Movement and Combat Core (Functional Design)
+- **Current Stage**: U2 Movement and Combat Core - Code Generation (Part 2, generation)
+- **Next Stage**: U3 The Four Champions (Functional Design)
 - **Status**: In progress

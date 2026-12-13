@@ -125,8 +125,8 @@ func start_play() -> bool:
 		return false
 	session_seed = Time.get_ticks_usec() & 0x7FFFFFFF
 	sim = GameSimulation.new(SIM_CONFIG, stage, GameDefs.new(), session_seed)
-	var friendly_fire: bool = SettingsService.get_value("rules.friendly_fire")
-	sim.set_rules(friendly_fire)
+	sim.debug_enabled = DebugOverlay.enabled_for(OS.has_feature("playtest"), OS.is_debug_build())
+	_push_rules()
 	for slot: int in range(SlotManager.MAX_SLOTS):
 		sim.set_player_assists(slot, SettingsService.player_assists(slot))
 	InputService.reset_mappers()
@@ -191,18 +191,24 @@ func _notification(what: int) -> void:
 			SettingsService.flush()
 
 
-func _on_setting_changed(key: String, value: Variant) -> void:
+func _on_setting_changed(key: String, _value: Variant) -> void:
 	var setting_name: String = SettingsSchema.name_of(key)
 	var slot: int = SettingsSchema.slot_of(key)
 	if slot >= 0:
 		_push_slot_settings(slot)
 	if sim == null:
 		return
-	if setting_name == "rules.friendly_fire":
-		var on: bool = value
-		sim.set_rules(on)
+	if setting_name == "rules.friendly_fire" or setting_name == "access.hitstop":
+		_push_rules()
 	elif slot >= 0 and SettingsSchema.is_rule(setting_name):
 		sim.set_player_assists(slot, SettingsService.player_assists(slot))
+
+
+## Rules that change the simulation (BR-SET-04): friendly fire and the hit-stop setting.
+func _push_rules() -> void:
+	var friendly_fire: bool = SettingsService.get_value("rules.friendly_fire")
+	var hitstop: int = SettingsService.get_value("access.hitstop")
+	sim.set_rules(friendly_fire, hitstop)
 
 
 func _push_slot_settings(slot: int) -> void:
