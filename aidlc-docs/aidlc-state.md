@@ -4,7 +4,7 @@
 - **Project Name**: Ash and Cinder (working title, taken from repository name)
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-13T02:01:57Z
-- **Current Stage**: INCEPTION - User Stories, Part 1 Planning (awaiting answers to planning questions)
+- **Current Stage**: INCEPTION - User Stories, Part 2 Generation complete (awaiting approval of stories)
 - **AI-DLC Version**: 1.0.1
 
 ## Workspace State
@@ -32,7 +32,7 @@
 - [x] Workspace Detection
 - [-] Reverse Engineering (skipped: greenfield)
 - [x] Requirements Analysis (approved)
-- [ ] User Stories (in progress: Part 1 - Planning)
+- [x] User Stories (plan approved; personas.md and stories.md generated; awaiting user approval)
 - [ ] Workflow Planning
 - [ ] Application Design
 - [ ] Units Generation

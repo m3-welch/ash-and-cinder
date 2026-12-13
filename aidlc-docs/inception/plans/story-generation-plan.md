@@ -194,15 +194,15 @@ X) Other (please describe after [Answer]: tag below)
 
 ## Generation Steps (Part 2; executed only after this plan is approved)
 
-- [ ] Step 1: Generate `personas.md` with the personas chosen in Q1 and Q2: goals, frustrations, play context and the requirements each persona most depends on
-- [ ] Step 2: Define the epics (per Q3 and Q4), each linked to requirement IDs
-- [ ] Step 3: Write slice stories under each epic using "As a [persona], I want [goal], so that [benefit]", with class granularity per Q5
-- [ ] Step 4: Write acceptance criteria for each story in the Q6 format and Q7 level of detail
-- [ ] Step 5: Add priority labels per Q8
-- [ ] Step 6: Record the Q9 assumption decisions, and the Q10 and Q11 stage and boss choices, in the relevant stories
-- [ ] Step 7: Add full-game epic placeholders, if Q4 calls for them
-- [ ] Step 8: Map personas to stories (a persona-to-story matrix)
-- [ ] Step 9: Map stories to requirement IDs (a traceability table), and confirm every slice requirement is covered by at least one story
-- [ ] Step 10: Walk through a full slice session (boot, join, class select, stage, checkpoints, boss, clear) and confirm each step is covered by stories
-- [ ] Step 11: Check every story against INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable) and split or merge as needed
-- [ ] Step 12: Generate `stories.md` with epics, stories, acceptance criteria, priorities and the mapping tables
+- [x] Step 1: Generate `personas.md` with the personas chosen in Q1 and Q2: goals, frustrations, play context and the requirements each persona most depends on
+- [x] Step 2: Define the epics (per Q3 and Q4), each linked to requirement IDs
+- [x] Step 3: Write slice stories under each epic using "As a [persona], I want [goal], so that [benefit]", with class granularity per Q5
+- [x] Step 4: Write acceptance criteria for each story in the Q6 format and Q7 level of detail
+- [x] Step 5: Add priority labels per Q8
+- [x] Step 6: Record the Q9 assumption decisions, and the Q10 and Q11 stage and boss choices, in the relevant stories
+- [x] Step 7: Add full-game epic placeholders, if Q4 calls for them
+- [x] Step 8: Map personas to stories (a persona-to-story matrix)
+- [x] Step 9: Map stories to requirement IDs (a traceability table), and confirm every slice requirement is covered by at least one story
+- [x] Step 10: Walk through a full slice session (boot, join, class select, stage, checkpoints, boss, clear) and confirm each step is covered by stories
+- [x] Step 11: Check every story against INVEST (Independent, Negotiable, Valuable, Estimable, Small, Testable) and split or merge as needed
+- [x] Step 12: Generate `stories.md` with epics, stories, acceptance criteria, priorities and the mapping tables
