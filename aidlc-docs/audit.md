@@ -129,3 +129,14 @@ Follow-up 7: Yes"
 **Context**: INCEPTION - Requirements Analysis, Step 9. Awaiting explicit approval.
 
 ---
+## Requirements Analysis - Change Request (USP 1 wording)
+**Timestamp**: 2026-12-13T02:33:45Z
+**User Input**: "In `aidlc-docs/inception/requirements/requirements.md` at line 33:
+
+> > **Note on USP 1 (for your review):** There are earlier medieval and fantasy beat 'em ups, including Capcom's *Knights of the Round* (1991, Arthurian), *Golden Axe*, *The King of Dragons* and *Castle Crashers*. The claim is stronger and easier to defend in a narrower form: for example, *the only dark, serious medieval beat 'em up in the modern revival wave*. USP 1 and USP 2 then support each other. This wording is a suggestion only; it changes nothing in the requirements.
+
+Apply that suggestion"
+**AI Response**: "Rewrote USP 1 in requirements.md section 2.1 as 'The only dark, serious medieval beat 'em up in the modern revival wave', linked USP 2 to it, and replaced the review note with a revision-history note recording the original wording and the user's approval. No functional or non-functional requirements changed. Re-presented the Requirements Analysis approval prompt."
+**Context**: INCEPTION - Requirements Analysis, change requested during review. Human steering decision on product positioning. Requirements not yet approved.
+
+---

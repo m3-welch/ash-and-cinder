@@ -24,13 +24,13 @@ Each requirement cites the answer it comes from: `Qn` is a main question and `Cn
 
 **Ash and Cinder** is a dark-fantasy, medieval belt-scrolling beat 'em up for up to four players. A Usurper has overthrown the King and opened a portal to Hell. The King's champions survive his attempt to kill them and fight back across the realm, through mercenary-held woods, demon-infested villages and finally the castle itself.
 
-### 2.1 Unique selling points (as stated by the user)
+### 2.1 Unique selling points
 
-1. **Medieval theme in the genre.** The user believes it will be the only medieval-themed game in the genre.
-2. **A serious and dark story**, where most entries in the genre are light-hearted.
+1. **The only dark, serious medieval beat 'em up in the modern revival wave.** The game stands out from the recent arcade-revival beat 'em ups by pairing a medieval setting with a grim tone.
+2. **A serious and dark story**, where most entries in the genre are light-hearted. This supports USP 1.
 3. **(Non-functional) The human-steering thesis.** Building the game with AI-DLC proves that proper human direction is what separates a good game from "AI slop".
 
-> **Note on USP 1 (for your review):** There are earlier medieval and fantasy beat 'em ups, including Capcom's *Knights of the Round* (1991, Arthurian), *Golden Axe*, *The King of Dragons* and *Castle Crashers*. The claim is stronger and easier to defend in a narrower form: for example, *the only dark, serious medieval beat 'em up in the modern revival wave*. USP 1 and USP 2 then support each other. This wording is a suggestion only; it changes nothing in the requirements.
+> **Revision history (USP 1):** Originally stated as "the only medieval themed game in the genre". The AI noted earlier medieval and fantasy beat 'em ups (Capcom's *Knights of the Round* (1991), *Golden Axe*, *The King of Dragons*, *Castle Crashers*) and suggested the narrower wording above. The user approved the change during Requirements Analysis review (see `audit.md`).
 
 ### 2.2 Project goal (Q1)
 
