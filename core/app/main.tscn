@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://core/app/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://core/view/screen_scaler.gd" id="2_scaler"]
@@ -12,7 +12,6 @@
 [ext_resource type="Script" path="res://core/view/flash_layer.gd" id="13_flash"]
 [ext_resource type="Script" path="res://core/ui/player_gauges.gd" id="14_gauges"]
 [ext_resource type="Script" path="res://core/audio/audio_view.gd" id="15_audio"]
-[ext_resource type="Script" path="res://core/debug/combat_debug_keys.gd" id="16_debug_keys"]
 [ext_resource type="Script" path="res://core/view/player_tags.gd" id="5_tags"]
 [ext_resource type="PackedScene" path="res://core/ui/shell_ui.tscn" id="6_shell"]
 [ext_resource type="PackedScene" path="res://core/debug/debug_overlay.tscn" id="7_overlay"]
@@ -115,6 +114,3 @@ layout_mode = 1
 
 [node name="AudioView" type="Node" parent="."]
 script = ExtResource("15_audio")
-
-[node name="CombatDebugKeys" type="Node" parent="."]
-script = ExtResource("16_debug_keys")

@@ -158,9 +158,9 @@ tests/golden/           u2_combat.inputs.json, u2_combat.replay.json
 - [x] `tests/golden/u2_combat.inputs.json` (scripted: every move, grab and throws, a juggle to the cap, a parry, a super, a team attack; 2 players, 2 dummies, 1200+ ticks) and the recorded `u2_combat.replay.json`; the golden test runs both.
 
 ### Step 19: Test run counts, CI and checks
-- [ ] `Pbt.check`: `PBT_RUNS` overrides every default; fight properties default to 30 runs (PAT-TST-04).
-- [ ] `.github/workflows/nightly.yml` (daily and by hand, `PBT_RUNS=1000`, seeds printed).
-- [ ] Confirm `tools/check_sim_purity.py` covers `core/sim/combat/`; the export presets leave dummies, the stress stage and debug keys out of `Linux Release`.
+- [x] `Pbt.check`: `PBT_RUNS` overrides every default; fight properties default to 30 runs (PAT-TST-04).
+- [x] `.github/workflows/nightly.yml` (daily and by hand, `PBT_RUNS=1000`, seeds printed).
+- [x] Confirm `tools/check_sim_purity.py` covers `core/sim/combat/`; the export presets leave dummies, the stress stage and debug keys out of `Linux Release`.
 
 ### Step 20: Full verification
 - [ ] Install gdtoolkit from `tools/requirements-ci.txt` on this machine (not yet installed) and run `tools/ci_local.sh` (format, lint, checks, the whole suite under 2 minutes, both golden replays).

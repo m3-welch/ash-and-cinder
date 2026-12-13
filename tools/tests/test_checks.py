@@ -65,6 +65,10 @@ class SimPurityTests(TempRepo):
         self.write("core/sim/a.gd", "\n".join(bad) + "\n")
         self.assertEqual(len(check_sim_purity.check(self.root)), len(bad))
 
+    def test_combat_subfolder_is_checked(self):
+        self.write("core/sim/combat/a.gd", "var f: float = 0\nvar v := Vector2(1, 2)\n")
+        self.assertEqual(len(check_sim_purity.check(self.root)), 2)
+
     def test_comments_strings_and_other_folders_are_ignored(self):
         self.write("core/sim/a.gd", '## no float here\nvar s: String = "float"\n')
         self.write("core/view/b.gd", "var f: float = 1.0\n")

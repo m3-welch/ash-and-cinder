@@ -120,14 +120,25 @@ func can_resume() -> bool:
 	return flow.can_resume(InputService.slots.disconnected_slots().size())
 
 
+## The stage to play: [param s] itself with debug tools on, otherwise a copy with no training
+## dummies (they are a debug feature, left out of release builds: logical-components §3).
+static func play_stage(s: StageData, debug: bool) -> StageData:
+	if debug or s.dummy_count == 0:
+		return s
+	var copy: StageData = s.duplicate()
+	copy.dummy_count = 0
+	return copy
+
+
 ## Starts play on the test floor with the joined players.
 func start_play() -> bool:
 	var joined: int = InputService.slots.active_slots().size()
 	if flow.state != AppFlow.State.JOIN or joined == 0:
 		return false
 	session_seed = Time.get_ticks_usec() & 0x7FFFFFFF
-	sim = GameSimulation.new(SIM_CONFIG, stage, GameDefs.new(), session_seed)
-	sim.debug_enabled = DebugOverlay.enabled_for(OS.has_feature("playtest"), OS.is_debug_build())
+	var debug: bool = DebugOverlay.enabled_for(OS.has_feature("playtest"), OS.is_debug_build())
+	sim = GameSimulation.new(SIM_CONFIG, play_stage(stage, debug), GameDefs.new(), session_seed)
+	sim.debug_enabled = debug
 	_push_rules()
 	for slot: int in range(SlotManager.MAX_SLOTS):
 		sim.set_player_assists(slot, SettingsService.player_assists(slot))

@@ -1,0 +1,49 @@
+# Ash and Cinder nightly property run (PAT-TST-04): the whole test suite with PBT_RUNS=1000,
+# which overrides every property's run count. Each property prints its seed; the seeds are
+# copied to the job summary so a failure can be replayed locally with
+#   PBT_SEED=<seed> PBT_RUNS=1000 tools/ci_local.sh test
+name: Nightly properties
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.8-stable"
+  GODOT_BIN: ${{ github.workspace }}/.ci/godot/Godot_v4.8-stable_linux.x86_64
+  PBT_RUNS: "1000"
+
+jobs:
+  properties:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache Godot
+        uses: actions/cache@v4
+        with:
+          path: .ci/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux
+      - name: Download Godot
+        run: tools/ci_local.sh fetch-godot
+      - name: Run tests with PBT_RUNS=1000
+        run: tools/ci_local.sh test 2>&1 | tee nightly.log; exit "${PIPESTATUS[0]}"
+      - name: Print the property seeds
+        if: always()
+        run: |
+          {
+            echo "### Property seeds (PBT_RUNS=$PBT_RUNS)"
+            echo '```'
+            grep -E "^PBT .* seed=[0-9]+ runs=[0-9]+" nightly.log || echo "no seeds found"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-test-report
+          path: |
+            reports/
+            nightly.log
+          if-no-files-found: ignore

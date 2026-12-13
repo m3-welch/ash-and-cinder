@@ -194,5 +194,5 @@ func test_p21_team_attack_spends_only_from_participants() -> void:
 					return "tick %d: fighter %d lost %d meter" % [r.tick, who, spent]
 			return "",
 		"P21 team attack spends",
-		30
+		Pbt.FIGHT_RUNS
 	)

@@ -281,7 +281,7 @@ func test_p13_juggles_always_end() -> void:
 				return "still in the air %d ticks after the last press" % airborne
 			return "",
 		"P13 juggles end",
-		30
+		Pbt.FIGHT_RUNS
 	)
 
 
@@ -308,7 +308,7 @@ func test_p15_no_friendly_harm_with_friendly_fire_off() -> void:
 							return "tick %d: %s on player %d" % [r.tick, e.type, target.slot]
 			return "",
 		"P15 friendly fire off",
-		30
+		Pbt.FIGHT_RUNS
 	)
 
 
@@ -370,5 +370,5 @@ func test_p22_one_hit_per_target_per_hit_index() -> void:
 					seen[key] = true
 			return "",
 		"P22 one hit per index",
-		30
+		Pbt.FIGHT_RUNS
 	)

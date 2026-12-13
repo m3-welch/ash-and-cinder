@@ -193,5 +193,5 @@ func test_p23_grab_links_symmetric_and_bounded() -> void:
 						return "tick %d: %d HELD by nobody" % [t, f.id]
 			return "",
 		"P23 grab links",
-		30
+		Pbt.FIGHT_RUNS
 	)

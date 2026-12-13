@@ -7,9 +7,12 @@ extends RefCounted
 ## String that is empty when it holds and explains the failure otherwise.
 ##
 ## Reproducibility: every run prints its seed. Set PBT_SEED to replay a run exactly, and
-## PBT_RUNS to change the number of cases (default 100).
+## PBT_RUNS to change the number of cases: it overrides every count, the defaults and the
+## counts a test passes (PAT-TST-04), so the nightly run can use 1000 everywhere.
 
 const DEFAULT_RUNS: int = 100
+## Run count for fight properties (each case plays a whole fight), unless PBT_RUNS is set.
+const FIGHT_RUNS: int = 30
 const MAX_SHRINK_STEPS: int = 1000
 const MAX_REJECT_FACTOR: int = 5
 
@@ -29,7 +32,7 @@ static func for_all(
 	var result := PbtResult.new()
 	result.label = label if not label.is_empty() else str(property.get_method())
 	result.seed_value = seed_value if seed_value >= 0 else default_seed()
-	var case_count: int = runs if runs > 0 else default_runs()
+	var case_count: int = run_count(runs)
 	print("PBT %s seed=%d runs=%d" % [result.label, result.seed_value, case_count])
 	var master := SimRng.new(result.seed_value, 7)
 	var case_index: int = 0
@@ -67,10 +70,15 @@ static func default_seed() -> int:
 
 
 static func default_runs() -> int:
+	return run_count(-1)
+
+
+## Cases to run: PBT_RUNS if set, else [param runs] if positive, else DEFAULT_RUNS.
+static func run_count(runs: int) -> int:
 	var env: String = OS.get_environment("PBT_RUNS")
 	if env.is_valid_int() and env.to_int() > 0:
 		return env.to_int()
-	return DEFAULT_RUNS
+	return runs if runs > 0 else DEFAULT_RUNS
 
 
 static func _generate(gens: Array[Gen], src: PbtSource) -> Array:

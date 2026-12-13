@@ -7,7 +7,7 @@ func test_passing_property_runs_every_case() -> void:
 		[Gen.int_range(0, 9)], func(v: int) -> bool: return v >= 0 and v <= 9, 50, 1, "range"
 	)
 	assert_bool(r.passed).is_true()
-	assert_int(r.runs_done).is_equal(50)
+	assert_int(r.runs_done).is_equal(Pbt.run_count(50))
 
 
 func test_failing_int_shrinks_to_the_boundary() -> void:
@@ -108,3 +108,15 @@ func test_filter_rejects_and_one_of_shrinks_to_first() -> void:
 	)
 	assert_bool(r.passed).is_false()
 	assert_array(r.shrunk_args).is_equal([0, "a"])
+
+
+func test_pbt_runs_overrides_every_count() -> void:
+	var saved: String = OS.get_environment("PBT_RUNS")
+	OS.set_environment("PBT_RUNS", "")
+	assert_int(Pbt.run_count(-1)).is_equal(Pbt.DEFAULT_RUNS)
+	assert_int(Pbt.run_count(Pbt.FIGHT_RUNS)).is_equal(30)
+	OS.set_environment("PBT_RUNS", "1000")
+	assert_int(Pbt.run_count(-1)).is_equal(1000)
+	assert_int(Pbt.run_count(Pbt.FIGHT_RUNS)).is_equal(1000)
+	assert_int(Pbt.run_count(7)).is_equal(1000)
+	OS.set_environment("PBT_RUNS", saved)

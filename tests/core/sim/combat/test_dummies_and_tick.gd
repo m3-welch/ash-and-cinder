@@ -134,7 +134,7 @@ func test_p18_combat_snapshot_and_determinism() -> void:
 				return "canonical round-trip changed the hash"
 			return "",
 		"P18 combat determinism",
-		30
+		Pbt.FIGHT_RUNS
 	)
 
 
@@ -163,5 +163,5 @@ func test_p20_no_stuck_states() -> void:
 					return "fighter %d stuck in %s" % [f.id, FighterState.name_of(f.state)]
 			return "",
 		"P20 no stuck states",
-		30
+		Pbt.FIGHT_RUNS
 	)

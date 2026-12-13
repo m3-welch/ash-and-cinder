@@ -8,12 +8,18 @@ extends Node
 ## Tests turn this off to set up the services before booting by hand.
 @export var auto_boot: bool = true
 
+## Combat debug keys (F4-F7): created only when debug tools are on, and left out of the
+## Linux Release export, so nothing here names their class (logical-components §3).
+const DEBUG_KEYS_PATH: String = "res://core/debug/combat_debug_keys.gd"
+
+## The combat debug keys node, or null when debug tools are off.
+var debug_keys: Node = null
+
 @onready var screen_root: ScreenScaler = $ScreenRoot
 @onready var camera_view: CameraView = $ScreenRoot/GameArea/GameViewport/WorldRoot/CameraView
 @onready var flash_layer: FlashLayer = $ScreenRoot/GameArea/GameViewport/FlashCanvas/FlashLayer
 @onready var gauges: PlayerGauges = $ScreenRoot/GameArea/GameViewport/HudNative/PlayerGauges
 @onready var audio_view: AudioView = $AudioView
-@onready var debug_keys: CombatDebugKeys = $CombatDebugKeys
 @onready var player_tags: PlayerTags = $ScreenRoot/TextLayer/PlayerTags
 @onready var shell_ui: ShellUi = $ScreenRoot/ShellUi
 
@@ -23,8 +29,8 @@ func _ready() -> void:
 	_on_layout_changed(screen_root.layout)
 	camera_view.fx_view.floor_layer = camera_view.floor_layer
 	camera_view.fx_view.flash_layer = flash_layer
-	debug_keys.hitbox_overlay = camera_view.hitbox_overlay
-	debug_keys.overlay = get_node_or_null("ScreenRoot/DebugOverlay")
+	if DebugOverlay.enabled_for(OS.has_feature("playtest"), OS.is_debug_build()):
+		_add_debug_keys()
 	GameSession.sim_events.connect(_on_sim_events)
 	if auto_boot:
 		boot()
@@ -65,7 +71,17 @@ func _on_sim_events(result: TickResult) -> void:
 	gauges.on_events(result)
 	audio_view.on_events(result)
 	if is_instance_valid(debug_keys):
-		debug_keys.on_events(result)
+		debug_keys.call("on_events", result)
+
+
+func _add_debug_keys() -> void:
+	var script: GDScript = load(DEBUG_KEYS_PATH)
+	var node: Node = script.new()
+	node.name = "CombatDebugKeys"
+	node.set("hitbox_overlay", camera_view.hitbox_overlay)
+	node.set("overlay", get_node_or_null("ScreenRoot/DebugOverlay"))
+	add_child(node)
+	debug_keys = node
 
 
 func _on_layout_changed(layout: ScreenScale) -> void:

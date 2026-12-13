@@ -110,5 +110,5 @@ func test_p16_fighters_stay_in_bounds() -> void:
 						return "tick %d: player %d left the view" % [r.tick, f.slot]
 			return "",
 		"P16 bounds",
-		30
+		Pbt.FIGHT_RUNS
 	)

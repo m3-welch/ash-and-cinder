@@ -89,5 +89,5 @@ func test_p14_sweep_matches_the_oracle() -> void:
 					return "tick %d: sweep %s, oracle %s" % [t, got, want]
 			return "",
 		"P14 hit search",
-		30
+		Pbt.FIGHT_RUNS
 	)
