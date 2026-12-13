@@ -261,14 +261,14 @@ The game starts as a public proof of the AI-DLC thesis, in the form of a polishe
 
 ---
 
-## 8. Assumptions (to confirm in later stages)
+## 8. Assumptions (items 1 to 5 confirmed by the user during User Stories planning; see `story-generation-plan.md` Q9 and Clarification 1)
 
 1. Friendly fire is off by default and can be configured (FR-CMB-09).
 2. The four players are always the four different classes (FR-CLS-07).
 3. Downed players can be revived, and a full-party wipe returns everyone to the last checkpoint (FR-FAIL-02).
 4. Players can drop in and drop out at checkpoints (FR-COP-02).
 5. Blood can be reduced or turned off (NFR-RATE-02).
-6. The per-class defensive identities in FR-CLS-01 to 04 were proposed in C5 and you selected that option. Exact move lists are set in Functional Design.
+6. (Not yet confirmed) The per-class defensive identities in FR-CLS-01 to 04 were proposed in C5 and you selected that option. Exact move lists are set in Functional Design.
 
 ## 9. Open Items (for later stages, not blocking)
 
@@ -276,7 +276,7 @@ The game starts as a public proof of the AI-DLC thesis, in the form of a polishe
 |---|---|
 | Native resolution: 384x216 or 480x270 | Functional Design / NFR Design |
 | Visual style: 2 to 3 references to choose from | Before art direction is fixed in Construction |
-| The Act 2 slice stage's setting and the boss's identity | User Stories / Functional Design |
+| ~~The Act 2 slice stage's setting and the boss's identity~~ Resolved: a plague village; the boss is the possessed village priest (`story-generation-plan.md` Q10, Q11) | User Stories |
 | Each class's full move list and frame data | Functional Design |
 | The specific asset packs to use as stand-ins | Code Generation planning |
 | CI provider (for example GitHub Actions) | Workflow Planning / Build and Test |
