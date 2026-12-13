@@ -100,6 +100,9 @@ static func team_hit(ctx: CombatCtx, initiator: Fighter) -> void:
 				CombatEvents.HIT_LANDED,
 				{
 					"attacker": initiator.id,
+					"team": initiator.team,
+					"source": &"team",
+					"instance": initiator.move_instance,
 					"target": t.id,
 					"move": team_move,
 					"row": 0,

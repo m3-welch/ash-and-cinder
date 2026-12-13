@@ -107,26 +107,26 @@ tests/golden/           u2_combat.inputs.json, u2_combat.replay.json
 - [x] Tests: BR-MOV-01 to 06 examples; `test_prop_bounds.gd` (**P16**).
 
 ### Step 8: Hit search
-- [ ] `core/sim/combat/hit_search.gd`: insertion-sorted sweep on fixed arrays; candidates in BR-HIT-06 order (PAT-PRF-07).
-- [ ] `tests/tools/hit_oracle.gd` (brute force); `test_prop_hit_search.gd` (**P14**: sweep and oracle find the same pairs, and every pair meets x, y and ±8 px depth).
+- [x] `core/sim/combat/hit_search.gd`: insertion-sorted sweep on fixed arrays; candidates in BR-HIT-06 order (PAT-PRF-07).
+- [x] `tests/tools/hit_oracle.gd` (brute force); `test_prop_hit_search.gd` (**P14**: sweep and oracle find the same pairs, and every pair meets x, y and ±8 px depth).
 
 ### Step 9: Combat resolver
-- [ ] `core/sim/combat/combat_resolver.gd`: teams and friendly fire (half damage), defences (dodge invulnerability, block, parry with assist windows, super armour and `staggers_armour`, unblockable flags), damage with assists, hitstun and knockback, hit-stop scaled by `hitstop_pct`, launch and juggle decay and cap, knockdown and get-up, jump hits knock down, hit registry, events.
-- [ ] Tests: examples for BR-HIT, BR-DEF, BR-JUG, BR-FF, BR-ASST-01; property files for **P13** (juggles end), **P15** (no friendly harm with friendly fire off), **P19** (damage bounds and monotonic), **P22** (one hit per target per hit index).
-- [ ] Generators: `hit_sequence_gen.gd`, `assist_ff_gen.gd`.
+- [x] `core/sim/combat/combat_resolver.gd`: teams and friendly fire (half damage), defences (dodge invulnerability, block, parry with assist windows, super armour and `staggers_armour`, unblockable flags), damage with assists, hitstun and knockback, hit-stop scaled by `hitstop_pct`, launch and juggle decay and cap, knockdown and get-up, jump hits knock down, hit registry, events.
+- [x] Tests: examples for BR-HIT, BR-DEF, BR-JUG, BR-FF, BR-ASST-01; property files for **P13** (juggles end), **P15** (no friendly harm with friendly fire off), **P19** (damage bounds and monotonic), **P22** (one hit per target per hit index).
+- [x] Generators: `hit_sequence_gen.gd`, `assist_ff_gen.gd`.
 
 ### Step 10: Grab and throw
-- [ ] `core/sim/combat/grab_system.gd`: chord turning start-up into a grab, target choice, whiff (16 ticks), hold limit and break, strikes, four throws, thrown body as a hitbox, no teammate grabs, grab ends when the attacker is hit.
-- [ ] Tests: BR-GRB-01 to 08 examples; `test_prop_grab.gd` (**P23**: links symmetric, every grab ends within 90 ticks).
+- [x] `core/sim/combat/grab_system.gd`: chord turning start-up into a grab, target choice, whiff (16 ticks), hold limit and break, strikes, four throws, thrown body as a hitbox, no teammate grabs, grab ends when the attacker is hit.
+- [x] Tests: BR-GRB-01 to 08 examples; `test_prop_grab.gd` (**P23**: links symmetric, every grab ends within 90 ticks).
 
 ### Step 11: Meter, super and team attack
-- [ ] `core/sim/combat/meter_system.gd`: gains (4, 3, 1, none for teammates), clamp, super spend or `SuperNotReady`, team attack participants and spend or `TeamAttackUnavailable`, team attack hits on all enemies on screen.
-- [ ] Tests: BR-MTR and BR-TEAM examples; `test_prop_meter.gd` (**P12**, **P21**); generator `meter_op_gen.gd`.
+- [x] `core/sim/combat/meter_system.gd`: gains (4, 3, 1, none for teammates), clamp, super spend or `SuperNotReady`, team attack participants and spend or `TeamAttackUnavailable`, team attack hits on all enemies on screen.
+- [x] Tests: BR-MTR and BR-TEAM examples; `test_prop_meter.gd` (**P12**, **P21**); generator `meter_op_gen.gd`.
 
 ### Step 12: Dummies and the full tick
-- [ ] `core/sim/combat/dummy_brain.gd` (stand, block, attack every 90 ticks; never die; refill after 120 ticks).
-- [ ] `GameSimulation.tick` runs the systems in the order of business logic model §1, with hit-stop freezing, and fills `TickResult` with the new events. Players at 0 health are knocked down and refilled (BR-DUM-03).
-- [ ] Tests: tick-order examples; `test_prop_combat_sim.gd` (**P18**: snapshot round-trip and same-input hashes with combat), `test_prop_no_stuck.gd` (**P20**); generator `fighter_state_gen.gd` (states built by playing inputs, PAT-TST-03).
+- [x] `core/sim/combat/dummy_brain.gd` (stand, block, attack every 90 ticks; never die; refill after 120 ticks).
+- [x] `GameSimulation.tick` runs the systems in the order of business logic model §1, with hit-stop freezing, and fills `TickResult` with the new events. Players at 0 health are knocked down and refilled (BR-DUM-03).
+- [x] Tests: tick-order examples; `test_prop_combat_sim.gd` (**P18**: snapshot round-trip and same-input hashes with combat), `test_prop_no_stuck.gd` (**P20**); generator `fighter_state_gen.gd` (states built by playing inputs, PAT-TST-03).
 
 ### Step 13: Replays and debug commands
 - [ ] Replay format version 2 in `core/debug/replay_recorder.gd` and `tools/replay_cli.gd`: rule changes and debug commands as timed entries (PAT-DET-08); version 1 files still read; the U1 reader's rejection of version 2 is clean.

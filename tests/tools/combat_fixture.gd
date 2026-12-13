@@ -111,8 +111,12 @@ func run(ticks: int) -> void:
 		tick()
 
 
-## Presses [param buttons] for one tick, then releases them (directions stay).
+## Presses [param buttons] for one tick, then releases them (directions stay). If any of them
+## was held on the last tick, a tick with them released comes first, so the press is new.
 func tap(slot: int, buttons: int, dx: int = 0, dz: int = 0) -> void:
+	if (_prev[slot] & buttons) != 0:
+		hold(slot, 0, dx, dz)
+		tick()
 	hold(slot, buttons, dx, dz)
 	tick()
 	hold(slot, 0, dx, dz)

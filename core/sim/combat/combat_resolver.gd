@@ -104,6 +104,9 @@ static func _apply(ctx: CombatCtx, a: Fighter, move_id: int, row: int, t: Fighte
 			CombatEvents.HIT_LANDED,
 			{
 				"attacker": a.id,
+				"team": a.team,
+				"source": &"move",
+				"instance": a.move_instance,
 				"target": t.id,
 				"move": move_id,
 				"row": row,
@@ -145,6 +148,9 @@ static func _apply_body(ctx: CombatCtx, body: Fighter, t: Fighter) -> void:
 			CombatEvents.HIT_LANDED,
 			{
 				"attacker": body.id,
+				"team": team,
+				"source": &"body",
+				"instance": body.move_instance,
 				"target": t.id,
 				"move": -1,
 				"row": 0,

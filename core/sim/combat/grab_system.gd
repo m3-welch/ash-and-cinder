@@ -143,6 +143,9 @@ static func _strike(ctx: CombatCtx, f: Fighter, t: Fighter, strike: int) -> void
 			CombatEvents.HIT_LANDED,
 			{
 				"attacker": f.id,
+				"team": f.team,
+				"source": &"strike",
+				"instance": f.move_instance,
 				"target": t.id,
 				"move": strike,
 				"row": 0,
@@ -223,5 +226,6 @@ static func _throw(ctx: CombatCtx, f: Fighter, t: Fighter) -> void:
 		t.ko = true
 	ctx.start_move(f, throw, FighterState.ATTACK)
 	CombatResolver.add_hitstop(ctx, f, t, moves.get_move(throw, MoveTable.M_HITSTOP))
-	var dir: String = ["forward", "back", "up", "down"][field - MoveTable.KIT_THROW_F]
+	var names: Array[StringName] = [&"forward", &"back", &"up", &"down"]
+	var dir: StringName = names[field - MoveTable.KIT_THROW_F]
 	ctx.emit(CombatEvents.THROWN, {"attacker": f.id, "target": t.id, "direction": dir})
