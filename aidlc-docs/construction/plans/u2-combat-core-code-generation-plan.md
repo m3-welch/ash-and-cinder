@@ -94,17 +94,17 @@ tests/golden/           u2_combat.inputs.json, u2_combat.replay.json
 - [x] Update U1 tests that used `SimEntity`; snapshot and hash example tests for fighters.
 
 ### Step 5: Input buffer, chord and assists
-- [ ] `core/sim/combat/input_buffer.gd`: 16-frame ring, `pressed_within`, `consume_if_pressed`, `chord_within`, simplified-combo queue (BR-BUF-01 to 04, BR-GRB-01, BR-ASST-03, 04).
-- [ ] Tests: example tests per rule; `tests/core/sim/combat/test_prop_input_buffer.gd` (**P17** against a list model).
-- [ ] Generator: `tests/tools/pbt/generators/input_stream_gen.gd` (weighted towards attack buttons and chords).
+- [x] `core/sim/combat/input_buffer.gd`: 16-frame ring, `pressed_within`, `consume_if_pressed`, `chord_within`, simplified-combo queue (BR-BUF-01 to 04, BR-GRB-01, BR-ASST-03, 04).
+- [x] Tests: example tests per rule; `tests/core/sim/combat/test_prop_input_buffer.gd` (**P17** against a list model).
+- [x] Generator: `tests/tools/pbt/generators/input_stream_gen.gd` (weighted towards attack buttons and chords).
 
 ### Step 6: Action state machine
-- [ ] `core/sim/combat/action_state_machine.gd`: the 22 states, buffered priority order (BR-ACT-01), light string and reset, heavy and launcher, cancels (BR-ACT-03), one air attack per jump and landing recovery, dodge with backstep and cooldown, block, parry and recovery, stagger, sidestep hook, super and team attack entry, capability flags, facing rules, state time limits (PAT-RES-07).
-- [ ] Tests: example tests for every BR-ACT, BR-DGE and BR-DEF rule that is about state changes.
+- [x] `core/sim/combat/action_state_machine.gd`: the 22 states, buffered priority order (BR-ACT-01), light string and reset, heavy and launcher, cancels (BR-ACT-03), one air attack per jump and landing recovery, dodge with backstep and cooldown, block, parry and recovery, stagger, sidestep hook, super and team attack entry, capability flags, facing rules, state time limits (PAT-RES-07).
+- [x] Tests: example tests for every BR-ACT, BR-DGE and BR-DEF rule that is about state changes.
 
 ### Step 7: Movement and camera
-- [ ] `core/sim/combat/movement.gd` (walking speeds, jump arc, knockback with friction, thrown flight, floor clamp) and `core/sim/combat/camera_rig.gd` (midpoint follow, stage clamp, player edge clamp).
-- [ ] Tests: BR-MOV-01 to 06 examples; `test_prop_bounds.gd` (**P16**).
+- [x] `core/sim/combat/movement.gd` (walking speeds, jump arc, knockback with friction, thrown flight, floor clamp) and `core/sim/combat/camera_rig.gd` (midpoint follow, stage clamp, player edge clamp).
+- [x] Tests: BR-MOV-01 to 06 examples; `test_prop_bounds.gd` (**P16**).
 
 ### Step 8: Hit search
 - [ ] `core/sim/combat/hit_search.gd`: insertion-sorted sweep on fixed arrays; candidates in BR-HIT-06 order (PAT-PRF-07).

@@ -11,8 +11,9 @@ extends Resource
 ## Walking: 1.5 px per tick along the stage, 1.0 px per tick in depth (BR-MOV-02).
 @export var walk_speed_x: int = 384
 @export var walk_speed_z: int = 256
-## Jump: 4 px per tick up, gravity 0.25 px per tick per tick: apex 32 px, 32 ticks (BR-MOV-03).
-@export var jump_speed: int = 1024
+## Jump: 3.875 px per tick up, gravity 0.25 px per tick per tick. Position moves before
+## gravity applies, so this gives an apex of exactly 32 px and 32 ticks in the air (BR-MOV-03).
+@export var jump_speed: int = 992
 @export var gravity: int = 64
 ## Ground friction on knockback, per tick.
 @export var friction: int = 64

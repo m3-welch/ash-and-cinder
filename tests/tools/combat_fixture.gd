@@ -16,10 +16,17 @@ var _dir: Array[Vector2i] = [Vector2i.ZERO, Vector2i.ZERO, Vector2i.ZERO, Vector
 
 ## [param players] stand-ins and [param dummies] dummies in [param mode]. Players start
 ## spaced on the left at depth 160, dummies 24 px in front of player 1 and then further right.
+## [param stage_width] in pixels; the floor spans it, 16 px in from each side.
 static func make(
-	players: int, dummies: int = 0, mode: int = StageData.DummyMode.STAND, seed_value: int = 1
+	players: int,
+	dummies: int = 0,
+	mode: int = StageData.DummyMode.STAND,
+	seed_value: int = 1,
+	stage_width: int = 384
 ) -> CombatFixture:
 	var stage := StageData.new()
+	stage.width = stage_width
+	stage.floor_max_x = stage_width - 16
 	stage.dummy_count = dummies
 	stage.dummy_mode = mode
 	var points: Array[Vector2i] = []
