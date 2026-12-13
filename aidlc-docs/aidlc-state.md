@@ -4,7 +4,7 @@
 - **Project Name**: Ash and Cinder (working title, taken from repository name)
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-13T02:01:57Z
-- **Current Stage**: INCEPTION - Workflow Planning
+- **Current Stage**: INCEPTION - Application Design
 - **AI-DLC Version**: 1.0.1
 
 ## Workspace State
@@ -38,8 +38,8 @@
 - [-] Reverse Engineering (skipped: greenfield)
 - [x] Requirements Analysis (approved)
 - [x] User Stories (approved)
-- [x] Workflow Planning (execution-plan.md generated; awaiting user approval)
-- [ ] Application Design - EXECUTE
+- [x] Workflow Planning (approved)
+- [x] Application Design (artifacts generated; awaiting user approval)
 - [ ] Units Generation - EXECUTE
 
 ### 🟢 CONSTRUCTION PHASE
@@ -55,6 +55,6 @@
 
 ## Current Status
 - **Lifecycle Phase**: INCEPTION
-- **Current Stage**: Workflow Planning complete (awaiting approval)
-- **Next Stage**: Application Design
+- **Current Stage**: Application Design complete (awaiting approval)
+- **Next Stage**: Units Generation
 - **Status**: Awaiting user approval
