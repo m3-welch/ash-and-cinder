@@ -125,7 +125,8 @@ func _process(delta: float) -> void:
 		stats.record_frame(
 			now - _last_frame_usec,
 			int(Performance.get_monitor(Performance.MEMORY_STATIC)),
-			int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))
+			int(Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)),
+			GameSession.last_view_usec
 		)
 	_last_frame_usec = now
 	_check_pad_combos(now)
@@ -238,6 +239,12 @@ func _describe() -> String:
 		(
 			"tick  %.3f ms avg  %.3f ms worst"
 			% [stats.tick_average(WINDOW) / 1000.0, stats.tick_worst(WINDOW) / 1000.0]
+		)
+	)
+	lines.append(
+		(
+			"view  %.3f ms avg  %.3f ms worst"
+			% [stats.view_average(WINDOW) / 1000.0, stats.view_worst(WINDOW) / 1000.0]
 		)
 	)
 	lines.append("hash  %s" % _hash_text)

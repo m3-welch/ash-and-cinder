@@ -140,14 +140,14 @@ tests/golden/           u2_combat.inputs.json, u2_combat.replay.json
 
 ### Step 15: Placeholder sounds and audio
 - [ ] Download Kenney Impact Sounds and Interface Sounds (CC0) into a scratch folder, confirm the licence file and format, copy only the files used into `assets/audio/placeholder/`, and add each to `assets/manifest.csv` (`CC0-1.0`, pack URL). If the download can't be automated, stop and ask you to download the two zips.
-- [ ] `core/audio/audio_view.gd`: 12 players, priorities, at most 3 copies per frame, a sound per event kind (PAT-PRF-10).
+- [x] `core/audio/audio_view.gd`: 12 players, priorities, at most 3 copies per frame, a sound per event kind (PAT-PRF-10).
 - [ ] Tests: priority take-back; per-frame limit; every U2 event kind maps to a sound; manifest check passes.
 
 ### Step 16: Gauges, debug keys and wiring
-- [ ] `core/ui/player_gauges.gd` (health, 3-segment meter solid or outlined, not-ready shake); new text in `locale/strings.csv` (dummy mode letters, any notices).
-- [ ] `core/debug/combat_debug_keys.gd`: F4 overlay, F5 defence mode, F6 dummy modes, F7 add or remove a dummy, and the pad combos (Back + Y, X, B, RB); playtest builds only.
-- [ ] `FrameStats` and the overlay gain the view-time column (PAT-PRF-11). Main scene: test floor with each joined player's stand-in and two dummies.
-- [ ] Tests: gauges read state only; debug keys absent in release; player-text check passes.
+- [x] `core/ui/player_gauges.gd` (health, 3-segment meter solid or outlined, not-ready shake); new text in `locale/strings.csv` (dummy mode letters, any notices).
+- [x] `core/debug/combat_debug_keys.gd`: F4 overlay, F5 defence mode, F6 dummy modes, F7 add or remove a dummy, and the pad combos (Back + Y, X, B, RB); playtest builds only.
+- [x] `FrameStats` and the overlay gain the view-time column (PAT-PRF-11). Main scene: test floor with each joined player's stand-in and two dummies.
+- [x] Tests: gauges read state only; debug keys absent in release; player-text check passes.
 
 ### Step 17: Stress stage and benchmark
 - [ ] `data/stages/u2_stress.tres` (4 stand-ins on scripted inputs, 40 attacking dummies, effects at maximum) replacing U1's stress scene in the tick benchmark and the headless smoke run.

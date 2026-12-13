@@ -1,4 +1,6 @@
 path,source,licence,approval_status,approved_on
 addons/gdUnit4,https://github.com/godot-gdunit-labs/gdUnit4 v6.2.3 (test runner; not exported),MIT,approved,2026-12-13
 core/view/frame.gd,Placeholder frame drawn in code (Ash and Cinder project),Project-owned,approved,2026-12-13
-core/view/test_floor.gd,Placeholder floor and boxes drawn in code (Ash and Cinder project),Project-owned,approved,2026-12-13
+core/view/floor_layer.gd,Placeholder floor and blood marks drawn in code (Ash and Cinder project),Project-owned,approved,2026-12-13
+core/view/fighter_layer.gd,Placeholder stand-in and dummy shapes drawn in code (Ash and Cinder project),Project-owned,approved,2026-12-13
+core/view/fx_view.gd,Placeholder sparks and blood drops drawn in code (Ash and Cinder project),Project-owned,approved,2026-12-13

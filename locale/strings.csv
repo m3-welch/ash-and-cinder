@@ -23,3 +23,16 @@ hud.player_tag,P{n}
 bugreport.saved,Bug report saved: {folder}
 bugreport.failed,The bug report could not be saved.
 bugreport.offer,The game did not close properly last time. Press F8 to save a bug report.
+dummy.mode.stand,S
+dummy.mode.block,B
+dummy.mode.attack,A
+debug.defence,P{n} defence: {mode}
+debug.defence.none,none
+debug.defence.block,block
+debug.defence.parry,parry
+debug.defence.armour,super armour
+debug.dummy_mode,Dummies: {mode}
+debug.dummy.stand,stand still
+debug.dummy.block,block
+debug.dummy.attack,attack
+debug.dummies,Dummies: {count}

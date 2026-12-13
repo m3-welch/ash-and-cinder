@@ -26,6 +26,8 @@ var pause_selection: int = PAUSE_RESUME
 ## Inputs and cost of the last tick, for the debug overlay.
 var last_frames: Dictionary = {}
 var last_tick_usec: int = 0
+## Time the view's own code took last frame (set by Main; PAT-PRF-11).
+var last_view_usec: int = 0
 ## Optional per-tick observers (playtest tools): Callable(tick: int, frames: Dictionary,
 ## tick_usec: int).
 var tick_observers: Array[Callable] = []

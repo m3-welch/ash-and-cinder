@@ -14,7 +14,7 @@ const SLOT_COLOURS: Array[Color] = [
 	Color(0.72, 0.6, 0.25),
 ]
 const DUMMY: Color = Color(0.42, 0.42, 0.45)
-const MODE_KEYS: Array[String] = ["DUMMY_MODE_STAND", "DUMMY_MODE_BLOCK", "DUMMY_MODE_ATTACK"]
+const MODE_KEYS: Array[String] = ["dummy.mode.stand", "dummy.mode.block", "dummy.mode.attack"]
 
 var state: WorldState = null
 var moves: MoveTable = null
@@ -104,7 +104,7 @@ func _draw_fighter(f: Fighter) -> void:
 	if f.kind == Fighter.KIND_DUMMY:
 		var font: Font = ThemeDB.fallback_font
 		var key: String = MODE_KEYS[clampi(f.dummy_mode, 0, 2)]
-		draw_string(font, Vector2(r.position.x + 2, r.position.y + 10), tr(key), 0, -1, 8)
+		draw_string(font, Vector2(r.position.x + 2, r.position.y + 10), Loc.t(key), 0, -1, 8)
 
 
 func _in_active_frames(f: Fighter) -> bool:

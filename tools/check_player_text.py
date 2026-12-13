@@ -4,7 +4,8 @@
 Player text must come from translation keys (Loc.t). Checked:
   - scenes and resources (.tscn, .tres) outside addons/ and tests/: any text property with letters;
   - GDScript under core/ui/, core/view/ and core/app/: string literals that read like prose
-    (two words or more), unless the line calls Loc.t.
+    (two words or more), unless the line calls Loc.t. Dotted keys such as "dummy.mode.stand"
+    or "access.flash" are translation or setting keys, not prose.
 Usage: check_player_text.py [root]
 """
 
@@ -17,6 +18,7 @@ from checks_common import ROOT, string_literals, walk
 UI_DIRS = ("core/ui/", "core/view/", "core/app/")
 SCENE_TEXT = re.compile(r'^(text|placeholder_text|tooltip_text|title)\s*=\s*"(.*)"\s*$')
 PROSE = re.compile(r"[A-Za-z]{2,}[ ,.!?']+[A-Za-z]{2,}")
+KEY = re.compile(r"^[a-z0-9_]+(\.[a-z0-9_]+)+$")
 
 
 def check(root: str) -> list:
@@ -38,7 +40,7 @@ def check(root: str) -> list:
                 if "Loc.t(" in line or line.lstrip().startswith("#"):
                     continue
                 for text in string_literals(line):
-                    if PROSE.search(text):
+                    if PROSE.search(text) and not KEY.match(text):
                         problems.append(f"{rel}:{n}: literal player text {text!r}; use Loc.t")
     return problems
 

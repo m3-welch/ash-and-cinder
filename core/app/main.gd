@@ -11,6 +11,9 @@ extends Node
 @onready var screen_root: ScreenScaler = $ScreenRoot
 @onready var camera_view: CameraView = $ScreenRoot/GameArea/GameViewport/WorldRoot/CameraView
 @onready var flash_layer: FlashLayer = $ScreenRoot/GameArea/GameViewport/FlashCanvas/FlashLayer
+@onready var gauges: PlayerGauges = $ScreenRoot/GameArea/GameViewport/HudNative/PlayerGauges
+@onready var audio_view: AudioView = $AudioView
+@onready var debug_keys: CombatDebugKeys = $CombatDebugKeys
 @onready var player_tags: PlayerTags = $ScreenRoot/TextLayer/PlayerTags
 @onready var shell_ui: ShellUi = $ScreenRoot/ShellUi
 
@@ -20,6 +23,8 @@ func _ready() -> void:
 	_on_layout_changed(screen_root.layout)
 	camera_view.fx_view.floor_layer = camera_view.floor_layer
 	camera_view.fx_view.flash_layer = flash_layer
+	debug_keys.hitbox_overlay = camera_view.hitbox_overlay
+	debug_keys.overlay = get_node_or_null("ScreenRoot/DebugOverlay")
 	GameSession.sim_events.connect(_on_sim_events)
 	if auto_boot:
 		boot()
@@ -35,15 +40,20 @@ func boot() -> void:
 
 
 func _process(_delta: float) -> void:
+	var start: int = Time.get_ticks_usec()
 	var state: WorldState = null
 	var moves: MoveTable = null
+	var segment: int = 1000
 	if GameSession.sim != null:
 		state = GameSession.sim.get_state()
 		moves = GameSession.sim.get_moves()
+		segment = GameSession.sim.get_config().meter_segment
 	camera_view.fx_view.advance()
 	flash_layer.advance()
 	camera_view.show_state(state, moves)
+	gauges.show_state(state, segment)
 	player_tags.show_rects(FighterLayer.player_rects(state))
+	GameSession.last_view_usec = Time.get_ticks_usec() - start
 
 
 ## Effects for each tick's events, with the effect settings as they are now (BR-FX-01).
@@ -52,6 +62,10 @@ func _on_sim_events(result: TickResult) -> void:
 	var flash: int = SettingsService.get_value("access.flash")
 	var blood: String = SettingsService.get_value("content.blood")
 	camera_view.fx_view.on_events(result, shake, flash, FxView.blood_from_setting(blood))
+	gauges.on_events(result)
+	audio_view.on_events(result)
+	if is_instance_valid(debug_keys):
+		debug_keys.on_events(result)
 
 
 func _on_layout_changed(layout: ScreenScale) -> void:

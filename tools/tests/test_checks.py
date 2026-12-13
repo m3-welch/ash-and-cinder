@@ -81,6 +81,12 @@ class PlayerTextTests(TempRepo):
         self.write("core/ui/a.gd", 'l.text = Loc.t("title.prompt")\nvar s := "> %s <"\nvar k := "%s\\n%s"\n')
         self.assertEqual(check_player_text.check(self.root), [])
 
+    def test_dotted_keys_pass_but_sentences_ending_in_a_full_stop_fail(self):
+        self.write("core/view/a.gd", 'const K := ["dummy.mode.stand", "access.flash"]\n')
+        self.assertEqual(check_player_text.check(self.root), [])
+        self.write("core/view/b.gd", 'var s := "Game over. Try again"\n')
+        self.assertEqual(len(check_player_text.check(self.root)), 1)
+
     def test_scene_text_fails(self):
         self.write("core/ui/a.tscn", '[gd_scene format=3]\n[node name="L" type="Label"]\ntext = "Hello"\n')
         self.assertEqual(len(check_player_text.check(self.root)), 1)
