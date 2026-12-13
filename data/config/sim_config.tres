@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="SimConfig" format=3]
+
+[ext_resource type="Script" path="res://core/sim/sim_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+box_speed = 384
+drifter_speed = 256
+drifter_turn_ticks = 30
+max_entities = 64

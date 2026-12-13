@@ -1,2 +1,8 @@
 # Local-only Claude Code settings
 .claude/settings.local.json
+
+# Godot
+.godot/
+export/
+reports/
+*.tmp

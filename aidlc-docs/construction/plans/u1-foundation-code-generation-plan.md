@@ -66,36 +66,36 @@ tools/                          check scripts, ci_local.sh, replay.sh, update_go
 ## Steps
 
 ### Step 1: Project structure setup
-- [ ] `project.godot`: name, main scene, Compatibility renderer, physics 60 ticks/s, `max_physics_steps_per_frame = 4`, jitter fix 0, default window 1280x800 resizable, stretch mode disabled (scaling is our own), default texture filter Nearest, vsync on, 60 fps cap, autoloads (Loc is a static class; autoloads: SettingsService, SaveService, InputService, GameSession), GDScript warnings per tech-stack §6, input map cleared of gameplay actions (built in code from bindings).
-- [ ] `.gitignore` additions (`.godot/`, `*.import` caches that Godot rebuilds, `export/`), `.gdlintrc`, `tools/godot-version.txt` (`4.8-stable`), `tools/requirements-ci.txt` (pinned gdtoolkit).
-- [ ] Vendor gdUnit4 v6.2.3 into `addons/gdUnit4/` and enable the plugin.
-- [ ] `export_presets.cfg`: `Linux Release` and `Linux Playtest` (adds the `playtest` feature tag), x86-64, embedded pck, export to `export/` (ignored by git).
+- [x] `project.godot`: name, main scene, Compatibility renderer, physics 60 ticks/s, `max_physics_steps_per_frame = 4`, jitter fix 0, default window 1280x800 resizable, stretch mode disabled (scaling is our own), default texture filter Nearest, vsync on, 60 fps cap, autoloads (Loc is a static class; autoloads: SettingsService, SaveService, InputService, GameSession), GDScript warnings per tech-stack §6, input map cleared of gameplay actions (built in code from bindings).
+- [x] `.gitignore` additions (`.godot/`, `*.import` caches that Godot rebuilds, `export/`), `.gdlintrc`, `tools/godot-version.txt` (`4.8-stable`), `tools/requirements-ci.txt` (pinned gdtoolkit).
+- [x] Vendor gdUnit4 v6.2.3 into `addons/gdUnit4/` and enable the plugin.
+- [x] `export_presets.cfg`: `Linux Release` and `Linux Playtest` (adds the `playtest` feature tag), x86-64, embedded pck, export to `export/` (ignored by git).
 
 ### Step 2: Simulation core (SIM-01, SIM-02, SIM-14)
-- [ ] `core/sim/fx.gd` (`Fx`): `ONE = 256`, `from_px`, `to_px_floor`, `mul`, `div` (floor), `clampi`.
-- [ ] `core/sim/sim_rng.gd` (`SimRng`): PCG32 on 64-bit ints with explicit masking; `next_u32`, `range_i`, `get_state`/`set_state`.
-- [ ] `core/sim/input_frame.gd` (`InputFrame`): `dir_x`, `dir_z`, `held`, `pressed`, `released`; `to_packed() -> int` / `from_packed(int)`; button bit constants from `GameAction`.
-- [ ] `core/sim/sim_event.gd`, `core/sim/tick_result.gd`, `core/sim/player_assists.gd` (stub fields for U2/U3).
-- [ ] `core/sim/test_box.gd` (U1 stand-in entity: id, slot, x, z, vx, vz), `core/sim/world_state.gd` (tick, rng, fixed-capacity entity array, bounds in fixed point, `players()`, `duplicate_deep()`), `core/sim/snapshot.gd`.
-- [ ] `core/sim/sim_config.gd` (Resource: box speed, floor bounds in px, capacities), `data/config/sim_config.tres`.
-- [ ] `core/sim/state_hasher.gd` (FNV-1a 64 over a canonical int sequence).
-- [ ] `core/sim/game_simulation.gd`: spawns one box per joined slot, moves by `dir_x`/`dir_z` at the configured speed (diagonals move at full speed on both axes, as is usual in the genre; tuned in U2), clamps to bounds, emits `box_moved`-style events only when a box hits a bound; `snapshot`, `restore`, `state_hash`, `set_rules`, `set_player_assists`, `add_player`/`remove_player`.
+- [x] `core/sim/fx.gd` (`Fx`): `ONE = 256`, `from_px`, `to_px_floor`, `mul`, `div` (floor), `clampi`.
+- [x] `core/sim/sim_rng.gd` (`SimRng`): PCG32 on 64-bit ints with explicit masking; `next_u32`, `range_i`, `get_state`/`set_state`.
+- [x] `core/sim/input_frame.gd` (`InputFrame`): `dir_x`, `dir_z`, `held`, `pressed`, `released`; `to_packed() -> int` / `from_packed(int)`; button bit constants from `GameAction`.
+- [x] `core/sim/sim_event.gd`, `core/sim/tick_result.gd`, `core/sim/player_assists.gd` (stub fields for U2/U3).
+- [x] `core/sim/sim_entity.gd` (U1 stand-in entity: player test box or stress-scene drifter; id, slot, x, z, vx, vz), `core/sim/u64.gd` (unsigned 64-bit maths for PCG32 without signed overflow), `core/sim/world_state.gd` (tick, rng, fixed-capacity entity array, bounds in fixed point, `players()`, `duplicate_deep()`), `core/sim/snapshot.gd`.
+- [x] `core/sim/sim_config.gd` (Resource: box speed, floor bounds in px, capacities), `data/config/sim_config.tres`.
+- [x] `core/sim/state_hasher.gd` (FNV-1a 64 over a canonical int sequence).
+- [x] `core/sim/game_simulation.gd`: spawns one box per joined slot, moves by `dir_x`/`dir_z` at the configured speed (diagonals move at full speed on both axes, as is usual in the genre; tuned in U2), clamps to bounds, emits `box_moved`-style events only when a box hits a bound; `snapshot`, `restore`, `state_hash`, `set_rules`, `set_player_assists`, `add_player`/`remove_player`.
 
 ### Step 3: Simulation tests
-- [ ] Example tests: Fx rounding of negatives, known PCG32 sequence for a fixed seed, box movement and clamping, snapshot independence (BR-DET-05).
-- [ ] Property tests (PbtLib): **P4** snapshot/restore round-trip, **P5** same seed and inputs give equal hashes every tick, **P11** SimRng range and repeatability; packed InputFrame round-trip.
-- [ ] Benchmark test: median tick of the synthetic stress setup (4 players plus 40 stand-in entities) under 2 ms on CI (U1-NFR-PRF-02).
+- [x] Example tests: Fx rounding of negatives, known PCG32 sequence for a fixed seed, box movement and clamping, snapshot independence (BR-DET-05).
+- [x] Property tests (PbtLib): **P4** snapshot/restore round-trip, **P5** same seed and inputs give equal hashes every tick, **P11** SimRng range and repeatability; packed InputFrame round-trip.
+- [x] Benchmark test: median tick of the synthetic stress setup (4 players plus 40 stand-in entities) under 2 ms on CI (U1-NFR-PRF-02).
 
 ### Step 4: Data base types (DATA-01)
-- [ ] `data/defs/game_defs.gd`, `data/defs/stage_data.gd` (minimal fields: id, floor bounds, capacities), base `Resource` scripts that later units extend; `data/stages/test_floor.tres`.
+- [x] `data/defs/game_defs.gd`, `data/defs/stage_data.gd` (minimal fields: id, floor bounds, capacities), base `Resource` scripts that later units extend; `data/stages/test_floor.tres`.
 
 ### Step 5: PbtLib (TOOL-02)
-- [ ] `tests/tools/pbt/pbt.gd` (`Pbt.for_all`), `gen.gd` (choice-recording generators: `int_range`, `bool`, `one_of`, `array_of`, `record`, `map`, `filter`), `pbt_random.gd` (own PCG32), `shrinker.gd` (shrinks the recorded choices: delete runs, reduce values towards their minimum), result printing with seed and shrunk input; `PBT_SEED`, `PBT_RUNS` env overrides; shrink limit 1 000 steps.
-- [ ] `tests/tools/pbt/generators/`: `input_gen.gd` (InputFrame streams), `profile_gen.gd`, `settings_gen.gd` (set_value sequences, valid and invalid), `rebind_gen.gd`, `window_gen.gd`, `damage_gen.gd` (byte changes).
-- [ ] Self-tests: a known false property shrinks to its known minimum; the same seed gives the same cases; seed is printed.
+- [x] `tests/tools/pbt/pbt.gd` (`Pbt.for_all`), `gen.gd` (choice-recording generators: `int_range`, `bool`, `one_of`, `array_of`, `record`, `map`, `filter`), `pbt_random.gd` (own PCG32), `shrinker.gd` (shrinks the recorded choices: delete runs, reduce values towards their minimum), result printing with seed and shrunk input; `PBT_SEED`, `PBT_RUNS` env overrides; shrink limit 1 000 steps.
+- [ ] `tests/tools/pbt/generators/`: `input_gen.gd` (InputFrame streams) and `window_gen.gd` here; `rebind_gen.gd` in Step 7, `settings_gen.gd` (set_value sequences, valid and invalid) in Step 8, `profile_gen.gd` and `damage_gen.gd` (byte changes) in Step 9, because each needs the classes its step creates.
+- [x] Self-tests: a known false property shrinks to its known minimum; the same seed gives the same cases; seed is printed.
 
 ### Step 6: SimTestHarness (TOOL-01)
-- [ ] `tests/tools/sim_test_harness.gd`: `run(sim, script, ticks)`, `assert_deterministic(make_sim, script, ticks)`; `tests/tools/input_script.gd` (scripted inputs per slot).
+- [x] `tests/tools/sim_test_harness.gd`: `run(sim, script, ticks)`, `assert_deterministic(make_sim, script, ticks)`; `tests/tools/input_script.gd` (scripted inputs per slot).
 
 ### Step 7: Input (SVC-02, US-30, US-31, US-35)
 - [ ] `input/game_action.gd`: actions, bit flags, fixed bindings, menu actions.
