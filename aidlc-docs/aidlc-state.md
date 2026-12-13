@@ -4,7 +4,7 @@
 - **Project Name**: Ash and Cinder (working title, taken from repository name)
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-13T02:01:57Z
-- **Current Stage**: INCEPTION - Application Design
+- **Current Stage**: INCEPTION - Units Generation
 - **AI-DLC Version**: 1.0.1
 
 ## Workspace State
@@ -39,8 +39,8 @@
 - [x] Requirements Analysis (approved)
 - [x] User Stories (approved)
 - [x] Workflow Planning (approved)
-- [x] Application Design (artifacts generated; awaiting user approval)
-- [ ] Units Generation - EXECUTE
+- [x] Application Design (approved)
+- [ ] Units Generation - EXECUTE (in progress: Part 1 Planning)
 
 ### 🟢 CONSTRUCTION PHASE
 - [ ] Functional Design - EXECUTE (per unit)
@@ -55,6 +55,6 @@
 
 ## Current Status
 - **Lifecycle Phase**: INCEPTION
-- **Current Stage**: Application Design complete (awaiting approval)
-- **Next Stage**: Units Generation
-- **Status**: Awaiting user approval
+- **Current Stage**: Units Generation, Part 1 Planning
+- **Next Stage**: CONSTRUCTION - first unit
+- **Status**: In progress
