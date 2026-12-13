@@ -553,3 +553,75 @@ U2 NFR Design Q4: Re-record once (Recommended)"
 **Context**: CONSTRUCTION - U2 Code Generation Part 2 complete, awaiting approval
 
 ---
+
+## Code Generation - U2 Movement and Combat Core (playtest launch)
+**Timestamp**: 2026-12-13T12:45:55Z
+**User Input**: "launch it so I can test"
+**AI Response**: "Rebuilt the Linux playtest export from the latest commit and launched it on the Deck for the user's playtest. Code generation approval is still pending."
+**Context**: CONSTRUCTION - U2 Code Generation, awaiting approval; playtest gate
+
+---
+
+## Code Generation - U2 Movement and Combat Core (playtest feedback)
+**Timestamp**: 2026-12-13T12:48:22Z
+**User Input**: "OK, so a couple of things:"
+**AI Response**: "The message ended before the points; asked the user to send them."
+**Context**: CONSTRUCTION - U2 Code Generation, awaiting approval; playtest feedback
+
+---
+
+## Code Generation - U2 Movement and Combat Core (playtest feedback)
+**Timestamp**: 2026-12-13T12:49:09Z
+**User Input**: "1. When I enter the game using my steam deck to press A and join, I join as P2. My connected keyboard is P1 even though it didn't press anything."
+**AI Response**: "Investigating how the join screen assigns slots and which events arrive when A is pressed on the Deck."
+**Context**: CONSTRUCTION - U2 Code Generation, awaiting approval; playtest feedback item 1
+
+---
+
+## Code Generation - U2 Movement and Combat Core (playtest feedback item 1: cause)
+**Timestamp**: 2026-12-13T12:49:38Z
+**User Input**: "(none; finding reported)"
+**AI Response**: "Found the cause: in Desktop Mode, Steam's desktop controller layout (controller_base/desktop_neptune.vdf) sends keyboard keys for the Deck's buttons: A = Enter, B = Escape, Y = Space, X = show the on-screen keyboard. One A press therefore arrives as a keyboard Enter (joins as P1) and as a pad A (joins as P2). Proposed fixes: launch through Steam (non-Steam game, gamepad layout), and/or have the game drop a key that arrives together with the matching pad button. Asked the user for the second item."
+**Context**: CONSTRUCTION - U2 Code Generation, awaiting approval; playtest feedback item 1
+
+---
+
+## Code Generation - U2 Movement and Combat Core (playtest feedback)
+**Timestamp**: 2026-12-13T12:50:37Z
+**User Input**: "2. P2 (steam deck) when I press start to pause, the pause screen closes instantly"
+**AI Response**: "Recorded. Items 1 to 3 trace to Steam's Desktop Mode layout turning Deck buttons into keys (A = Enter, B = Escape); an input trace window was opened to confirm the event order and item 2. Item 4 is a change request for the pause menu."
+**Context**: CONSTRUCTION - U2 Code Generation, awaiting approval; playtest feedback
+
+---
+
+## Code Generation - U2 Movement and Combat Core (playtest feedback)
+**Timestamp**: 2026-12-13T12:50:37Z
+**User Input**: "3. When P2 presses "B" to dodge, the pause menu blips open and closed"
+**AI Response**: "Recorded. Items 1 to 3 trace to Steam's Desktop Mode layout turning Deck buttons into keys (A = Enter, B = Escape); an input trace window was opened to confirm the event order and item 2. Item 4 is a change request for the pause menu."
+**Context**: CONSTRUCTION - U2 Code Generation, awaiting approval; playtest feedback
+
+---
+
+## Code Generation - U2 Movement and Combat Core (playtest feedback)
+**Timestamp**: 2026-12-13T12:50:37Z
+**User Input**: "4: I want an option in the pause menu to quit to desktop"
+**AI Response**: "Recorded. Items 1 to 3 trace to Steam's Desktop Mode layout turning Deck buttons into keys (A = Enter, B = Escape); an input trace window was opened to confirm the event order and item 2. Item 4 is a change request for the pause menu."
+**Context**: CONSTRUCTION - U2 Code Generation, awaiting approval; playtest feedback
+
+---
+
+## Code Generation - U2 Movement and Combat Core (playtest feedback: Steam keys)
+**Timestamp**: 2026-12-13T12:54:30Z
+**User Input**: "Both (Recommended)"
+**AI Response**: "Question asked: how to fix Steam Desktop Mode sending keyboard keys with each Deck button (items 1 and 3). The input trace showed each Deck press arriving as a key from keyboard device 16 (A = Enter, B = Escape) about 16 ms before the pad button; no Start event reached the game. Done so far: item 4 (pause menu: Resume, Quit to title, Quit to desktop, wrapping). Next: menus hold a Steam-mapped key briefly and drop it when the matching Deck button follows; the user will add the playtest build to Steam as a non-Steam game."
+**Context**: CONSTRUCTION - U2 Code Generation, awaiting approval; playtest feedback items 1, 3, 4
+
+---
+
+## Code Generation - U2 Movement and Combat Core (playtest feedback fixed)
+**Timestamp**: 2026-12-13T12:56:41Z
+**User Input**: "(none; work done on items 1, 3 and 4)"
+**AI Response**: "Added SteamKeyFilter (menus drop Steam's Desktop Mode keys that arrive with Deck buttons) and Quit to desktop in the pause menu, with tests. Checks pass; 304 tests pass; playtest export rebuilt. Item 2 (Start) not reproduced: no Start event reached the game in Desktop Mode; to retest via a Steam launch. Recorded in code-summary.md section 5 and playtest-gate.md."
+**Context**: CONSTRUCTION - U2 Code Generation, awaiting approval; playtest feedback
+
+---

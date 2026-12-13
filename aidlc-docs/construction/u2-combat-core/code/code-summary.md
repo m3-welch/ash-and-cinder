@@ -4,7 +4,7 @@
 **Branch**: `claude/confident-pasteur-ioj4ii` (12 U2 commits, not pushed)
 **Result on the Steam Deck**:
 
-- **Tests**: 296 gdUnit4 tests pass in about 47 s, with 0 errors and 0 failures, and no engine errors or warnings in the log. Both golden replays reproduce.
+- **Tests**: 304 gdUnit4 tests pass in about 47 s, with 0 errors and 0 failures, and no engine errors or warnings in the log. Both golden replays reproduce.
 - **Checks**: 20 Python tests for the check scripts pass. gdformat, gdlint and every repository check pass.
 - **Stress**: the 5-minute headless stress run, with every view layer, the placeholder sounds and effects at maximum, finishes with no engine errors or warnings.
 - **Export**: the Linux playtest build is 72.7 MB and starts cleanly. A Linux Release export also starts cleanly and contains neither the debug keys nor the stress stage.
@@ -192,3 +192,12 @@ Test run counts: 30 cases for each fight property in the push suite. Every prope
 9. **Playtest launch option**: `-- --stage=<id>` (playtest and editor builds only) plays another stage, so the gate's stress capture can run on the Deck.
 10. **Lint fixes**: `HitSearch._scan` reads its box from fields, and `Movement` has a `_slide` helper. Both are needed for gdlint, and behaviour is unchanged (both golden replays still pass).
 11. **Audio at exit**: `AudioView.stop_all()` stops every sound and drops its stream when the view leaves the tree. Before this, a sound still playing at quit was reported by the engine as leaked. The stress tool also waits 30 frames after stopping the sounds before it quits.
+
+### Changes from the first playtest (2026-12-13)
+
+12. **Steam keys in Desktop Mode** (feedback items 1 and 3):
+    - **Cause:** in SteamOS Desktop Mode, Steam's desktop controller layout sends a keyboard key with each Deck button (A = Enter, B = Escape, Y = Space), about 16 ms before the pad button (traced on the Deck). One A press therefore joined both the keyboard and the pad, and B (dodge) paused the game for the keyboard player.
+    - **Fix:** while a Steam Deck controller is connected, `SteamKeyFilter` (`input/steam_key_filter.gd`) holds those menu keys for up to 60 ms and drops each one whose matching Deck button follows. Gameplay keys are not filtered.
+    - **Recommended setup:** launch the playtest build through Steam (Add a Non-Steam Game). Steam then gives it a gamepad layout and sends no keys.
+13. **Quit to desktop** (feedback item 4): the pause menu is now Resume, Quit to title, Quit to desktop, and the cursor wraps. Quit to desktop saves the settings first. While a controller is missing, Accept does nothing until the player moves to a quit line, as before.
+14. **Start closing the pause menu** (feedback item 2): not reproduced. In Desktop Mode no Start press reached the game in the input trace. Retest with the build launched through Steam.

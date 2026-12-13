@@ -4,6 +4,7 @@ U2 passes its gate on the Steam Deck when every item below is ticked and the res
 
 **Before you start**
 
+- Launch the build **through Steam**: in Steam, choose Add a Non-Steam Game and pick `export/linux-playtest/ash-and-cinder.x86_64`, then start it from your library (in Desktop Mode or Game Mode). Launched straight from the desktop, Steam's desktop layout also sends keyboard keys for the Deck's buttons, and its Start button doesn't reach the game. To pass launch options, set them in the shortcut's Properties, under Launch Options (for example `-- --stage=u2_stress`).
 - Join one player with a pad (A), and a second with the keyboard (Enter) or another pad when an item needs two. Press Start or Enter to begin.
 - Debug keys (pad: hold Back, then press the button):
 

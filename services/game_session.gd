@@ -16,6 +16,7 @@ const TEST_FLOOR: StageData = preload("res://data/stages/test_floor.tres")
 
 const PAUSE_RESUME: int = 0
 const PAUSE_QUIT: int = 1
+const PAUSE_DESKTOP: int = 2
 
 var flow: AppFlow = AppFlow.new()
 var sim: GameSimulation = null
@@ -108,6 +109,21 @@ func resume() -> bool:
 	return ok
 
 
+## The pause menu line after [param from] moving [param step] (1 down, -1 up), wrapping, and
+## skipping Resume while it is not offered.
+static func next_pause_selection(from: int, step: int, resume_offered: bool) -> int:
+	var first: int = PAUSE_RESUME if resume_offered else PAUSE_QUIT
+	var count: int = PAUSE_DESKTOP - first + 1
+	var at: int = clampi(from, first, PAUSE_DESKTOP) - first
+	return first + posmod(at + step, count)
+
+
+## Saves the settings and closes the game.
+func quit_to_desktop() -> void:
+	SettingsService.flush()
+	get_tree().quit.call_deferred()
+
+
 func quit_to_title() -> void:
 	SettingsService.flush()
 	_change(flow.quit_to_title)
@@ -165,15 +181,19 @@ func _on_pause_screen(dev: DeviceRef, action: StringName) -> void:
 		return
 	match action:
 		InputService.MENU_UP, InputService.MENU_DOWN:
-			pause_selection = PAUSE_QUIT if pause_selection == PAUSE_RESUME else PAUSE_RESUME
+			var step: int = -1 if action == InputService.MENU_UP else 1
+			pause_selection = next_pause_selection(pause_selection, step, can_resume())
 			slots_changed.emit()
 		InputService.MENU_PAUSE, InputService.MENU_BACK:
 			resume()
 		InputService.MENU_ACCEPT:
-			if pause_selection == PAUSE_QUIT:
-				quit_to_title()
-			else:
-				resume()
+			match pause_selection:
+				PAUSE_QUIT:
+					quit_to_title()
+				PAUSE_DESKTOP:
+					quit_to_desktop()
+				_:
+					resume()
 
 
 func _join(dev: DeviceRef) -> void:

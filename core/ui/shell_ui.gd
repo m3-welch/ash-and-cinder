@@ -21,6 +21,7 @@ var _join_message: Label
 var _pause: VBoxContainer
 var _pause_resume: Label
 var _pause_quit: Label
+var _pause_desktop: Label
 var _pause_disconnected: Label
 var _pause_hint: Label
 var _saving: Label
@@ -101,9 +102,12 @@ func _refresh_pause() -> void:
 	var waiting: Array[int] = InputService.slots.disconnected_slots()
 	var can_resume: bool = GameSession.can_resume()
 	_pause_resume.visible = can_resume
-	var resume_marked: bool = GameSession.pause_selection == GameSession.PAUSE_RESUME
-	_pause_resume.text = _menu_line(Loc.t("pause.resume"), resume_marked and can_resume)
-	_pause_quit.text = _menu_line(Loc.t("pause.quit"), not resume_marked or not can_resume)
+	# While Resume is not offered (a controller is missing), nothing is marked until the player
+	# moves: Accept then does nothing, so no one quits by accident.
+	var marked: int = GameSession.pause_selection
+	_pause_resume.text = _menu_line(Loc.t("pause.resume"), marked == GameSession.PAUSE_RESUME)
+	_pause_quit.text = _menu_line(Loc.t("pause.quit"), marked == GameSession.PAUSE_QUIT)
+	_pause_desktop.text = _menu_line(Loc.t("pause.desktop"), marked == GameSession.PAUSE_DESKTOP)
 	var lines: PackedStringArray = []
 	for slot: int in waiting:
 		lines.append(Loc.t("pause.disconnected", {"n": slot + 1}))
@@ -193,6 +197,8 @@ func _build() -> void:
 	_pause.add_child(_pause_resume)
 	_pause_quit = _label("", 24)
 	_pause.add_child(_pause_quit)
+	_pause_desktop = _label("", 24)
+	_pause.add_child(_pause_desktop)
 	_pause_disconnected = _label("", 22)
 	_pause.add_child(_pause_disconnected)
 	_pause_hint = _label(Loc.t("pause.reconnect_hint"), 18)

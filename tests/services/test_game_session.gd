@@ -104,6 +104,34 @@ func test_quit_from_the_pause_menu() -> void:
 	assert_array(InputService.slots.active_slots()).is_empty()
 
 
+func test_pause_menu_has_three_lines_that_wrap() -> void:
+	var gs: GDScript = _gs.get_script()
+	var resume: int = gs.get("PAUSE_RESUME")
+	var quit: int = gs.get("PAUSE_QUIT")
+	var desktop: int = gs.get("PAUSE_DESKTOP")
+	assert_int(gs.call("next_pause_selection", resume, 1, true)).is_equal(quit)
+	assert_int(gs.call("next_pause_selection", quit, 1, true)).is_equal(desktop)
+	assert_int(gs.call("next_pause_selection", desktop, 1, true)).is_equal(resume)
+	assert_int(gs.call("next_pause_selection", resume, -1, true)).is_equal(desktop)
+	# Without Resume (a controller is missing), only the two quit lines are offered.
+	assert_int(gs.call("next_pause_selection", resume, 1, false)).is_equal(desktop)
+	assert_int(gs.call("next_pause_selection", desktop, 1, false)).is_equal(quit)
+	assert_int(gs.call("next_pause_selection", quit, -1, false)).is_equal(desktop)
+
+
+func test_pause_menu_moves_to_quit_to_desktop() -> void:
+	_to_playing()
+	_event(_kb, InputService.MENU_PAUSE)
+	_event(_kb, InputService.MENU_DOWN)
+	_event(_kb, InputService.MENU_DOWN)
+	var desktop: int = _gs.get("PAUSE_DESKTOP")
+	assert_int(_gs.get("pause_selection")).is_equal(desktop)
+	_event(_kb, InputService.MENU_UP)
+	_event(_kb, InputService.MENU_UP)
+	_event(_kb, InputService.MENU_ACCEPT)
+	assert_int(_state()).is_equal(AppFlow.State.PLAYING)
+
+
 func test_rule_settings_reach_the_sim_for_the_next_tick() -> void:
 	_to_playing()
 	assert_bool(_sim().get_state().friendly_fire).is_false()

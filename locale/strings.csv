@@ -11,6 +11,7 @@ join.start_hint,Any joined player: press Start or Enter to begin
 pause.heading,Paused
 pause.resume,Resume
 pause.quit,Quit to title
+pause.desktop,Quit to desktop
 pause.disconnected,Player {n}: reconnect a controller
 pause.reconnect_hint,Press A or Enter on any free controller to take this place
 notice.save_damaged,"Your save file could not be read. A copy was kept, and your last good settings (or the defaults) were loaded."

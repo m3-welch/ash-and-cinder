@@ -47,6 +47,8 @@ var _joypad_sets: Array[BindingSet] = []
 var _hold_to_mash: Array[bool] = []
 ## Last menu stick direction per joypad, for edge detection on stick menu navigation.
 var _stick_menu_dir: Dictionary = {}
+## Drops the keys Steam's Desktop Mode layout sends with Deck buttons (see SteamKeyFilter).
+var _steam_keys := SteamKeyFilter.new()
 
 
 func _init() -> void:
@@ -175,9 +177,36 @@ func _input(event: InputEvent) -> void:
 	var action: StringName = menu_action_of(event)
 	if action.is_empty():
 		return
+	var now: int = Time.get_ticks_msec()
+	if event is InputEventKey and _steam_deck_connected():
+		var k: InputEventKey = event
+		if SteamKeyFilter.holds(k.physical_keycode):
+			_steam_keys.hold(k.physical_keycode, now, event)
+			return
+	if event is InputEventJoypadButton:
+		var b: InputEventJoypadButton = event
+		_steam_keys.on_pad(b.button_index, now)
+	_emit_menu(event, action)
+
+
+func _process(_delta: float) -> void:
+	if _steam_keys.held_count() == 0:
+		return
+	for event: InputEvent in _steam_keys.due(Time.get_ticks_msec()):
+		_emit_menu(event, menu_action_of(event))
+
+
+func _emit_menu(event: InputEvent, action: StringName) -> void:
 	var dev: DeviceRef = device_of(event)
-	if dev != null:
+	if dev != null and not action.is_empty():
 		menu_event.emit(dev, action)
+
+
+func _steam_deck_connected() -> bool:
+	for id: int in Input.get_connected_joypads():
+		if SteamKeyFilter.is_steam_deck(Input.get_joy_name(id)):
+			return true
+	return false
 
 
 func _on_joy_connection_changed(device: int, connected: bool) -> void:
