@@ -9,8 +9,8 @@ Each pattern lists the NFR IDs it serves. Component names match `logical-compone
 ## 1. Performance patterns
 
 ### PAT-PRF-01 Fixed-step loop driven by the frame
-- `GameSession` keeps a tick accumulator in whole microseconds from `Time.get_ticks_usec()` (the only clock read, and it stays outside `sim/`).
-- Each frame runs `floor(accumulator / 16 667 µs)` sim ticks, at most **4**; time beyond that is dropped, so a stall slows the game instead of making it spiral (BR-LOOP).
+- `GameSession` runs one sim tick per Godot physics step (`physics_ticks_per_second = 60`), as the functional design says (BR-LOOP-01). Godot's own step accumulator is the clock, so no clock is read in game code.
+- `max_physics_steps_per_frame = 4` caps catch-up at 4 ticks per frame; time beyond that is dropped, so a stall slows the game instead of making it spiral (BR-LOOP-02). Physics jitter fix is set to 0 so steps stay exact.
 - With vsync and the 60 fps cap, this is almost always exactly one tick per frame.
 - **Serves**: U1-NFR-PRF-01, PRF-03.
 
@@ -70,14 +70,14 @@ Each pattern lists the NFR IDs it serves. Component names match `logical-compone
 ## 3. Resilience patterns
 
 ### PAT-RES-01 Atomic save write on the main thread (Q4 A)
-- `SaveWriter` writes to `profile.json.tmp`, flushes and closes it, then renames it over `profile.json` (Godot `DirAccess.rename`, atomic on the same Linux file system). The previous file is kept as `profile.json.bak` before the rename.
+- `SaveWriter` writes to `profile.save.tmp`, flushes and closes it, copies the current `profile.save` to `profile.save.bak`, then renames the temp file over `profile.save` (Godot `DirAccess.rename`, atomic on the same Linux file system). File names follow the functional design (BR-SAVE-01).
 - Saves are only requested at safe moments: checkpoints, menu changes and quitting. Never during a combat tick.
 - A "saving" icon shows for at least 0.5 s, so players do not power off mid-save.
 - If a write fails (disk full, permission), the old file stays, a notice is shown, and the game carries on.
 - **Serves**: U1-NFR-REL-01, PRF-09.
 
 ### PAT-RES-02 Load with fallbacks
-- Load order: `profile.json`, then `profile.json.bak`, then defaults. Any file that fails the magic, version, checksum or field checks is copied to `profile.damaged-<n>.json` before falling back, and the title screen shows a notice (BR-SAVE-07).
+- Load order: `profile.save`, then `profile.save.bak`, then defaults. A main file that fails the magic, JSON or checksum checks is copied to `profile.save.damaged` (overwriting any earlier copy, BR-SAVE-07) before falling back, and the title screen shows the damaged-save notice whether the backup or the defaults were loaded.
 - A newer `format_version` is never overwritten (BR-SAVE-08).
 - Migrations run in order from the file's version to the current one, as pure functions with tests.
 - **Serves**: U1-NFR-REL-02, REL-05, SEC-02.

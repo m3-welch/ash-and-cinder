@@ -18,7 +18,7 @@ This lists the components that carry the NFR patterns. The application-design co
 | `StateHasher` | static helper | `core/sim/state_hasher.gd` | SIM-01 | PAT-PRF-04 | FNV-1a 64 over WorldState; called on request only |
 | `GameSimulation` | RefCounted | `core/sim/game_simulation.gd` | SIM-01 | PAT-DET-01 | `tick(inputs) -> events`, `snapshot`, `restore`, `state_hash` |
 | `SimEvents` | RefCounted | `core/sim/sim_events.gd` | SIM-14 | PAT-PRF-05 | Reused list per tick |
-| `GameSession` | Node (autoload) | `services/game_session.gd` | SVC-01 | PAT-PRF-01 | Frame driver: reads the clock, runs up to 4 ticks, then asks the view to draw |
+| `GameSession` | Node (autoload) | `services/game_session.gd` | SVC-01 | PAT-PRF-01 | Runs one tick per Godot physics step (at most 4 per frame), then asks the view to draw |
 | `InputService` | Node (autoload) | `services/input_service.gd` | SVC-02 | PAT-RES-03 | Builds InputFrames; slot join and disconnect state machine |
 | `SettingsService` | Node (autoload) | `services/settings_service.gd` | SVC-03 | PAT-RES-05 | Validates every value |
 | `SaveService` | Node (autoload) | `services/save_service.gd` | SVC-04 | PAT-RES-01, PAT-RES-02 | Uses `SaveWriter` and `SaveCodec` |
@@ -71,7 +71,7 @@ flowchart LR
     Reporter --> Disk
 ```
 
-**Text alternative.** Each frame, `GameSession` reads the engine clock and the `InputFrame`s from `InputService`. It runs up to four `GameSimulation` ticks; each tick updates `WorldState` (including `SimRng`) and returns `SimEvents`. `GameSession` then has the view draw the latest state using nodes from `NodePool`. In playtest builds, `GameSession` also passes the InputFrames to `ReplayRecorder` and the timings to `FrameStats`, and the `DebugOverlay` asks `StateHasher` for a hash of `WorldState` once a second. At safe moments `GameSession` asks `SaveService` to save; `SaveService` uses `SaveCodec` to build the file and `SaveWriter` to write it to the user folder. `BugReporter` takes the replay from `ReplayRecorder` and writes a report folder to the user folder.
+**Text alternative.** Each frame, Godot's physics step (the engine clock) drives `GameSession`, which reads the `InputFrame`s from `InputService` and runs up to four `GameSimulation` ticks; each tick updates `WorldState` (including `SimRng`) and returns `SimEvents`. `GameSession` then has the view draw the latest state using nodes from `NodePool`. In playtest builds, `GameSession` also passes the InputFrames to `ReplayRecorder` and the timings to `FrameStats`, and the `DebugOverlay` asks `StateHasher` for a hash of `WorldState` once a second. At safe moments `GameSession` asks `SaveService` to save; `SaveService` uses `SaveCodec` to build the file and `SaveWriter` to write it to the user folder. `BugReporter` takes the replay from `ReplayRecorder` and writes a report folder to the user folder.
 
 ---
 

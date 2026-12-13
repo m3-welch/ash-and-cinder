@@ -374,3 +374,17 @@ U1 NFR Design Q5: Yes, replay bug reports (Recommended)"
 **Context**: CONSTRUCTION - U1 Foundation - NFR Design, Step 7. Awaiting explicit approval.
 
 ---
+## U1 Foundation - NFR Design Approval
+**Timestamp**: 2026-12-13T10:12:40Z
+**User Input**: "Continue to next stage"
+**AI Response**: "U1 NFR design approved. Starting U1 Code Generation Part 1 (planning). Aligned two details of nfr-design-patterns.md and logical-components.md with the approved functional design: the tick loop uses Godot's physics step with max_physics_steps_per_frame = 4 (BR-LOOP-01, 02) instead of a custom clock accumulator, and save file names follow BR-SAVE-01 and BR-SAVE-07 (profile.save, .tmp, .bak, single .damaged copy). Created u1-foundation-code-generation-plan.md (18 steps)."
+**Context**: CONSTRUCTION - U1 Foundation - NFR Design approved; Code Generation Part 1 started.
+
+---
+## U1 Foundation - Code Generation Plan Approval Prompt
+**Timestamp**: 2026-12-13T10:14:05Z
+**User Input**: "(pending)"
+**AI Response**: "Presented the U1 code generation plan (aidlc-docs/construction/plans/u1-foundation-code-generation-plan.md): 18 steps, stories US-30 and US-39 primary, contributions to US-31, US-35, US-15, US-38, US-41. Asked for approval before generating code."
+**Context**: CONSTRUCTION - U1 Foundation - Code Generation, Part 1 Step 6. Awaiting explicit approval.
+
+---
