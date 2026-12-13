@@ -98,10 +98,10 @@ X) Other (please describe after [Answer]: tag below)
 
 ## Generation Steps (Part 2; executed only after this plan is approved)
 
-- [ ] Step 1: Analyse answers for ambiguity; add follow-up questions if needed
-- [ ] Step 2: Define each unit: purpose, scope, components (from `components.md`), what can be played at the end, its playtest gate, and the conditional Construction stages expected for it (Functional Design, NFR Requirements, NFR Design)
-- [ ] Step 3: Document the code organisation strategy (greenfield) in `unit-of-work.md`
-- [ ] Step 4: Generate `unit-of-work.md`
-- [ ] Step 5: Generate `unit-of-work-dependency.md`: dependency matrix, build order and integration points
-- [ ] Step 6: Generate `unit-of-work-story-map.md`: every slice story assigned to a unit (shared stories noted), with Must/Should priority
-- [ ] Step 7: Validate: every story is assigned; no unit depends on a later unit; every component is owned by a unit; accessibility placement matches Q2
+- [x] Step 1: Analyse answers for ambiguity; add follow-up questions if needed
+- [x] Step 2: Define each unit: purpose, scope, components (from `components.md`), what can be played at the end, its playtest gate, and the conditional Construction stages expected for it (Functional Design, NFR Requirements, NFR Design)
+- [x] Step 3: Document the code organisation strategy (greenfield) in `unit-of-work.md`
+- [x] Step 4: Generate `unit-of-work.md`
+- [x] Step 5: Generate `unit-of-work-dependency.md`: dependency matrix, build order and integration points
+- [x] Step 6: Generate `unit-of-work-story-map.md`: every slice story assigned to a unit (shared stories noted), with Must/Should priority
+- [x] Step 7: Validate: every story is assigned; no unit depends on a later unit; every component is owned by a unit; accessibility placement matches Q2
