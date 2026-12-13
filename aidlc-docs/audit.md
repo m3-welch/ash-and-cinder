@@ -537,3 +537,11 @@ U2 NFR Design Q4: Re-record once (Recommended)"
 **Context**: CONSTRUCTION - U2 Combat Core - Code Generation, Part 1 approved; Part 2 started.
 
 ---
+
+## Code Generation - U2 Movement and Combat Core (Part 2, Step 15 sounds)
+**Timestamp**: 2026-12-13T12:29:07Z
+**User Input**: "I'll download them (Recommended)"
+**AI Response**: "Asked whether the user will download Kenney Impact Sounds and Interface Sounds (CC0) to ~/Downloads, since the download can't be automated (donation dialog with a signed link; pages marked noai), or ship U2 silent for now. The user will download both zips. Steps 16-20 are done and committed; waiting for the zips to finish Step 15."
+**Context**: CONSTRUCTION - U2 Code Generation Part 2, Step 15
+
+---

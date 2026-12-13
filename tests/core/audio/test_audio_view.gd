@@ -83,3 +83,18 @@ func test_events_play_their_sounds() -> void:
 	r.add(CombatEvents.SUPER_NOT_READY, {})
 	v.on_events(r)
 	assert_int(v.playing_count()).is_equal(2)
+
+
+func test_every_sound_has_a_listed_file() -> void:
+	var manifest: String = FileAccess.get_file_as_string("res://assets/manifest.csv")
+	for sound: StringName in AudioView.PRIORITY:
+		var path: String = "%s/%s.ogg" % [AudioView.FOLDER, sound]
+		(
+			assert_bool(ResourceLoader.exists(path))
+			. override_failure_message("no file " + path)
+			. is_true()
+		)
+		var stream: AudioStream = load(path)
+		assert_object(stream).is_not_null()
+		var row: String = path.trim_prefix("res://") + ","
+		assert_str(manifest).override_failure_message("not in the manifest: " + path).contains(row)

@@ -139,9 +139,9 @@ tests/golden/           u2_combat.inputs.json, u2_combat.replay.json
 - [x] Tests: depth sort order; blood counts per setting; shake and flash scaled and whole pixels; same replay gives the same effect spawns (U2-NFR-DET-03); hash identical with effects at 0 and 100 (DET-04); node count unchanged over 600 stress ticks (PRF-04).
 
 ### Step 15: Placeholder sounds and audio
-- [ ] Download Kenney Impact Sounds and Interface Sounds (CC0) into a scratch folder, confirm the licence file and format, copy only the files used into `assets/audio/placeholder/`, and add each to `assets/manifest.csv` (`CC0-1.0`, pack URL). If the download can't be automated, stop and ask you to download the two zips.
+- [x] Download Kenney Impact Sounds and Interface Sounds (CC0) into a scratch folder, confirm the licence file and format, copy only the files used into `assets/audio/placeholder/`, and add each to `assets/manifest.csv` (`CC0-1.0`, pack URL). If the download can't be automated, stop and ask you to download the two zips.
 - [x] `core/audio/audio_view.gd`: 12 players, priorities, at most 3 copies per frame, a sound per event kind (PAT-PRF-10).
-- [ ] Tests: priority take-back; per-frame limit; every U2 event kind maps to a sound; manifest check passes.
+- [x] Tests: priority take-back; per-frame limit; every U2 event kind maps to a sound; manifest check passes.
 
 ### Step 16: Gauges, debug keys and wiring
 - [x] `core/ui/player_gauges.gd` (health, 3-segment meter solid or outlined, not-ready shake); new text in `locale/strings.csv` (dummy mode letters, any notices).
