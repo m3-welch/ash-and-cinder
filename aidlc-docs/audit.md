@@ -36,3 +36,96 @@ Unique selling points of this over other games:
 **Context**: INCEPTION - Requirements Analysis, Steps 2-6. Awaiting user answers.
 
 ---
+## Requirements Analysis - User Request to Change Question Delivery
+**Timestamp**: 2026-12-13T02:05:56Z
+**User Input**: "Ask them to me here 1 by 1"
+**AI Response**: "User overrides the question-format-guide rule 'never ask questions in chat'. Questions from requirement-verification-questions.md will be asked one at a time in chat; each answer will be recorded word for word in the questions file and logged here."
+**Context**: INCEPTION - Requirements Analysis, Step 6. Deviation from AI-DLC default at the user's explicit request.
+
+---
+## Requirements Analysis - Answers to Verification Questions (asked one by one in chat)
+**Timestamp**: 2026-12-13T02:19:35Z
+**User Input**: "Answers as selected or typed by the user, in order:
+Q1: Proof first, then commercial
+Q2: Vertical slice
+Q3: 1, but linux and steam deck first and pc as a bonus
+Q4: Godot 4
+Q5: Solo, AI drafts art/audio
+Q6: Asset packs
+Q7: Belt-scroller
+Q8: 4-Player Class Specs:
+
+O
+
+Ο
+
+Ο
+
+Knight: Balanced stat block, Longsword combat.
+
+Duelist: High speed/dodge capability, Rapier weapons.
+
+Brute: High HP pool, heavy Halberd/ Warhammer attacks.
+
+Archer: Low HP pool, range-focused bow mechanics + emergency close-range dagger.
+Q9: 4, but no breaking armour
+Q10: No
+Q11: Light progression
+Q12: Local 4P, online later
+Q13: Checkpoints, unlimited
+Q14: Story + arcade
+Q15: 3 - my story focuses a lot on demons being summoned from hell
+Q16: Bloody, ~16+
+Q17: Narrative Arc & Escalation Engine:
+
+Ο
+
+O
+
+Ο
+
+Prologue: Usurper overthrows King, opens portal to Hell, magic-blasts players into the river.
+
+Act 1 (Woods/River): Human mercenaries & rogues.
+
+Act 2 (Suburbs/Villages): Possessed villagers & lesser demons.
+
+Act 3 (Castle/Keep): Demonic monstrosities & usurper boss fight.
+Q18: Minimal, environmental
+Q19: One fixed story
+Q20: Show me references
+Q21: 384x216 or 480x270
+Q22: Public AI-DLC record
+Q23: All AI-drafted, I approve
+Q24: Locked 60fps, modest HW
+Q25: Gamepad first
+Q26: Essential from start
+Q27: English, translation-ready
+Q28: Automated rules + CI
+Q29 (Security extension): No (Recommended)
+Q30 (Resiliency extension): No (Recommended)
+Q31 (PBT extension): Partial (Recommended)"
+**AI Response**: "Recorded all answers in requirement-verification-questions.md (letter plus the user's own words where typed). Extension configuration recorded in aidlc-state.md: Security No, Resiliency No, PBT Partial; loaded property-based-testing.md rules. Analysed answers for ambiguities and created requirement-clarification-questions.md."
+**Context**: INCEPTION - Requirements Analysis, Step 5.1 and Step 6 answer analysis.
+
+---
+## Requirements Analysis - Answers to Clarification Questions (asked one by one in chat)
+**Timestamp**: 2026-12-13T02:22:53Z
+**User Input**: "Follow-up 1: King's guard/champions
+Follow-up 2: An Act 2 stage
+Follow-up 3: All four
+Follow-up 4: You use an AI tool
+Follow-up 5: Different per class
+Follow-up 6: 1 into 2. The players should fight through a \"civil war\" where the demons are taking over the castle. They should make it to the king, and then the short cutscene plays
+Follow-up 7: Yes"
+**AI Response**: "Recorded answers in requirement-clarification-questions.md. Re-checked all answers for contradictions: none found. Remaining open items are design-level (exact resolution, visual style references, slice boss, per-class move lists) and are carried into requirements.md as open items for later stages. Generated aidlc-docs/inception/requirements/requirements.md."
+**Context**: INCEPTION - Requirements Analysis, Step 6 gate passed; Step 7.
+
+---
+## Requirements Analysis - Approval Prompt
+**Timestamp**: 2026-12-13T02:24:14Z
+**User Input**: "(pending)"
+**AI Response**: "Presented Requirements Analysis completion message with options: Request Changes, or Approve & Continue to User Stories. Flagged a note on USP 1 (earlier medieval/fantasy beat 'em ups exist) for user review."
+**Context**: INCEPTION - Requirements Analysis, Step 9. Awaiting explicit approval.
+
+---

@@ -28,7 +28,7 @@ D) Start as B (a public proof and demo), then grow into A if it goes well
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: D
 
 ## Question 2
 What should this first pass through AI-DLC Construction deliver?
@@ -43,7 +43,7 @@ D) The complete game in one plan (not recommended: too large to steer well in on
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question 3
 Which platform(s) must the game run on?
@@ -58,7 +58,7 @@ D) PC and mobile
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A - "1, but linux and steam deck first and pc as a bonus"
 
 ## Question 4
 Which engine or technology should the game be built with?
@@ -75,7 +75,7 @@ E) No preference; recommend one during Workflow Planning based on my other answe
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 5
 Who is on the team, and who makes which assets?
@@ -90,7 +90,7 @@ D) A small team; roles still to be decided
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question 6
 Until final art exists, what should the game use?
@@ -103,7 +103,7 @@ C) I will supply rough sprites myself as the work goes on
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ---
 
@@ -118,7 +118,7 @@ B) Pure 2D on one plane, with jumping only (closer to a brawler-platformer)
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 8
 Describe your four classes. For each one, give whatever you have: name, role, weapon, fighting style, personality and how they fit the story.
@@ -131,7 +131,7 @@ B) I have names and roles but no mechanics yet (list them after the tag)
 
 X) Other / my own classes (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: X - "4-Player Class Specs: Knight: Balanced stat block, Longsword combat. Duelist: High speed/dodge capability, Rapier weapons. Brute: High HP pool, heavy Halberd/ Warhammer attacks. Archer: Low HP pool, range-focused bow mechanics + emergency close-range dagger."
 
 ## Question 9
 How deep should the combat be?
@@ -146,7 +146,7 @@ D) B as the base, with selected elements of C (for example a parry and armour br
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: D - "4, but no breaking armour"
 
 ## Question 10
 Should players be able to pick up and use weapons and objects found in the world (for example a dropped axe, a torch or a barrel)?
@@ -159,7 +159,7 @@ C) No; each class has its own fixed kit
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: C
 
 ## Question 11
 How should characters grow over the course of the game?
@@ -172,7 +172,7 @@ C) RPG-lite: skill trees and/or equipment with stats
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question 12
 What multiplayer support do you want?
@@ -189,7 +189,7 @@ E) Local and online co-op both in the first release
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: D
 
 ## Question 13
 How should failure and difficulty work?
@@ -202,7 +202,7 @@ C) Selectable difficulty levels, with a harsh mode that matches the dark tone (f
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question 14
 Which game modes do you want in the full game (not only this first pass)?
@@ -215,7 +215,7 @@ C) Story mode, arcade mode and a survival or challenge mode
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ---
 
@@ -232,7 +232,7 @@ C) Dark fantasy: open supernatural elements (cursed beings, old gods, monsters) 
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: C - "3 - my story focuses a lot on demons being summoned from hell"
 
 ## Question 16
 How explicit should the violence and mature content be (this decides the likely age rating)?
@@ -245,7 +245,7 @@ C) Brutal and graphic, 18+: gore, dismemberment and disturbing themes
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question 17
 Describe your "story chapter cycle" in as much detail as you have. For example: does each chapter follow a repeating pattern (such as a season, a cycle of burning and rebuilding, or one deadly sin per chapter)? Roughly how many chapters? What happens at the end?
@@ -256,7 +256,7 @@ B) It is very rough; draft two or three options for me to choose from and edit, 
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: X - "Narrative Arc & Escalation Engine: Prologue: Usurper overthrows King, opens portal to Hell, magic-blasts players into the river. Act 1 (Woods/River): Human mercenaries & rogues. Act 2 (Suburbs/Villages): Possessed villagers & lesser demons. Act 3 (Castle/Keep): Demonic monstrosities & usurper boss fight."
 
 ## Question 18
 How should the story be told?
@@ -271,7 +271,7 @@ D) A mix of A and B: illustrated panels for key moments, in-engine dialogue for 
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: C
 
 ## Question 19
 Should the story change based on which classes are played, or on player choices?
@@ -284,7 +284,7 @@ C) Branching story with choices and multiple endings
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 20
 What should the visual style look like?
@@ -299,7 +299,7 @@ D) No fixed idea yet; produce two or three style references for me to choose fro
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: D
 
 ## Question 21
 What native pixel resolution should the game use? This sets how detailed the sprites can be and how much artwork each frame needs.
@@ -314,7 +314,7 @@ D) No preference; recommend one during design
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ---
 
@@ -331,7 +331,7 @@ C) As B, plus a public before-and-after record: what the AI first proposed next 
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 23
 Which creative areas must stay human-authored, with AI only assisting?
@@ -344,7 +344,7 @@ C) Everything is AI-drafted, but nothing ships without my explicit review and ap
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: C
 
 ---
 
@@ -359,7 +359,7 @@ B) 60 fps on mid-range PCs; lower-end hardware is not a priority
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 25
 Which input devices must be supported?
@@ -370,7 +370,7 @@ B) Keyboard first, with gamepad as optional
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 26
 How important are accessibility options (for example subtitles, colour-blind modes, screen-shake toggle, hold-instead-of-mash, difficulty assists)?
@@ -383,7 +383,7 @@ C) Not a priority for now
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 27
 Which languages should the game support?
@@ -396,7 +396,7 @@ C) English only, with no plans to translate
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ## Question 28
 How should automated testing be approached? Fun and "game feel" can only be judged by a person, but rules (damage numbers, hit detection, save files, enemy behaviour) can be tested automatically.
@@ -407,7 +407,7 @@ B) Minimal automated tests; rely mostly on playtesting
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: A
 
 ---
 
@@ -426,7 +426,7 @@ B) No — skip all SECURITY rules (suitable for PoCs, prototypes, and experiment
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question: Resiliency Extensions
 Should the resiliency baseline be applied to this project?
@@ -445,7 +445,7 @@ B) No — skip the resiliency baseline (suitable for PoCs, prototypes, and exper
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B
 
 ## Question: Property-Based Testing Extension
 Should property-based testing (PBT) rules be enforced for this project?
@@ -460,4 +460,4 @@ C) No — skip all PBT rules (suitable for simple CRUD applications, UI-only pro
 
 X) Other (please describe after [Answer]: tag below)
 
-[Answer]: 
+[Answer]: B

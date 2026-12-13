@@ -4,7 +4,7 @@
 - **Project Name**: Ash and Cinder (working title, taken from repository name)
 - **Project Type**: Greenfield
 - **Start Date**: 2026-12-13T02:01:57Z
-- **Current Stage**: INCEPTION - Requirements Analysis (awaiting answers to clarifying questions)
+- **Current Stage**: INCEPTION - Requirements Analysis (awaiting approval of requirements.md)
 - **AI-DLC Version**: 1.0.1
 
 ## Workspace State
@@ -23,15 +23,15 @@
 ## Extension Configuration
 | Extension | Enabled | Decided At |
 |---|---|---|
-| Security Baseline | Pending | Requirements Analysis |
-| Resiliency Baseline | Pending | Requirements Analysis |
-| Property-Based Testing | Pending | Requirements Analysis |
+| Security Baseline | No (revisit if online co-op is designed) | Requirements Analysis |
+| Resiliency Baseline | No | Requirements Analysis |
+| Property-Based Testing | Yes - Partial (PBT-02, PBT-03, PBT-07, PBT-08, PBT-09 blocking; others advisory) | Requirements Analysis |
 
 ## Stage Progress
 ### 🔵 INCEPTION PHASE
 - [x] Workspace Detection
 - [-] Reverse Engineering (skipped: greenfield)
-- [ ] Requirements Analysis (in progress: clarifying questions issued)
+- [x] Requirements Analysis (requirements.md generated; awaiting user approval)
 - [ ] User Stories
 - [ ] Workflow Planning
 - [ ] Application Design
