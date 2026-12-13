@@ -96,3 +96,14 @@ func test_log_tail_keeps_the_last_lines() -> void:
 	f.close()
 	var tail: PackedStringArray = BugReporter.log_tail(path, 3)
 	assert_array(Array(tail)).is_equal(["line 8", "line 9", ""])
+
+
+func test_launch_settings_are_parsed_and_validated() -> void:
+	SettingsService.use_model(SettingsModel.new())
+	assert_bool(DebugOverlay.parse_setting_value("true")).is_true()
+	assert_int(DebugOverlay.parse_setting_value("75")).is_equal(75)
+	assert_str(DebugOverlay.parse_setting_value("en")).is_equal("en")
+	var args := PackedStringArray(["--set=rules.friendly_fire=true", "--set=no.such=1", "--other"])
+	assert_int(DebugOverlay.apply_launch_settings(args)).is_equal(1)
+	assert_bool(SettingsService.get_value("rules.friendly_fire")).is_true()
+	SettingsService.use_model(SettingsModel.new())

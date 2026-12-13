@@ -49,7 +49,7 @@ Units (strict order): U1 Foundation, U2 Combat core, U3 Champions, U4 Enemies, U
 - [ ] NFR Requirements - EXECUTE (per unit) - U1 approved
 - [ ] NFR Design - EXECUTE (per unit) - U1 approved
 - [ ] Infrastructure Design - SKIP
-- [ ] Code Generation - EXECUTE
+- [ ] Code Generation - EXECUTE - U1 generated (all 18 plan steps done), awaiting approval
 - [ ] Build and Test - EXECUTE
 
 ### 🟡 OPERATIONS PHASE
@@ -57,6 +57,6 @@ Units (strict order): U1 Foundation, U2 Combat core, U3 Champions, U4 Enemies, U
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: U1 Foundation - Code Generation Part 2 (generating)
-- **Next Stage**: U1 Foundation - Code Generation Part 2, then U2 Movement and Combat Core
+- **Current Stage**: U1 Foundation - Code Generation complete, awaiting approval
+- **Next Stage**: U2 Movement and Combat Core (Functional Design)
 - **Status**: In progress

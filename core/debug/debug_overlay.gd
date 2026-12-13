@@ -7,6 +7,8 @@ extends CanvasLayer
 ## F3, or Back+Start held for 1 s: show or hide the overlay (frame and tick times, average and
 ## worst of the last 120; input per slot; state hash once a second).
 ## F8, or Back+LB held for 1 s: write a bug report. F9: write the frame-time CSV.
+## Launch option (U1 has no settings menu): `-- --set=<key>=<value>`, applied at the title.
+## The time from launch to the first title screen is logged (U1-NFR-PRF-05).
 
 const WINDOW: int = 120
 const HOLD_USEC: int = 1000000
@@ -28,6 +30,7 @@ var _hash_text: String = "-"
 ## Joypad id -> usec when its combo started (or absent).
 var _toggle_since: Dictionary = {}
 var _report_since: Dictionary = {}
+var _reached_title: bool = false
 
 
 static func enabled_for(has_playtest_tag: bool, is_debug_build: bool) -> bool:
@@ -190,10 +193,37 @@ func _on_tick(tick: int, frames: Dictionary, tick_usec: int) -> void:
 
 
 func _on_flow_changed(from: StringName, to: StringName) -> void:
+	if to == &"TITLE" and not _reached_title:
+		_reached_title = true
+		print("playtest: launch to title %d ms" % Time.get_ticks_msec())
+		apply_launch_settings(OS.get_cmdline_user_args())
 	if from == &"JOIN" and to == &"PLAYING" and GameSession.sim != null:
 		recorder.start(GameSession.sim, GameSession.stage.resource_path, GameSession.session_seed)
 	elif to == &"TITLE":
 		recorder.stop()
+
+
+## Applies `--set=<key>=<value>` arguments. Returns how many were accepted.
+static func apply_launch_settings(args: PackedStringArray) -> int:
+	var accepted: int = 0
+	for arg: String in args:
+		if not arg.begins_with("--set="):
+			continue
+		var pair: PackedStringArray = arg.substr(6).split("=", true, 1)
+		if pair.size() == 2 and SettingsService.set_value(pair[0], parse_setting_value(pair[1])):
+			accepted += 1
+		else:
+			printerr("playtest: setting not accepted: %s" % arg)
+	return accepted
+
+
+## "true"/"false" to bool, whole numbers to int, anything else stays text.
+static func parse_setting_value(text: String) -> Variant:
+	if text == "true" or text == "false":
+		return text == "true"
+	if text.is_valid_int():
+		return text.to_int()
+	return text
 
 
 func _describe() -> String:

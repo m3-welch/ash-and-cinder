@@ -395,3 +395,10 @@ U1 NFR Design Q5: Yes, replay bug reports (Recommended)"
 **Context**: CONSTRUCTION - U1 Foundation - Code Generation, Part 1 approved; Part 2 started.
 
 ---
+## U1 Foundation - Code Generation Complete, Approval Prompt
+**Timestamp**: 2026-12-13T10:01:30Z
+**User Input**: "(pending)"
+**AI Response**: "Finished Part 2 of U1 code generation: all 18 plan steps are marked done. Steps 12 to 18 added the front end, the playtest tools, the golden replay, the check scripts, the asset manifest, CI, the Linux playtest export, the README and the code summary. In this session, 131 gdUnit4 tests and 17 check-script tests pass; there are no engine errors or warnings; the playtest export is 72.4 MB and starts cleanly. Presented the standard 2-option completion message (Request Changes / Continue to Next Stage: U2 Movement and Combat Core)."
+**Context**: CONSTRUCTION - U1 Foundation - Code Generation complete, awaiting explicit approval. Timestamps here come from the system clock. Earlier entries for this unit (from 10:12:40Z) were written ahead of it; the git commit times show the real order.
+
+---

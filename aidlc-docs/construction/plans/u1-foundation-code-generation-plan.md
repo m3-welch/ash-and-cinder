@@ -157,8 +157,8 @@ tools/                          check scripts, ci_local.sh, replay.sh, update_go
 - [x] Download Godot 4.8-stable (and export templates) into this session's tool cache (not the repo), run `tools/ci_local.sh`, fix every failure and warning, export the Linux playtest build once to check the presets and size.
 
 ### Step 18: Documentation
-- [ ] `README.md`: what the project is, how to install Godot 4.8 and the tools, run the game, run tests (`PBT_SEED`), make a bug report, export.
-- [ ] `aidlc-docs/construction/u1-foundation/code/code-summary.md`: files created, how each business rule and NFR is met, test list (example vs property), story status, manual checks left for you on the Deck (U1-NFR-USE-01, REL-03, PRF-05/06/08 baselines).
+- [x] `README.md`: what the project is, how to install Godot 4.8 and the tools, run the game, run tests (`PBT_SEED`), make a bug report, export.
+- [x] `aidlc-docs/construction/u1-foundation/code/code-summary.md`: files created, how each business rule and NFR is met, test list (example vs property), story status, manual checks left for you on the Deck (U1-NFR-USE-01, REL-03, PRF-05/06/08 baselines).
 
 ---
 
