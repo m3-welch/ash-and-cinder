@@ -292,3 +292,32 @@ Units Q5: Res now, style at unit 3 (Recommended)"
 **Context**: INCEPTION - Units Generation, Part 2 Step 16. Awaiting explicit approval.
 
 ---
+## Units Generation - User Approval
+**Timestamp**: 2026-12-13T08:41:32Z
+**User Input**: "Approve and continue"
+**AI Response**: "Units approved. INCEPTION phase complete. Starting CONSTRUCTION - Unit 1 Foundation, Functional Design: created u1-foundation-functional-design-plan.md with design questions."
+**Context**: INCEPTION complete; transition to CONSTRUCTION, Unit 1 (Foundation).
+
+---
+## U1 Foundation - Functional Design Answers (asked one by one in chat)
+**Timestamp**: 2026-12-13T08:49:30Z
+**User Input**: "U1 Q1: 384x216 (Recommended)
+U1 Q2: Decorative frame
+U1 Q3: Genre standard (Recommended)
+U1 Q4: One (Recommended)
+U1 Q5: Pause and prompt
+U1 Q6: The controller
+U1 Q6 follow-up: Switch to player slot
+U1 Q7: Keep copy + notice (Recommended)
+U1 Q8: Playtest builds only (Recommended)"
+**AI Response**: "Recorded answers in u1-foundation-functional-design-plan.md. Q6 was ambiguous (identical controller models cannot be told apart across sessions), so a follow-up was asked; the user chose player-slot settings, superseding Q6. Q2: the user chose a decorative frame over the recommended extended background; frame art will follow the U3 style references, with a placeholder frame in U1. Generating functional design artifacts."
+**Context**: CONSTRUCTION - U1 Foundation - Functional Design, Steps 3-5.
+
+---
+## U1 Foundation - Functional Design Approval Prompt
+**Timestamp**: 2026-12-13T08:51:12Z
+**User Input**: "(pending)"
+**AI Response**: "Generated domain-entities.md, business-logic-model.md, business-rules.md (38 numbered rules with check method) and frontend-components.md for U1. PBT-01 (advisory): 11 testable properties identified (P1-P11), feeding blocking rules PBT-02 (save and snapshot round-trips) and PBT-03 (invariants). Presented the standard 2-option completion message: Request Changes, or Continue to Next Stage (NFR Requirements)."
+**Context**: CONSTRUCTION - U1 Foundation - Functional Design, Step 7. Awaiting explicit approval.
+
+---
