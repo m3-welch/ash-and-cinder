@@ -60,3 +60,4 @@ Units (strict order): U1 Foundation, U2 Combat core, U3 Champions, U4 Enemies, U
 - **Current Stage**: U2 Movement and Combat Core - Code Generation (Part 2 complete, awaiting approval)
 - **Next Stage**: U3 The Four Champions (Functional Design)
 - **Status**: Awaiting approval; playtest gate checklist in `aidlc-docs/construction/u2-combat-core/code/playtest-gate.md`
+- **Handoff**: next steps, open playtest feedback and environment notes in `aidlc-docs/construction/u2-combat-core/code/next-steps.md` (read this first when resuming)

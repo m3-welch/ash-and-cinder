@@ -625,3 +625,11 @@ U2 NFR Design Q4: Re-record once (Recommended)"
 **Context**: CONSTRUCTION - U2 Code Generation, awaiting approval; playtest feedback
 
 ---
+
+## Code Generation - U2 Movement and Combat Core (handoff and push)
+**Timestamp**: 2026-12-13T21:53:20Z
+**User Input**: "Document these next steps somewhere for another agent to pick up at a later date. Once that is done, push up to the PR"
+**AI Response**: "Wrote aidlc-docs/construction/u2-combat-core/code/next-steps.md (where things stand, the steps to finish U2 and start U3, the open playtest feedback with its cause, environment notes) and linked it from aidlc-state.md. Pushed the branch claude/confident-pasteur-ioj4ii to PR #1."
+**Context**: CONSTRUCTION - U2 Code Generation, awaiting approval; handoff
+
+---
