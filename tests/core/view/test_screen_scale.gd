@@ -49,4 +49,8 @@ func test_known_screens() -> void:
 		var area: Rect2i = c[2]
 		var s: ScreenScale = ScreenScale.for_window(window)
 		assert_int(s.factor).override_failure_message(str(window)).is_equal(factor)
-		assert_bool(s.area == area).override_failure_message("%s gave %s" % [window, s.area]).is_true()
+		(
+			assert_bool(s.area == area)
+			. override_failure_message("%s gave %s" % [window, s.area])
+			. is_true()
+		)

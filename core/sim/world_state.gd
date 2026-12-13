@@ -132,7 +132,11 @@ static func from_canonical(values: PackedInt64Array, entity_capacity: int) -> Wo
 		i += 3
 	var count: int = values[i]
 	i += 1
-	if count < 0 or count > entity_capacity or values.size() != i + count * SimEntity.CANONICAL_SIZE:
+	if (
+		count < 0
+		or count > entity_capacity
+		or values.size() != i + count * SimEntity.CANONICAL_SIZE
+	):
 		return null
 	w.entity_count = count
 	for n: int in range(count):

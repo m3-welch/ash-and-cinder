@@ -6,3 +6,6 @@
 export/
 reports/
 *.tmp
+__pycache__/
+build_commit.txt
+.ci/

@@ -64,7 +64,9 @@ func _draw() -> void:
 	var order: Array[SimEntity] = []
 	for i: int in range(state.entity_count):
 		order.append(state.entities[i])
-	order.sort_custom(func(a: SimEntity, b: SimEntity) -> bool: return a.z < b.z or (a.z == b.z and a.id < b.id))
+	order.sort_custom(
+		func(a: SimEntity, b: SimEntity) -> bool: return a.z < b.z or (a.z == b.z and a.id < b.id)
+	)
 	for e: SimEntity in order:
 		var colour: Color = DRIFTER
 		if e.kind == SimEntity.KIND_PLAYER_BOX:

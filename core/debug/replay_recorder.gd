@@ -212,7 +212,9 @@ static func _apply_rules(sim: GameSimulation, values: PackedInt64Array) -> void:
 
 func _take_snapshot() -> void:
 	var state: WorldState = _sim.get_state()
-	_snapshots.append({"tick": state.tick, "capacity": state.capacity(), "state": state.canonical()})
+	_snapshots.append(
+		{"tick": state.tick, "capacity": state.capacity(), "state": state.canonical()}
+	)
 
 
 ## Drops snapshots the input buffer no longer covers (one must remain).

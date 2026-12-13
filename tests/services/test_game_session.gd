@@ -120,4 +120,6 @@ func test_per_slot_bindings_reach_the_input_service() -> void:
 
 func test_tick_rate_and_catch_up_cap_are_set() -> void:
 	assert_int(ProjectSettings.get_setting("physics/common/physics_ticks_per_second")).is_equal(60)
-	assert_int(ProjectSettings.get_setting("physics/common/max_physics_steps_per_frame")).is_equal(4)
+	assert_int(ProjectSettings.get_setting("physics/common/max_physics_steps_per_frame")).is_equal(
+		4
+	)

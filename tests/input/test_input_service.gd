@@ -86,12 +86,21 @@ func test_menu_meaning_of_events() -> void:
 
 
 func test_prompt_labels_follow_the_family_and_bindings() -> void:
-	assert_str(ButtonNames.joypad_label(ButtonNames.Family.PLAYSTATION, JOY_BUTTON_A)).is_equal("Cross")
+	assert_str(ButtonNames.joypad_label(ButtonNames.Family.PLAYSTATION, JOY_BUTTON_A)).is_equal(
+		"Cross"
+	)
 	assert_str(ButtonNames.joypad_label(ButtonNames.Family.NINTENDO, JOY_BUTTON_A)).is_equal("B")
-	assert_str(
-		ButtonNames.joypad_label(ButtonNames.Family.STEAM_DECK, GameAction.axis_code(JOY_AXIS_TRIGGER_RIGHT))
-	).is_equal("R2")
-	assert_int(ButtonNames.family_for("Steam Deck Controller")).is_equal(ButtonNames.Family.STEAM_DECK)
+	(
+		assert_str(
+			ButtonNames.joypad_label(
+				ButtonNames.Family.STEAM_DECK, GameAction.axis_code(JOY_AXIS_TRIGGER_RIGHT)
+			)
+		)
+		. is_equal("R2")
+	)
+	assert_int(ButtonNames.family_for("Steam Deck Controller")).is_equal(
+		ButtonNames.Family.STEAM_DECK
+	)
 	assert_int(ButtonNames.family_for("DualSense Wireless Controller")).is_equal(
 		ButtonNames.Family.PLAYSTATION
 	)

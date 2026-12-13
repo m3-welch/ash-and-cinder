@@ -154,9 +154,16 @@ func _input(event: InputEvent) -> void:
 func _check_pad_combos(now: int) -> void:
 	for id: int in Input.get_connected_joypads():
 		var back: bool = Input.is_joy_button_pressed(id, JOY_BUTTON_BACK)
-		if _held_for(_toggle_since, id, back and Input.is_joy_button_pressed(id, JOY_BUTTON_START), now):
+		if _held_for(
+			_toggle_since, id, back and Input.is_joy_button_pressed(id, JOY_BUTTON_START), now
+		):
 			toggle()
-		if _held_for(_report_since, id, back and Input.is_joy_button_pressed(id, JOY_BUTTON_LEFT_SHOULDER), now):
+		if _held_for(
+			_report_since,
+			id,
+			back and Input.is_joy_button_pressed(id, JOY_BUTTON_LEFT_SHOULDER),
+			now
+		):
 			save_report()
 
 
@@ -192,12 +199,16 @@ func _on_flow_changed(from: StringName, to: StringName) -> void:
 func _describe() -> String:
 	var lines: PackedStringArray = []
 	lines.append(
-		"frame %.2f ms avg  %.2f ms worst"
-		% [stats.frame_average(WINDOW) / 1000.0, stats.frame_worst(WINDOW) / 1000.0]
+		(
+			"frame %.2f ms avg  %.2f ms worst"
+			% [stats.frame_average(WINDOW) / 1000.0, stats.frame_worst(WINDOW) / 1000.0]
+		)
 	)
 	lines.append(
-		"tick  %.3f ms avg  %.3f ms worst"
-		% [stats.tick_average(WINDOW) / 1000.0, stats.tick_worst(WINDOW) / 1000.0]
+		(
+			"tick  %.3f ms avg  %.3f ms worst"
+			% [stats.tick_average(WINDOW) / 1000.0, stats.tick_worst(WINDOW) / 1000.0]
+		)
 	)
 	lines.append("hash  %s" % _hash_text)
 	for slot: int in range(SlotManager.MAX_SLOTS):

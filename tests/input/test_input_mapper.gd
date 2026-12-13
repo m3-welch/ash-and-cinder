@@ -101,7 +101,10 @@ func test_p9_mash_pulses_are_spaced_and_held() -> void:
 						return "pulse while not held at %d" % t
 					if t - last_light_press < interval:
 						return "pulses %d and %d closer than %d" % [last_light_press, t, interval]
-				if (f.pressed & ~InputFrame.BTN_LIGHT) != (masks[t] & ~prev_held & ~InputFrame.BTN_LIGHT):
+				if (
+					(f.pressed & ~InputFrame.BTN_LIGHT)
+					!= (masks[t] & ~prev_held & ~InputFrame.BTN_LIGHT)
+				):
 					return "other buttons changed at %d" % t
 				if light:
 					last_light_press = t

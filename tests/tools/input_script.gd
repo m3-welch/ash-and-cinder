@@ -19,7 +19,9 @@ func hold(slot: int, dir_x: int, dir_z: int, buttons: int, count: int) -> InputS
 		if not ticks.is_empty() and ticks[-1].has(slot):
 			var last: InputFrame = ticks[-1][slot]
 			prev = last.held
-		ticks.append({slot: InputFrame.make(dir_x, dir_z, buttons, buttons & ~prev, prev & ~buttons)})
+		ticks.append(
+			{slot: InputFrame.make(dir_x, dir_z, buttons, buttons & ~prev, prev & ~buttons)}
+		)
 	return self
 
 

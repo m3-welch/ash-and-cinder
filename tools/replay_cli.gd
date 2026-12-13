@@ -23,7 +23,9 @@ func _initialize() -> void:
 		return
 	var replay: Dictionary = parsed
 	var err: String = ReplayRecorder.play(
-		replay, func(t: int, h: int) -> void: print("tick %6d  hash %s" % [t, String.num_uint64(h, 16).lpad(16, "0")])
+		replay,
+		func(t: int, h: int) -> void:
+			print("tick %6d  hash %s" % [t, String.num_uint64(h, 16).lpad(16, "0")])
 	)
 	if err.is_empty():
 		print("replay: all recorded hashes match")

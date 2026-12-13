@@ -58,11 +58,17 @@ func write_report(
 		ok = _write(folder.path_join("replay.json"), JSON.stringify(replay)) and ok
 	ok = _write(folder.path_join("settings.json"), JSON.stringify(settings, "\t", true)) and ok
 	ok = _write(folder.path_join("build.json"), JSON.stringify(build_info(), "\t", true)) and ok
-	ok = _write(folder.path_join("log.txt"), "\n".join(log_tail(current_log_path(), LOG_LINES))) and ok
+	ok = (
+		_write(folder.path_join("log.txt"), "\n".join(log_tail(current_log_path(), LOG_LINES)))
+		and ok
+	)
 	if include_previous_log:
 		var prev: String = previous_log_path()
 		if not prev.is_empty():
-			ok = _write(folder.path_join("previous.log"), "\n".join(log_tail(prev, LOG_LINES))) and ok
+			ok = (
+				_write(folder.path_join("previous.log"), "\n".join(log_tail(prev, LOG_LINES)))
+				and ok
+			)
 	if screenshot != null and not screenshot.is_empty():
 		ok = screenshot.save_png(folder.path_join("screenshot.png")) == OK and ok
 	return folder if ok else ""

@@ -61,8 +61,12 @@ func test_rebind_through_the_model_is_per_slot() -> void:
 	var m := SettingsModel.new()
 	var r: RebindResult = m.rebind(1, GameAction.KIND_JOYPAD, GameAction.JUMP, JOY_BUTTON_X)
 	assert_int(r.status).is_equal(RebindResult.Status.SWAPPED)
-	assert_int(m.bindings(1, GameAction.KIND_JOYPAD).input_for(GameAction.JUMP)).is_equal(JOY_BUTTON_X)
-	assert_int(m.bindings(0, GameAction.KIND_JOYPAD).input_for(GameAction.JUMP)).is_equal(JOY_BUTTON_A)
+	assert_int(m.bindings(1, GameAction.KIND_JOYPAD).input_for(GameAction.JUMP)).is_equal(
+		JOY_BUTTON_X
+	)
+	assert_int(m.bindings(0, GameAction.KIND_JOYPAD).input_for(GameAction.JUMP)).is_equal(
+		JOY_BUTTON_A
+	)
 
 
 func test_save_form_round_trip_through_json() -> void:
@@ -115,7 +119,10 @@ func test_service_emits_changes_and_debounces_writes() -> void:
 func test_rule_settings_are_flagged_for_the_simulation() -> void:
 	assert_bool(SettingsSchema.is_rule("rules.friendly_fire")).is_true()
 	assert_bool(SettingsSchema.is_rule("access.hitstop")).is_true()
-	assert_bool(SettingsSchema.is_rule(SettingsSchema.name_of("slot2.assist.damage_taken"))).is_true()
+	(
+		assert_bool(SettingsSchema.is_rule(SettingsSchema.name_of("slot2.assist.damage_taken")))
+		. is_true()
+	)
 	assert_bool(SettingsSchema.is_rule("audio.master")).is_false()
 
 

@@ -4,12 +4,14 @@ extends PbtTestSuite
 
 const PATH: String = "mem://profile.save"
 
+const SAVE_SERVICE_SCRIPT: GDScript = preload("res://services/save_service.gd")
+
 var _svc: Node
 var _fs: FakeSaveFs
 
 
 func before_test() -> void:
-	var script: GDScript = load("res://services/save_service.gd")
+	var script: GDScript = SAVE_SERVICE_SCRIPT
 	_svc = script.new()
 	_fs = FakeSaveFs.new()
 	_svc.set("fs", _fs)
@@ -150,7 +152,7 @@ func test_failure_at_each_write_step_keeps_the_old_file() -> void:
 
 
 func test_real_files_save_under_50_ms() -> void:
-	var script: GDScript = load("res://services/save_service.gd")
+	var script: GDScript = SAVE_SERVICE_SCRIPT
 	var svc: Node = script.new()
 	svc.set("dir_path", "user://test_save_%d" % Time.get_ticks_usec())
 	add_child(svc)

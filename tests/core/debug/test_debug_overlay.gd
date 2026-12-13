@@ -76,8 +76,14 @@ func test_report_folder_contents() -> void:
 	var folder: String = r.write_report({"format": 1}, {"settings": {}}, shot, false, "case")
 	assert_str(folder).is_equal(_dir.path_join("bug_reports/case"))
 	for f: String in ["replay.json", "settings.json", "build.json", "log.txt", "screenshot.png"]:
-		assert_bool(FileAccess.file_exists(folder.path_join(f))).override_failure_message(f).is_true()
-	var build: Variant = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("build.json")))
+		(
+			assert_bool(FileAccess.file_exists(folder.path_join(f)))
+			. override_failure_message(f)
+			. is_true()
+		)
+	var build: Variant = JSON.parse_string(
+		FileAccess.get_file_as_string(folder.path_join("build.json"))
+	)
 	var info: Dictionary = build
 	assert_str(str(info["version"])).is_equal("0.1.0")
 

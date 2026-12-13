@@ -78,14 +78,19 @@ func to_csv() -> String:
 	var first: int = _frame_count - kept
 	for n: int in range(kept):
 		var i: int = (first + n) % capacity
-		lines.append(
-			"%d,%.3f,%.2f,%.2f"
-			% [
-				first + n,
-				_frame_usec[i] / 1000.0,
-				_mem_static[i] / 1048576.0,
-				_mem_video[i] / 1048576.0,
-			]
+		(
+			lines
+			. append(
+				(
+					"%d,%.3f,%.2f,%.2f"
+					% [
+						first + n,
+						_frame_usec[i] / 1000.0,
+						_mem_static[i] / 1048576.0,
+						_mem_video[i] / 1048576.0,
+					]
+				)
+			)
 		)
 	return "\n".join(lines) + "\n"
 

@@ -94,7 +94,9 @@ func test_pool_full_is_reported_not_crashed() -> void:
 
 
 func test_input_frame_packs_and_unpacks() -> void:
-	var f := InputFrame.make(-1, 1, InputFrame.BTN_LIGHT | InputFrame.BTN_TEAM, InputFrame.BTN_LIGHT, 0)
+	var f := InputFrame.make(
+		-1, 1, InputFrame.BTN_LIGHT | InputFrame.BTN_TEAM, InputFrame.BTN_LIGHT, 0
+	)
 	var g: InputFrame = InputFrame.from_packed(f.to_packed())
 	assert_bool(g.equals(f)).is_true()
 	assert_bool(f.to_packed() & InputFrame.PRESENT_BIT != 0).is_true()

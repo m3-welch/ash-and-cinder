@@ -17,6 +17,26 @@ const MENU_PAUSE: StringName = &"pause"
 const MENU_UP: StringName = &"up"
 const MENU_DOWN: StringName = &"down"
 
+## Fixed menu keys and buttons (never rebound, BR-INP-07).
+const MENU_KEYS: Dictionary = {
+	KEY_ENTER: MENU_ACCEPT,
+	KEY_KP_ENTER: MENU_ACCEPT,
+	KEY_SPACE: MENU_ACCEPT,
+	KEY_ESCAPE: MENU_PAUSE,
+	KEY_BACKSPACE: MENU_BACK,
+	KEY_W: MENU_UP,
+	KEY_UP: MENU_UP,
+	KEY_S: MENU_DOWN,
+	KEY_DOWN: MENU_DOWN,
+}
+const MENU_BUTTONS: Dictionary = {
+	JOY_BUTTON_A: MENU_ACCEPT,
+	JOY_BUTTON_B: MENU_BACK,
+	JOY_BUTTON_START: MENU_PAUSE,
+	JOY_BUTTON_DPAD_UP: MENU_UP,
+	JOY_BUTTON_DPAD_DOWN: MENU_DOWN,
+}
+
 const CONFIG: InputConfig = preload("res://data/config/input_config.tres")
 
 var slots: SlotManager = SlotManager.new()
@@ -120,53 +140,35 @@ static func device_of(event: InputEvent) -> DeviceRef:
 
 ## Fixed menu meaning of an event, or &"" (see class notes).
 func menu_action_of(event: InputEvent) -> StringName:
+	var action: StringName = &""
 	if event is InputEventKey:
 		var k: InputEventKey = event
-		if not k.pressed or k.echo:
-			return &""
-		match k.physical_keycode:
-			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
-				return MENU_ACCEPT
-			KEY_ESCAPE:
-				return MENU_PAUSE
-			KEY_BACKSPACE:
-				return MENU_BACK
-			KEY_W, KEY_UP:
-				return MENU_UP
-			KEY_S, KEY_DOWN:
-				return MENU_DOWN
-		return &""
-	if event is InputEventJoypadButton:
+		if k.pressed and not k.echo:
+			action = MENU_KEYS.get(k.physical_keycode, &"")
+	elif event is InputEventJoypadButton:
 		var b: InputEventJoypadButton = event
-		if not b.pressed:
-			return &""
-		match b.button_index:
-			JOY_BUTTON_A:
-				return MENU_ACCEPT
-			JOY_BUTTON_B:
-				return MENU_BACK
-			JOY_BUTTON_START:
-				return MENU_PAUSE
-			JOY_BUTTON_DPAD_UP:
-				return MENU_UP
-			JOY_BUTTON_DPAD_DOWN:
-				return MENU_DOWN
-		return &""
-	if event is InputEventJoypadMotion:
+		if b.pressed:
+			action = MENU_BUTTONS.get(b.button_index, &"")
+	elif event is InputEventJoypadMotion:
 		var m: InputEventJoypadMotion = event
-		if m.axis != JOY_AXIS_LEFT_Y:
-			return &""
-		var dir: int = 0
-		if m.axis_value <= -CONFIG.menu_stick_threshold:
-			dir = -1
-		elif m.axis_value >= CONFIG.menu_stick_threshold:
-			dir = 1
-		var last: int = _stick_menu_dir.get(m.device, 0)
-		_stick_menu_dir[m.device] = dir
-		if dir == last or dir == 0:
-			return &""
-		return MENU_UP if dir < 0 else MENU_DOWN
-	return &""
+		action = _stick_menu_action(m)
+	return action
+
+
+## Up or down once each time the left stick crosses the menu threshold.
+func _stick_menu_action(m: InputEventJoypadMotion) -> StringName:
+	if m.axis != JOY_AXIS_LEFT_Y:
+		return &""
+	var dir: int = 0
+	if m.axis_value <= -CONFIG.menu_stick_threshold:
+		dir = -1
+	elif m.axis_value >= CONFIG.menu_stick_threshold:
+		dir = 1
+	var last: int = _stick_menu_dir.get(m.device, 0)
+	_stick_menu_dir[m.device] = dir
+	if dir == last or dir == 0:
+		return &""
+	return MENU_UP if dir < 0 else MENU_DOWN
 
 
 func _input(event: InputEvent) -> void:

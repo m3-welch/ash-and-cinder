@@ -8,9 +8,7 @@ const BAD_KEYS: Array[String] = ["", "audio", "slot4.hold_to_mash", "slot0.audio
 
 
 static func any_key() -> Gen:
-	return Gen.one_of_gens(
-		[Gen.one_of(Array(SettingsSchema.all_keys())), Gen.one_of(BAD_KEYS)]
-	)
+	return Gen.one_of_gens([Gen.one_of(Array(SettingsSchema.all_keys())), Gen.one_of(BAD_KEYS)])
 
 
 ## A valid value for a known key.

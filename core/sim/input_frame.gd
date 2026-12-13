@@ -82,6 +82,7 @@ func copy() -> InputFrame:
 
 
 func _to_string() -> String:
-	return "InputFrame(x=%d z=%d held=%d pressed=%d released=%d)" % [
-		dir_x, dir_z, held, pressed, released
-	]
+	return (
+		"InputFrame(x=%d z=%d held=%d pressed=%d released=%d)"
+		% [dir_x, dir_z, held, pressed, released]
+	)

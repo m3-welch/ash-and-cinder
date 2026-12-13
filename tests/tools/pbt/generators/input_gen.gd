@@ -50,12 +50,15 @@ static func stream(max_ticks: int, max_slots: int = 4) -> Gen:
 ## Raw button masks over time, for edge detection and hold-to-mash properties.
 static func held_masks(max_ticks: int) -> Gen:
 	# Mostly LIGHT on/off runs so that holds longer than the mash interval are common.
-	var light_heavy: Gen = Gen.one_of_gens(
-		[
-			Gen.constant(0),
-			Gen.constant(InputFrame.BTN_LIGHT),
-			_mask(),
-		]
+	var light_heavy: Gen = (
+		Gen
+		. one_of_gens(
+			[
+				Gen.constant(0),
+				Gen.constant(InputFrame.BTN_LIGHT),
+				_mask(),
+			]
+		)
 	)
 	var run: Gen = Gen.tuple([light_heavy, Gen.int_range(1, 30)])
 	return Gen.array_of(run, 1, max_ticks).map(

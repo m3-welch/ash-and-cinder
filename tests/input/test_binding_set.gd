@@ -20,10 +20,18 @@ func test_default_keyboard_layout_matches_the_design() -> void:
 	var b: BindingSet = BindingSet.default_keyboard()
 	assert_bool(b.is_valid()).is_true()
 	var expected: Dictionary = {
-		GameAction.MOVE_UP: KEY_W, GameAction.MOVE_LEFT: KEY_A, GameAction.MOVE_DOWN: KEY_S,
-		GameAction.MOVE_RIGHT: KEY_D, GameAction.JUMP: KEY_SPACE, GameAction.LIGHT: KEY_J,
-		GameAction.HEAVY: KEY_K, GameAction.DODGE: KEY_L, GameAction.SUPER: KEY_I,
-		GameAction.DEFEND: KEY_U, GameAction.TEAM: KEY_O, GameAction.PAUSE: KEY_ESCAPE,
+		GameAction.MOVE_UP: KEY_W,
+		GameAction.MOVE_LEFT: KEY_A,
+		GameAction.MOVE_DOWN: KEY_S,
+		GameAction.MOVE_RIGHT: KEY_D,
+		GameAction.JUMP: KEY_SPACE,
+		GameAction.LIGHT: KEY_J,
+		GameAction.HEAVY: KEY_K,
+		GameAction.DODGE: KEY_L,
+		GameAction.SUPER: KEY_I,
+		GameAction.DEFEND: KEY_U,
+		GameAction.TEAM: KEY_O,
+		GameAction.PAUSE: KEY_ESCAPE,
 	}
 	for action: int in expected:
 		assert_int(b.input_for(action)).is_equal(expected[action])

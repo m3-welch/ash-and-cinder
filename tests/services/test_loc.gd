@@ -9,7 +9,8 @@ func test_keys_translate_to_english() -> void:
 
 func test_every_notice_key_exists() -> void:
 	for key: String in [
-		SaveLoadResult.NOTICE_DAMAGED, SaveLoadResult.NOTICE_TOO_NEW,
+		SaveLoadResult.NOTICE_DAMAGED,
+		SaveLoadResult.NOTICE_TOO_NEW,
 		SaveLoadResult.NOTICE_WRITE_FAILED
 	]:
 		assert_bool(Loc.has_key(key)).override_failure_message("missing " + key).is_true()

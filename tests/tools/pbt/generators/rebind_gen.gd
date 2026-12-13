@@ -4,8 +4,25 @@ extends RefCounted
 ## mostly from codes that are already bound, so swaps and fixed-input clashes are common.
 
 const KEY_POOL: Array[int] = [
-	KEY_J, KEY_K, KEY_L, KEY_I, KEY_U, KEY_O, KEY_SPACE, KEY_W, KEY_A, KEY_S, KEY_D,
-	KEY_ESCAPE, KEY_Q, KEY_E, KEY_SHIFT, KEY_ENTER, KEY_UP, KEY_LEFT, 0
+	KEY_J,
+	KEY_K,
+	KEY_L,
+	KEY_I,
+	KEY_U,
+	KEY_O,
+	KEY_SPACE,
+	KEY_W,
+	KEY_A,
+	KEY_S,
+	KEY_D,
+	KEY_ESCAPE,
+	KEY_Q,
+	KEY_E,
+	KEY_SHIFT,
+	KEY_ENTER,
+	KEY_UP,
+	KEY_LEFT,
+	0
 ]
 
 

@@ -11,7 +11,7 @@ extends RefCounted
 
 const MAGIC: String = "ASHC"
 const CURRENT_VERSION: int = 1
-const DATA_MARKER: String = "\"data\":"
+const DATA_MARKER: String = '"data":'
 
 
 static func encode(profile: ProfileData) -> PackedByteArray:
