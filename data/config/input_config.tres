@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="InputConfig" format=3]
+
+[ext_resource type="Script" path="res://input/input_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+dead_zone = 0.3
+mash_interval = 8
+trigger_threshold = 0.5
+menu_stick_threshold = 0.6

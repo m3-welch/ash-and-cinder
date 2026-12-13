@@ -1,0 +1,25 @@
+keys,en
+game.title,Ash and Cinder
+title.prompt,Press Start or Enter
+join.heading,Join the fight
+join.slot,P{n}
+join.empty,Press A or Enter to join
+join.joined,Joined: {device}
+join.keyboard_taken,Only one player can use the keyboard
+join.full,All four places are taken
+join.start_hint,Any joined player: press Start or Enter to begin
+pause.heading,Paused
+pause.resume,Resume
+pause.quit,Quit to title
+pause.disconnected,Player {n}: reconnect a controller
+pause.reconnect_hint,Press A or Enter on any free controller to take this place
+notice.save_damaged,"Your save file could not be read. A copy was kept, and your last good settings (or the defaults) were loaded."
+notice.save_too_new,"This save is from a newer version of the game. A copy was kept, and the default settings were loaded."
+notice.save_write_failed,Your settings could not be saved.
+notice.saving,Saving...
+device.keyboard,Keyboard
+device.controller,Controller
+hud.player_tag,P{n}
+bugreport.saved,Bug report saved: {folder}
+bugreport.failed,The bug report could not be saved.
+bugreport.offer,The game did not close properly last time. Press F8 to save a bug report.

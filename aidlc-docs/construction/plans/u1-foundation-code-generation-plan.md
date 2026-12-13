@@ -91,40 +91,40 @@ tools/                          check scripts, ci_local.sh, replay.sh, update_go
 
 ### Step 5: PbtLib (TOOL-02)
 - [x] `tests/tools/pbt/pbt.gd` (`Pbt.for_all`), `gen.gd` (choice-recording generators: `int_range`, `bool`, `one_of`, `array_of`, `record`, `map`, `filter`), `pbt_random.gd` (own PCG32), `shrinker.gd` (shrinks the recorded choices: delete runs, reduce values towards their minimum), result printing with seed and shrunk input; `PBT_SEED`, `PBT_RUNS` env overrides; shrink limit 1 000 steps.
-- [ ] `tests/tools/pbt/generators/`: `input_gen.gd` (InputFrame streams) and `window_gen.gd` here; `rebind_gen.gd` in Step 7, `settings_gen.gd` (set_value sequences, valid and invalid) in Step 8, `profile_gen.gd` and `damage_gen.gd` (byte changes) in Step 9, because each needs the classes its step creates.
+- [x] `tests/tools/pbt/generators/`: `input_gen.gd` (InputFrame streams) and `window_gen.gd` here; `rebind_gen.gd` in Step 7, `settings_gen.gd` (set_value sequences, valid and invalid) in Step 8, `profile_gen.gd` and `damage_gen.gd` (byte changes) in Step 9, because each needs the classes its step creates.
 - [x] Self-tests: a known false property shrinks to its known minimum; the same seed gives the same cases; seed is printed.
 
 ### Step 6: SimTestHarness (TOOL-01)
 - [x] `tests/tools/sim_test_harness.gd`: `run(sim, script, ticks)`, `assert_deterministic(make_sim, script, ticks)`; `tests/tools/input_script.gd` (scripted inputs per slot).
 
 ### Step 7: Input (SVC-02, US-30, US-31, US-35)
-- [ ] `input/game_action.gd`: actions, bit flags, fixed bindings, menu actions.
-- [ ] `input/binding_set.gd`: defaults for keyboard and pad (domain-entities §4), `rebind` with swap (BR-INP-05), fixed bindings protected (BR-INP-07), to/from save data.
-- [ ] `input/input_mapper.gd` (pure): radial dead zone 0.3 and 8-way quantise (BR-INP-03), edge detection (BR-INP-04), hold-instead-of-mash pulses every 8 ticks for LIGHT only (BR-INP-08); tunables in `data/config/input_config.tres`.
-- [ ] `input/slot_manager.gd` (pure): 4 slots, join (one keyboard only, lowest empty slot), disconnect, reconnect to lowest disconnected slot (BR-INP-01, 02).
-- [ ] `services/input_service.gd` (autoload): reads Godot `Input` for each slot's device only (BR-INP-06), handles `joy_connection_changed`, emits `device_joined`, `slot_disconnected`; `sample(slot) -> InputFrame`; `rebind`; glyph family from the pad's model (prompt textures arrive with art in U3; U1 returns a translated button name).
-- [ ] Tests: default layouts (example), keyboard refusal, per-device isolation, **P7** rebind invariants (stateful sequence), **P8** edge rules, **P9** mash pulses, dead-zone and 8-way examples, join/disconnect/reconnect sequences.
+- [x] `input/game_action.gd`: actions, bit flags, fixed bindings, menu actions.
+- [x] `input/rebind_result.gd`, `input/device_ref.gd`, `input/button_names.gd` (prompt labels per pad family), `input/input_config.gd` + `data/config/input_config.tres`; `input/binding_set.gd`: defaults for keyboard and pad (domain-entities §4), `rebind` with swap (BR-INP-05), fixed bindings protected (BR-INP-07), to/from save data.
+- [x] `input/input_mapper.gd` (pure): radial dead zone 0.3 and 8-way quantise (BR-INP-03), edge detection (BR-INP-04), hold-instead-of-mash pulses every 8 ticks for LIGHT only (BR-INP-08); tunables in `data/config/input_config.tres`.
+- [x] `input/slot_manager.gd` (pure): 4 slots, join (one keyboard only, lowest empty slot), disconnect, reconnect to lowest disconnected slot (BR-INP-01, 02).
+- [x] `services/input_service.gd` (autoload): reads Godot `Input` for each slot's device only (BR-INP-06), handles `joy_connection_changed`, emits `device_joined`, `slot_disconnected`; `sample(slot) -> InputFrame`; `rebind`; glyph family from the pad's model (prompt textures arrive with art in U3; U1 returns a translated button name).
+- [x] Tests: default layouts (example), keyboard refusal, per-device isolation, **P7** rebind invariants (stateful sequence), **P8** edge rules, **P9** mash pulses, dead-zone and 8-way examples, join/disconnect/reconnect sequences.
 
 ### Step 8: Settings (SVC-03)
-- [ ] `services/settings/settings_schema.gd`: the 21 keys with scope, type, default, allowed values (domain-entities §2).
-- [ ] `services/settings/settings_model.gd` (pure): `get_value`, `set_value` validation (BR-SET-01), per-slot keys (BR-SET-02), to/from save data, `player_assists(slot)`.
-- [ ] `services/settings_service.gd` (autoload): wraps the model, `setting_changed`, applies presentation settings at once (audio bus volumes, fullscreen, vsync; BR-SET-03), passes rule settings to the sim through GameSession (BR-SET-04), debounced save at most once per second plus on quit (BR-SAVE-05).
-- [ ] Tests: **P6** values always valid, per-slot isolation, rule settings reach the sim next tick, debounce timing (with an injected clock in the test).
+- [x] `services/settings/settings_schema.gd`: the 21 keys with scope, type, default, allowed values (domain-entities §2).
+- [x] `services/settings/settings_model.gd` (pure): `get_value`, `set_value` validation (BR-SET-01), per-slot keys (BR-SET-02), to/from save data, `player_assists(slot)`.
+- [x] `services/settings_service.gd` (autoload): wraps the model, `setting_changed`, applies presentation settings at once (audio bus volumes, fullscreen, vsync; BR-SET-03), passes rule settings to the sim through GameSession (BR-SET-04), debounced save at most once per second plus on quit (BR-SAVE-05).
+- [x] Tests: **P6** values always valid, per-slot isolation, rule settings flagged for the sim (delivery to the sim next tick is tested with GameSession in Step 11), debounce timing (with an injected clock in the test); `settings_gen.gd` generator.
 
 ### Step 9: Save (SVC-04, US-41)
-- [ ] `services/save/save_codec.gd` (pure): `encode(profile) -> PackedByteArray` (canonical JSON, sorted keys, SHA-256), `decode(bytes) -> SaveLoadResult` (magic, JSON, checksum, version, migrations, value repair; JSON only, never `str_to_var`), migration table (v1 has none; hook tested with a fake v0).
-- [ ] `services/save/save_writer.gd`: temp, flush, backup, rename; injectable file-system seam so failure at each step can be tested.
-- [ ] `services/save/profile_data.gd`, `services/save/save_load_result.gd`.
-- [ ] `services/save_service.gd` (autoload): load order main, bak, defaults; damaged copy (BR-SAVE-07, 08); notice key; saving indicator signal (shown at least 0.5 s); write failure keeps the old file and raises a notice.
-- [ ] Tests: **P1** round-trip, **P2** random byte damage gives `DAMAGED` and never crashes, **P3** migration idempotence; examples for missing, too new, damaged-with-good-backup, failure injected at each write step (U1-NFR-REL-01), save under 50 ms.
+- [x] `services/save/save_codec.gd` (pure): `encode(profile) -> PackedByteArray` (canonical JSON, sorted keys, SHA-256), `decode(bytes) -> SaveLoadResult` (magic, JSON, checksum, version, migrations, value repair; JSON only, never `str_to_var`), migration table (v1 has none; hook tested with a fake v0).
+- [x] `services/save/save_writer.gd`: temp, flush, backup, rename; `services/save/save_fs.gd` is the injectable file-system seam so failure at each step can be tested (`tests/services/fake_save_fs.gd`).
+- [x] `services/save/profile_data.gd`, `services/save/save_load_result.gd`.
+- [x] `services/save_service.gd` (autoload): load order main, bak, defaults; damaged copy (BR-SAVE-07, 08); notice key; saving indicator signal (shown at least 0.5 s); write failure keeps the old file and raises a notice.
+- [x] Tests: **P1** round-trip, **P2** random byte damage gives `DAMAGED` and never crashes, **P3** migration idempotence; examples for missing, too new, damaged-with-good-backup, failure injected at each write step (U1-NFR-REL-01), save under 50 ms.
 
 ### Step 10: Localisation (SVC-05)
-- [ ] `locale/strings.csv` (keys plus `en`), imported as Godot translations; `services/loc.gd` (`Loc.t`). All U1 shell text uses keys (BR-SET-05).
+- [x] `locale/strings.csv` (keys plus `en`), kept as plain text (import mode "keep") and loaded into Godot's TranslationServer by Loc at boot; `services/loc.gd` (`Loc.t`). All U1 shell text uses keys (BR-SET-05).
 
 ### Step 11: GameSession and app flow (SVC-01)
-- [ ] `core/app/app_flow.gd` (pure state machine: BOOT, TITLE, JOIN, PLAYING, PAUSED with reasons; BR-FLOW-01 to 03).
-- [ ] `services/game_session.gd` (autoload): one sim tick per `_physics_process` while PLAYING (BR-LOOP-01); samples input for active slots in the same frame (U1-NFR-PRF-04); focus loss and Deck suspend pause (BR-FLOW-02); disconnect pause; signals `flow_changed`, `sim_events`; hands rules and assists to the sim; feeds ReplayRecorder and FrameStats when present.
-- [ ] Tests: flow transitions, no ticks outside PLAYING, resume only when no slot is disconnected, catch-up cap set in project settings.
+- [x] `core/app/app_flow.gd` (pure state machine: BOOT, TITLE, JOIN, PLAYING, PAUSED with reasons; BR-FLOW-01 to 03).
+- [x] `services/game_session.gd` (autoload): one sim tick per `_physics_process` while PLAYING (BR-LOOP-01); samples input for active slots in the same frame (U1-NFR-PRF-04); focus loss and Deck suspend pause (BR-FLOW-02); disconnect pause; signals `flow_changed`, `sim_events`; hands rules and assists to the sim; feeds ReplayRecorder and FrameStats when present.
+- [x] Tests: flow transitions, no ticks outside PLAYING, resume only when no slot is disconnected, catch-up cap set in project settings.
 
 ### Step 12: Front end (VIEW-03 scaling, US-39, US-30)
 - [ ] `core/view/screen_scale.gd` (pure: scale and layout from window size, BR-VID-01) and `core/view/screen_scaler.gd` (on ScreenRoot).

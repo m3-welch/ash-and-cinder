@@ -1,14 +1,14 @@
-extends SceneTree
+extends Node
 ## Loads every project script so that any parse or type error (warnings are errors in this
-## project) is printed and fails CI. Usage:
-##   godot --headless --path . -s res://tools/check_scripts.gd
+## project) is printed and fails CI. Runs as a scene so the autoloads exist. Usage:
+##   godot --headless --path . res://tools/check_scripts.tscn
 
 const SCRIPT_ROOTS: Array[String] = [
 	"res://core", "res://data", "res://input", "res://services", "res://tests", "res://tools"
 ]
 
 
-func _init() -> void:
+func _ready() -> void:
 	var failed: int = 0
 	var count: int = 0
 	for dir_path: String in SCRIPT_ROOTS:
@@ -19,7 +19,7 @@ func _init() -> void:
 				failed += 1
 				printerr("Script failed to load: %s" % path)
 	print("check_scripts: %d scripts, %d failed" % [count, failed])
-	quit(1 if failed > 0 else 0)
+	get_tree().quit(1 if failed > 0 else 0)
 
 
 func _scripts_under(dir_path: String) -> PackedStringArray:

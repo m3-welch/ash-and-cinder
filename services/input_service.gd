@@ -1,1 +1,188 @@
 extends Node
+## InputService (SVC-02, autoload): devices, player slots and per-tick InputFrames.
+##
+## Reads Godot's Input singleton only for each slot's own device (BR-INP-06), using that
+## slot's bindings. Bindings and per-slot options are pushed in by GameSession from the
+## settings, so this service does not depend on SettingsService.
+##
+## Menu input is reported as menu_event(device, action) with actions accept, back, pause,
+## up and down. These use fixed keys and buttons, so remapping can never lock a player out.
+
+signal menu_event(device: DeviceRef, action: StringName)
+signal slot_disconnected(slot: int)
+
+const MENU_ACCEPT: StringName = &"accept"
+const MENU_BACK: StringName = &"back"
+const MENU_PAUSE: StringName = &"pause"
+const MENU_UP: StringName = &"up"
+const MENU_DOWN: StringName = &"down"
+
+const CONFIG: InputConfig = preload("res://data/config/input_config.tres")
+
+var slots: SlotManager = SlotManager.new()
+
+var _mappers: Array[InputMapper] = []
+var _keyboard_sets: Array[BindingSet] = []
+var _joypad_sets: Array[BindingSet] = []
+var _hold_to_mash: Array[bool] = []
+## Last menu stick direction per joypad, for edge detection on stick menu navigation.
+var _stick_menu_dir: Dictionary = {}
+
+
+func _init() -> void:
+	for i: int in range(SlotManager.MAX_SLOTS):
+		_mappers.append(InputMapper.new(CONFIG.mash_interval))
+		_keyboard_sets.append(BindingSet.default_keyboard())
+		_joypad_sets.append(BindingSet.default_joypad())
+		_hold_to_mash.append(false)
+
+
+func _ready() -> void:
+	Input.joy_connection_changed.connect(_on_joy_connection_changed)
+
+
+## Per-slot settings (BR-SET-02): bindings for both device kinds and hold-instead-of-mash.
+func apply_slot_settings(
+	slot: int, keyboard_set: BindingSet, joypad_set: BindingSet, hold_to_mash: bool
+) -> void:
+	_keyboard_sets[slot] = keyboard_set.copy()
+	_joypad_sets[slot] = joypad_set.copy()
+	_hold_to_mash[slot] = hold_to_mash
+
+
+func bindings_for(slot: int) -> BindingSet:
+	var dev: DeviceRef = slots.device(slot)
+	if dev != null and not dev.is_keyboard():
+		return _joypad_sets[slot]
+	return _keyboard_sets[slot]
+
+
+## One InputFrame for [param slot]; call once per tick (business-logic §2).
+func sample(slot: int) -> InputFrame:
+	var dev: DeviceRef = slots.device(slot)
+	if dev == null:
+		_mappers[slot].reset()
+		return InputFrame.new()
+	var bindings: BindingSet = bindings_for(slot)
+	var held: int = 0
+	for a: int in range(GameAction.BUTTON_COUNT):
+		if is_input_down(dev, bindings.input_for(a)):
+			held |= GameAction.bit(a)
+	var dpad: Vector2i = InputMapper.digital(
+		is_input_down(dev, bindings.input_for(GameAction.MOVE_LEFT)),
+		is_input_down(dev, bindings.input_for(GameAction.MOVE_RIGHT)),
+		is_input_down(dev, bindings.input_for(GameAction.MOVE_UP)),
+		is_input_down(dev, bindings.input_for(GameAction.MOVE_DOWN))
+	)
+	var stick := Vector2i.ZERO
+	if not dev.is_keyboard():
+		var raw := Vector2(
+			Input.get_joy_axis(dev.joy_id, JOY_AXIS_LEFT_X),
+			Input.get_joy_axis(dev.joy_id, JOY_AXIS_LEFT_Y)
+		)
+		stick = InputMapper.quantise(raw, CONFIG.dead_zone)
+	return _mappers[slot].step(InputMapper.combine(dpad, stick), held, _hold_to_mash[slot])
+
+
+## Whether a bound input is down on this device only.
+func is_input_down(dev: DeviceRef, code: int) -> bool:
+	if dev.is_keyboard():
+		return Input.is_physical_key_pressed(code as Key)
+	if GameAction.is_axis_code(code):
+		var axis: JoyAxis = GameAction.axis_of(code) as JoyAxis
+		return Input.get_joy_axis(dev.joy_id, axis) >= CONFIG.trigger_threshold
+	return Input.is_joy_button_pressed(dev.joy_id, code as JoyButton)
+
+
+func reset_mappers() -> void:
+	for m: InputMapper in _mappers:
+		m.reset()
+
+
+## Button label for an action's current binding on this slot's device (prompts, US-31).
+func prompt_label(slot: int, action: int) -> String:
+	var dev: DeviceRef = slots.device(slot)
+	var code: int = bindings_for(slot).input_for(action)
+	if dev == null or dev.is_keyboard():
+		return ButtonNames.keyboard_label(code)
+	return ButtonNames.joypad_label(ButtonNames.family_for(dev.display_name), code)
+
+
+## Device behind an input event, or null for events that are not keys or joypad input.
+static func device_of(event: InputEvent) -> DeviceRef:
+	if event is InputEventKey:
+		return DeviceRef.keyboard()
+	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
+		var id: int = event.device
+		return DeviceRef.joypad(id, Input.get_joy_guid(id), Input.get_joy_name(id))
+	return null
+
+
+## Fixed menu meaning of an event, or &"" (see class notes).
+func menu_action_of(event: InputEvent) -> StringName:
+	if event is InputEventKey:
+		var k: InputEventKey = event
+		if not k.pressed or k.echo:
+			return &""
+		match k.physical_keycode:
+			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE:
+				return MENU_ACCEPT
+			KEY_ESCAPE:
+				return MENU_PAUSE
+			KEY_BACKSPACE:
+				return MENU_BACK
+			KEY_W, KEY_UP:
+				return MENU_UP
+			KEY_S, KEY_DOWN:
+				return MENU_DOWN
+		return &""
+	if event is InputEventJoypadButton:
+		var b: InputEventJoypadButton = event
+		if not b.pressed:
+			return &""
+		match b.button_index:
+			JOY_BUTTON_A:
+				return MENU_ACCEPT
+			JOY_BUTTON_B:
+				return MENU_BACK
+			JOY_BUTTON_START:
+				return MENU_PAUSE
+			JOY_BUTTON_DPAD_UP:
+				return MENU_UP
+			JOY_BUTTON_DPAD_DOWN:
+				return MENU_DOWN
+		return &""
+	if event is InputEventJoypadMotion:
+		var m: InputEventJoypadMotion = event
+		if m.axis != JOY_AXIS_LEFT_Y:
+			return &""
+		var dir: int = 0
+		if m.axis_value <= -CONFIG.menu_stick_threshold:
+			dir = -1
+		elif m.axis_value >= CONFIG.menu_stick_threshold:
+			dir = 1
+		var last: int = _stick_menu_dir.get(m.device, 0)
+		_stick_menu_dir[m.device] = dir
+		if dir == last or dir == 0:
+			return &""
+		return MENU_UP if dir < 0 else MENU_DOWN
+	return &""
+
+
+func _input(event: InputEvent) -> void:
+	var action: StringName = menu_action_of(event)
+	if action.is_empty():
+		return
+	var dev: DeviceRef = device_of(event)
+	if dev != null:
+		menu_event.emit(dev, action)
+
+
+func _on_joy_connection_changed(device: int, connected: bool) -> void:
+	if connected:
+		return
+	_stick_menu_dir.erase(device)
+	var slot: int = slots.disconnect_joypad(device)
+	if slot >= 0:
+		_mappers[slot].reset()
+		slot_disconnected.emit(slot)
