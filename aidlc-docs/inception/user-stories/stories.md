@@ -69,6 +69,7 @@
 - **Given** my character on the ground, **When** I press jump, **Then** the character rises and falls, keeping the depth they jumped from.
 - **Given** a character in the air, **When** their shadow is shown, **Then** it stays on the floor at their depth, so their position is clear.
 - **Given** a character in the air, **When** a ground-only attack passes beneath them, **Then** it does not hit them.
+- **Given** the Brute, **When** the player presses jump, **Then** nothing happens: the Brute cannot jump (see US-18).
 
 ### US-06: Shared camera and fight zones
 **As a** P2, **I want** the camera to keep all of us on screen and to stop at fights, **so that** nobody is left behind or dragged off screen.
@@ -88,7 +89,7 @@
 
 - **Given** my character is idle or attacking, **When** I press light attack repeatedly with the right timing, **Then** the character performs their class's combo string in order, and the string resets if the timing is missed.
 - **Given** my character is on the ground, **When** I press heavy attack, **Then** a slower, stronger attack with its own animation plays.
-- **Given** my character is in the air, **When** I press light or heavy attack, **Then** an air attack plays.
+- **Given** my character is in the air, **When** I press light or heavy attack, **Then** an air attack plays. (The Brute never leaves the ground, so has no air attacks; see US-18.)
 - **Given** any enemy drops or leaves an object, **When** I touch it, **Then** it cannot be picked up as a weapon; I only use my class's own kit.
 
 ### US-08: Grab and throw
@@ -108,10 +109,11 @@
 - **Given** a juggle limit is reached, **When** another hit lands, **Then** the enemy cannot be kept in the air indefinitely.
 
 ### US-10: Dodge or roll
-**As a** P1 or P4, **I want** a dodge with every class, **so that** I always have a way out of danger.
+**As a** P1 or P4, **I want** a dodge with every class except the Brute, **so that** I always have a way out of danger.
 **Priority**: Must · **Requirements**: FR-CMB-02
 
-- **Given** any class, **When** I press dodge with a direction, **Then** the character moves quickly in that direction, including in depth.
+- **Given** any class except the Brute, **When** I press dodge with a direction, **Then** the character moves quickly in that direction, including in depth.
+- **Given** the Brute, **When** the player presses dodge, **Then** the Brute performs its slow depth-only sidestep instead (see US-18).
 - **Given** an attack reaches me during the invulnerable part of a dodge, **When** it would hit, **Then** it does not hit.
 - **Given** I just dodged, **When** I press dodge again at once, **Then** a recovery period stops endless dodging.
 
@@ -181,12 +183,16 @@ One story per class (plan Q5). The King's champions are the four player characte
 - **Given** the Duelist dodges, **When** compared with other classes, **Then** the Duelist's dodge goes further or recovers faster.
 
 ### US-18: The Brute
-**As a** P1 or P2, **I want** a heavy halberd or warhammer fighter who powers through hits, **so that** I can wade into crowds and anchor the group.
-**Priority**: Must · **Requirements**: FR-CLS-03, FR-CMB-03
+**As a** P1 or P2, **I want** a heavy halberd fighter who never flinches and stays on the ground, **so that** I can wade into crowds, soak up punishment and anchor the group.
+**Priority**: Must · **Requirements**: FR-CLS-03, FR-CMB-01, FR-CMB-02, FR-CMB-03
 
-- **Given** the Brute is selected, **When** the stage starts, **Then** the Brute has the highest health, fights with a halberd and/or warhammer, and has a full kit.
-- **Given** the Brute is performing a heavy attack, **When** an enemy hits them, **Then** the Brute takes the damage but does not flinch, and the attack continues (super armour).
-- **Given** the Brute is not performing a super-armour action, **When** they are hit, **Then** they flinch normally.
+- **Given** the Brute is selected, **When** the stage starts, **Then** the Brute has the highest health and fights with a halberd. Its kit is a light combo, heavy attack, grab or throw, upward halberd attack, sidestep and super; it has no jump and no air attacks.
+- **Given** the player presses jump, **When** playing the Brute, **Then** the Brute does not jump.
+- **Given** an ordinary enemy hit, **When** it lands on the Brute at any time, **Then** the Brute takes the damage but does not flinch, and whatever it was doing continues.
+- **Given** an attack marked as able to stagger the Brute (specific heavy enemy or boss attacks), **When** it hits, **Then** the Brute is staggered or knocked down, and the attack gives a clear warning beforehand.
+- **Given** the player presses dodge, **When** playing the Brute, **Then** the Brute takes a short, slow sidestep in depth only, with no invulnerability.
+- **Given** an attack coming along the Brute's lane, **When** the player walks or sidesteps out of its depth tolerance, **Then** the attack misses.
+- **Given** an airborne enemy within reach, **When** the Brute uses the upward halberd attack, **Then** it can hit the enemy, and on a grounded enemy it can launch them, so the Brute can juggle from the ground.
 - **Given** the Brute's attacks, **When** compared with other classes, **Then** they are slower and hit harder, with wider crowd-hitting reach.
 
 ### US-19: The Archer
@@ -482,8 +488,8 @@ Every slice requirement is either covered by at least one story, or marked as co
 | FR-MOV-01 | US-04 |
 | FR-MOV-02 | US-04, US-05, US-19 |
 | FR-MOV-03 | US-06 |
-| FR-CMB-01 | US-05, US-07, US-08, US-09 |
-| FR-CMB-02 | US-10 |
+| FR-CMB-01 | US-05, US-07, US-08, US-09, US-18 |
+| FR-CMB-02 | US-10, US-18 |
 | FR-CMB-03 | US-16, US-17, US-18, US-19 |
 | FR-CMB-04 | US-11 |
 | FR-CMB-05 | US-12 |

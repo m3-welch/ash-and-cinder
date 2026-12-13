@@ -73,8 +73,8 @@ The game starts as a public proof of the AI-DLC thesis, in the form of a polishe
 
 | ID | Requirement | Source |
 |---|---|---|
-| FR-CMB-01 | **[Slice]** Each class has a light-attack combo string, a heavy attack, air attacks, a grab or throw, and launch-and-juggle interactions. | Q9 |
-| FR-CMB-02 | **[Slice]** Every class has a dodge or roll. | Q9, C5 |
+| FR-CMB-01 | **[Slice]** Each class has a light-attack combo string, a heavy attack, air attacks, a grab or throw, and launch-and-juggle interactions. **Exception:** the Brute cannot jump, so has no air attacks; it has a ground-based upward halberd attack instead (FR-CLS-03). | Q9, Brute review |
+| FR-CMB-02 | **[Slice]** Every class except the Brute has a dodge or roll. The Brute has a short, slow sidestep in depth only, with no invulnerability (FR-CLS-03). | Q9, C5, Brute review |
 | FR-CMB-03 | **[Slice]** Defensive tools differ by class (see FR-CLS): for example, the Knight blocks, the Duelist parries, the Brute takes hits without flinching (super armour) and the Archer only dodges. | C5 |
 | FR-CMB-04 | **[Slice]** A super meter fills from dealing and taking damage, and spends on class super moves. | Q9 |
 | FR-CMB-05 | **[Slice]** A cooperative team attack can be triggered when two or more players have enough meter. | Q9, Q12 |
@@ -89,8 +89,10 @@ The game starts as a public proof of the AI-DLC thesis, in the form of a polishe
 |---|---|---|---|---|
 | FR-CLS-01 | **Knight** | Balanced | Longsword | Held block |
 | FR-CLS-02 | **Duelist** | High speed, strong dodging | Rapier | Timed parry, plus a longer or faster dodge than other classes |
-| FR-CLS-03 | **Brute** | High HP pool | Halberd and/or warhammer | Super armour on heavy attacks (takes hits without flinching) |
+| FR-CLS-03 | **Brute** | High HP pool | Halberd | **Never flinches** from ordinary hits; only specific heavy enemy or boss attacks can stagger or knock them down. **Cannot jump.** Avoids attacks by moving in depth or with a short, slow depth-only sidestep (no invulnerability), or tanks them with high health. An upward halberd attack hits airborne enemies, and lets the Brute launch and juggle from the ground. |
 | FR-CLS-04 | **Archer** | Low HP pool | Bow (ranged focus), plus an emergency close-range dagger | Dodge only |
+
+> **Revision history (Brute, during User Stories review):** Weapon fixed to the halberd (was "halberd and/or warhammer"). The Brute cannot jump; it has a slow depth-only sidestep in place of the dodge or roll; it never flinches from ordinary hits (was "super armour on heavy attacks only"); and it has an upward halberd attack against airborne enemies. Decided by the user (see `audit.md`).
 
 - FR-CLS-05 **[Slice]**: The Archer's ranged attacks follow the depth rules in FR-MOV-02. Arrows only hit enemies within the depth tolerance.
 - FR-CLS-06 **[Slice]**: Each class's numbers (HP, speed, damage, frame data) live in data files, not in code, so they can be balanced without code changes.

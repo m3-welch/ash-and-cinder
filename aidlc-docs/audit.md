@@ -188,3 +188,22 @@ Stories follow-up (blood toggle): Yes, reduce/off option"
 **Context**: INCEPTION - User Stories, Step 19-20. Awaiting explicit approval.
 
 ---
+## User Stories - Change Request (Brute)
+**Timestamp**: 2026-12-13T08:03:25Z
+**User Input**: "Ok, some small changes before moving on:
+- lets commit to the brute using a halberd
+- the brute should not be able to jump. Instead they should have to move depth-wise to dodge attacks, or just tank them using their high health pool and no flinching"
+**AI Response**: "Asked three clarifying questions in chat (dodge/roll, airborne enemies, when the Brute does not flinch)."
+**Context**: INCEPTION - User Stories review. Change requested before approval.
+
+---
+
+## User Stories - Brute Clarification Answers
+**Timestamp**: 2026-12-13T08:03:25Z
+**User Input**: "Brute change 1 of 2 (dodge/roll): Keep a slow sidestep
+Brute change 2 of 2 (airborne enemies): Upward halberd attack
+Brute follow-up (when no flinch): Never flinches"
+**AI Response**: "Updated requirements.md: FR-CMB-01 (Brute exception: no air attacks, upward halberd attack instead), FR-CMB-02 (every class except the Brute has a dodge; the Brute has a short, slow depth-only sidestep with no invulnerability), FR-CLS-03 (halberd; never flinches from ordinary hits, only specific heavy enemy or boss attacks stagger it; cannot jump; upward halberd attack hits airborne enemies and launches for ground juggles); added a revision-history note. Updated stories.md: US-05, US-07 and US-10 gained Brute exceptions; US-18 rewritten; traceability for FR-CMB-01 and FR-CMB-02 now includes US-18. Re-presented the User Stories approval prompt."
+**Context**: INCEPTION - User Stories review. Human design decisions on the Brute class.
+
+---
