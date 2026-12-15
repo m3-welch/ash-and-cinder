@@ -1,0 +1,21 @@
+Ash and Cinder: Creative Assets
+Copyright (c) 2026 Morgan Welch. All rights reserved.
+
+The source code in this repository is licensed under the MIT License (see the
+LICENSE file). That licence covers source code only.
+
+Everything else that makes up the game is NOT covered by the MIT License and
+is all rights reserved, wherever it is stored in this repository. This
+includes, but is not limited to:
+
+  - artwork, sprites, tilesets, backgrounds, animations and fonts made for
+    the game
+  - music and sound effects
+  - story, dialogue, characters, names and other written content
+  - level and map designs and their data files
+  - the "Ash and Cinder" name and logo
+
+You may view these assets in this repository and keep a copy in a fork on
+GitHub as GitHub's Terms of Service allow, but you may not copy, modify,
+distribute, sell or use them in any other project without written
+permission from the copyright holder.
